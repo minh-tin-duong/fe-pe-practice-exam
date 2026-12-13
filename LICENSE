@@ -1,0 +1,27 @@
+FE PE Practice Exam (unofficial)
+Copyright (c) 2026 Minh Tin Duong
+
+1. Question content
+   The practice questions, hints, step-by-step solutions and explanations in
+   exams/ (Mock 1 and Mock 2) are licensed under the Creative Commons
+   Attribution-NonCommercial-NoDerivatives 4.0 International License
+   (CC BY-NC-ND 4.0): https://creativecommons.org/licenses/by-nc-nd/4.0/
+   You may use them and share them unchanged, for non-commercial purposes only,
+   with credit to Minh Tin Duong. You may not distribute modified versions.
+
+2. Application code
+   The application code (index.html, app.js, style.css, texts.js, handbook.js
+   and exams/registry.js) is Copyright (c) 2026 Minh Tin Duong. All rights
+   reserved. You may use the website at the published link. No permission is
+   granted to copy, modify, redistribute or use the code commercially.
+
+3. Third-party software
+   vendor/katex   KaTeX, MIT License (see vendor/katex/LICENSE)
+   vendor/pdfjs   PDF.js, Apache License 2.0 (see vendor/pdfjs/LICENSE)
+   These keep their own licenses.
+
+4. Not included
+   The NCEES FE Reference Handbook and NCEES practice exams are copyrighted by
+   NCEES and are not part of this repository. Users load their own copies, which
+   stay in their browser. This project is not affiliated with or endorsed by
+   NCEES; NCEES, FE and PE are trademarks of NCEES.

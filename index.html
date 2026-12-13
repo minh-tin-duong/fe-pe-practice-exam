@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>FE PE Practice Exam (unofficial)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123a6b'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EFE%3C/text%3E%3C/svg%3E">
+  <script>
+    // Theme and language before first paint (saved choice; light and English by default).
+    try {
+      var s = JSON.parse(localStorage.getItem('ncees.settings') || '{}');
+      document.documentElement.setAttribute('data-theme', s.theme === 'dark' ? 'dark' : 'light');
+      if (s.lang) document.documentElement.lang = s.lang;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="style.css?v=20261213j">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <noscript><p style="padding:16px">This mock exam needs JavaScript. Please turn it on.</p></noscript>
+  <script src="exams/registry.js?v=20261213j"></script>
+  <script src="texts.js?v=20261213j"></script>
+  <script src="app.js?v=20261213j"></script>
+</body>
+</html>

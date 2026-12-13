@@ -1,0 +1,1983 @@
+// UI words: English, Vietnamese, Spanish, Chinese. Built by tools/texts.py. Questions stay in English.
+window.APP_TEXTS = {
+ "star.ask": {
+  "en": "Free tool, no ads and no sign-up. If it helped you, please star it on GitHub so other candidates can find it.",
+  "vi": "Công cụ miễn phí, không quảng cáo, không cần đăng ký. Nếu thấy hữu ích, hãy gắn sao cho dự án trên GitHub để các thí sinh khác dễ tìm thấy.",
+  "es": "Herramienta gratuita, sin anuncios ni registro. Si le ayudó, dele una estrella en GitHub para que otros candidatos la encuentren.",
+  "zh": "免费工具，无广告、无需注册。如果对您有帮助，请在 GitHub 上点个星，让更多考生找到它。"
+ },
+ "star.btn": {
+  "en": "Star on GitHub",
+  "vi": "Gắn sao trên GitHub",
+  "es": "Dar estrella en GitHub",
+  "zh": "在 GitHub 上点星"
+ },
+ "star.show": {
+  "en": "Show the star link",
+  "vi": "Hiện lại nút gắn sao",
+  "es": "Mostrar el enlace de estrella",
+  "zh": "显示点星链接"
+ },
+ "foot.count": {
+  "en": "The site counts visits and exam starts anonymously (GoatCounter: no cookies, no personal data) to see how many people use it.",
+  "vi": "Trang web đếm lượt truy cập và lượt bắt đầu bài thi một cách ẩn danh (GoatCounter: không cookie, không dữ liệu cá nhân) để biết có bao nhiêu người dùng.",
+  "es": "El sitio cuenta visitas e inicios de examen de forma anónima (GoatCounter: sin cookies ni datos personales) para saber cuántas personas lo usan.",
+  "zh": "本网站以匿名方式统计访问次数和考试开始次数（GoatCounter：不使用 Cookie，不收集个人数据），以了解使用人数。"
+ },
+ "setup.seqhelp": {
+  "en": "Questions will appear in their numbered order after you press Start.",
+  "vi": "Câu hỏi sẽ hiện theo đúng thứ tự số sau khi bạn bấm Bắt đầu.",
+  "es": "Las preguntas aparecerán en su orden numérico después de pulsar Comenzar.",
+  "zh": "点击“开始”后，题目将按编号顺序出现。"
+ },
+ "setup.randhelp": {
+  "en": "Questions will appear in random order after you press Start. The order stays the same if you pause and continue later.",
+  "vi": "Câu hỏi sẽ hiện theo thứ tự ngẫu nhiên sau khi bạn bấm Bắt đầu. Thứ tự được giữ nguyên khi bạn tạm dừng và làm tiếp sau.",
+  "es": "Las preguntas aparecerán en orden aleatorio después de pulsar Comenzar. El orden se mantiene si hace una pausa y continúa más tarde.",
+  "zh": "点击“开始”后，题目将以随机顺序出现。暂停后继续作答时，顺序保持不变。"
+ },
+ "foot.lic": {
+  "en": "© 2026 Minh Tin Duong. Questions, hints and solutions: <a href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC-ND 4.0</a> (free to use and share unchanged, non-commercial, with credit). App code: all rights reserved.",
+  "vi": "© 2026 Minh Tin Duong. Câu hỏi, gợi ý và lời giải: <a href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC-ND 4.0</a> (được dùng và chia sẻ nguyên vẹn, phi thương mại, ghi nguồn). Mã nguồn ứng dụng: bảo lưu mọi quyền.",
+  "es": "© 2026 Minh Tin Duong. Preguntas, pistas y soluciones: <a href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC-ND 4.0</a> (uso y difusión sin cambios, sin fines comerciales y con atribución). Código de la aplicación: todos los derechos reservados.",
+  "zh": "© 2026 Minh Tin Duong。题目、提示与解答：<a href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC-ND 4.0</a>（可免费使用并原样分享，限非商业用途，需署名）。应用程序代码：保留所有权利。"
+ },
+ "app.name": {
+  "en": "FE PE Practice Exam (unofficial)",
+  "vi": "Thi thử FE PE (không chính thức)",
+  "es": "Examen de práctica FE PE (no oficial)",
+  "zh": "FE PE 模拟考试（非官方）"
+ },
+ "ui.language": {
+  "en": "Language",
+  "vi": "Ngôn ngữ",
+  "es": "Idioma",
+  "zh": "语言"
+ },
+ "ui.theme": {
+  "en": "Light or dark",
+  "vi": "Sáng hoặc tối",
+  "es": "Claro u oscuro",
+  "zh": "浅色或深色"
+ },
+ "ui.light": {
+  "en": "Light",
+  "vi": "Sáng",
+  "es": "Claro",
+  "zh": "浅色"
+ },
+ "ui.dark": {
+  "en": "Dark",
+  "vi": "Tối",
+  "es": "Oscuro",
+  "zh": "深色"
+ },
+ "ui.loading": {
+  "en": "Loading…",
+  "vi": "Đang tải…",
+  "es": "Cargando…",
+  "zh": "加载中…"
+ },
+ "ui.cancel": {
+  "en": "Cancel",
+  "vi": "Hủy",
+  "es": "Cancelar",
+  "zh": "取消"
+ },
+ "ui.allexams": {
+  "en": "All exams",
+  "vi": "Tất cả kỳ thi",
+  "es": "Todos los exámenes",
+  "zh": "全部考试"
+ },
+ "ui.packmissing": {
+  "en": "This exam pack could not be loaded. If it is a pack you import yourself, import it again on the exam page.",
+  "vi": "Không tải được gói đề này. Nếu đây là gói bạn tự nhập, hãy nhập lại ở trang kỳ thi.",
+  "es": "No se pudo cargar este paquete. Si es un paquete que importa usted, vuelva a importarlo en la página del examen.",
+  "zh": "无法加载此题库包。如果是您自行导入的题库包，请在考试页面重新导入。"
+ },
+ "home.title": {
+  "en": "Practice for the NCEES computer-based exams",
+  "vi": "Luyện thi các kỳ thi trên máy tính của NCEES",
+  "es": "Prepárese para los exámenes por computadora de NCEES",
+  "zh": "备考 NCEES 机考"
+ },
+ "home.sub": {
+  "en": "Full mock exams in the NCEES CBT format, a practice mode that explains every question, and a searchable handbook pane.",
+  "vi": "Đề thi thử đầy đủ theo định dạng CBT của NCEES, chế độ luyện tập giải thích từng câu, và khung sổ tay có ô tìm kiếm.",
+  "es": "Simulacros completos con el formato CBT de NCEES, un modo de práctica que explica cada pregunta y un manual con buscador.",
+  "zh": "完整的 NCEES 机考格式模拟考试、逐题讲解的练习模式，以及可搜索的手册窗格。"
+ },
+ "home.available": {
+  "en": "Available",
+  "vi": "Sẵn sàng",
+  "es": "Disponible",
+  "zh": "可用"
+ },
+ "home.soon": {
+  "en": "Coming soon",
+  "vi": "Sắp có",
+  "es": "Próximamente",
+  "zh": "即将推出"
+ },
+ "onb.title": {
+  "en": "How to get started",
+  "vi": "Cách bắt đầu",
+  "es": "Cómo empezar",
+  "zh": "如何开始"
+ },
+ "onb.close": {
+  "en": "Got it",
+  "vi": "Đã hiểu",
+  "es": "Entendido",
+  "zh": "知道了"
+ },
+ "onb.1": {
+  "en": "Choose your exam below (FE Civil is ready now; more FE and PE exams are coming).",
+  "vi": "Chọn kỳ thi bên dưới (FE Civil đã sẵn sàng; các kỳ thi FE và PE khác sắp có).",
+  "es": "Elija su examen abajo (FE Civil ya está listo; vendrán más exámenes FE y PE).",
+  "zh": "在下方选择考试（FE Civil 已可用，更多 FE 和 PE 考试即将推出）。"
+ },
+ "onb.2": {
+  "en": "Download the official reference handbook as a PDF. NCEES gives it free in your MyNCEES account (<a href=\"https://account.ncees.org/\" target=\"_blank\" rel=\"noopener\">account.ncees.org</a>).",
+  "vi": "Tải sổ tay tham khảo chính thức dạng PDF. NCEES cung cấp miễn phí trong tài khoản MyNCEES (<a href=\"https://account.ncees.org/\" target=\"_blank\" rel=\"noopener\">account.ncees.org</a>).",
+  "es": "Descargue el manual de referencia oficial en PDF. NCEES lo ofrece gratis en su cuenta MyNCEES (<a href=\"https://account.ncees.org/\" target=\"_blank\" rel=\"noopener\">account.ncees.org</a>).",
+  "zh": "下载官方参考手册 PDF。NCEES 在您的 MyNCEES 账户中免费提供（<a href=\"https://account.ncees.org/\" target=\"_blank\" rel=\"noopener\">account.ncees.org</a>）。"
+ },
+ "onb.3": {
+  "en": "Load that PDF once on the exam page. It stays in this browser on this computer and is never uploaded.",
+  "vi": "Tải tệp PDF đó một lần ở trang kỳ thi. Tệp được giữ trong trình duyệt trên máy này và không bao giờ được tải lên.",
+  "es": "Cargue ese PDF una vez en la página del examen. Queda en este navegador de este equipo y nunca se sube.",
+  "zh": "在考试页面加载该 PDF 一次。它只保存在本机的浏览器中，绝不会上传。"
+ },
+ "onb.4": {
+  "en": "Practice mode: the 5:20 exam clock keeps running past zero and records your overtime instead of stopping you, each question has a 2.9-minute countdown, Hint and Explain help you learn, and you can pause and continue later.",
+  "vi": "Chế độ luyện tập: đồng hồ 5:20 vẫn chạy khi về 0 và ghi lại thời gian vượt thay vì dừng bài, mỗi câu có đồng hồ đếm ngược 2,9 phút, có Gợi ý và Giải thích để học, và bạn có thể tạm dừng rồi làm tiếp sau.",
+  "es": "Modo práctica: el reloj de 5:20 sigue corriendo después de cero y registra el tiempo extra en lugar de detenerlo, cada pregunta tiene una cuenta regresiva de 2,9 minutos, Pista y Explicar le ayudan a aprender, y puede pausar y continuar más tarde.",
+  "zh": "练习模式：5:20 的考试计时归零后继续运行并记录超时，而不会中止练习；每题有 2.9 分钟倒计时，提示和讲解帮助学习，并可暂停后继续。"
+ },
+ "onb.5": {
+  "en": "Test mode: the same as the real CBT, with two sections, a review screen, an optional break, the exam clock and the handbook. Your results and progress are saved in this browser only.",
+  "vi": "Chế độ thi: giống bài thi CBT thật, gồm hai phần, màn hình xem lại, giờ nghỉ tùy chọn, đồng hồ thi và sổ tay. Kết quả và tiến độ chỉ được lưu trong trình duyệt này.",
+  "es": "Modo examen: igual que el CBT real, con dos secciones, pantalla de revisión, descanso opcional, reloj del examen y el manual. Sus resultados y progreso se guardan solo en este navegador.",
+  "zh": "考试模式：与真实机考相同，两个部分、复查界面、可选休息、考试计时和手册。成绩和进度只保存在此浏览器中。"
+ },
+ "onb.6": {
+  "en": "This app has no on-screen calculator. The real CBT offers an on-screen TI-30XS, but you can bring your own NCEES-approved calculator. Keystrokes in the solutions use the TI-36X Pro as an example.",
+  "vi": "Ứng dụng này không có máy tính trên màn hình. Bài thi CBT thật có sẵn máy TI-30XS trên màn hình, nhưng bạn có thể mang máy tính cầm tay được NCEES cho phép. Phím bấm trong lời giải dùng TI-36X Pro làm ví dụ.",
+  "es": "Esta aplicación no tiene calculadora en pantalla. El CBT real ofrece una TI-30XS en pantalla, pero puede llevar su propia calculadora aprobada por NCEES. Las teclas en las soluciones usan la TI-36X Pro como ejemplo.",
+  "zh": "本应用没有屏幕计算器。真实机考提供屏幕版 TI-30XS，但您也可以携带自己的 NCEES 认可计算器。解答中的按键以 TI-36X Pro 为例。"
+ },
+ "notice.purpose": {
+  "en": "Purpose: get familiar with the computer-based test experience and with finding formulas in the reference handbook, so exam day feels routine.",
+  "vi": "Mục đích: làm quen với trải nghiệm thi trên máy tính và cách tìm công thức trong sổ tay tham khảo, để ngày thi trở nên quen thuộc.",
+  "es": "Propósito: familiarizarse con la experiencia del examen por computadora y con la búsqueda de fórmulas en el manual de referencia, para que el día del examen resulte familiar.",
+  "zh": "目的：熟悉机考流程，并练习在参考手册中查找公式，让考试当天得心应手。"
+ },
+ "hb.get": {
+  "en": "Get the free handbook from NCEES (MyNCEES)",
+  "vi": "Tải sổ tay miễn phí từ NCEES (MyNCEES)",
+  "es": "Obtenga el manual gratis en NCEES (MyNCEES)",
+  "zh": "从 NCEES 免费获取手册（MyNCEES）"
+ },
+ "guide.btn": {
+  "en": "How to",
+  "vi": "Hướng dẫn",
+  "es": "Cómo usar",
+  "zh": "使用指南"
+ },
+ "guide.title": {
+  "en": "Step-by-step guide",
+  "vi": "Hướng dẫn từng bước",
+  "es": "Guía paso a paso",
+  "zh": "分步指南"
+ },
+ "guide.open": {
+  "en": "Open the step-by-step guide",
+  "vi": "Mở hướng dẫn từng bước",
+  "es": "Abrir la guía paso a paso",
+  "zh": "打开分步指南"
+ },
+ "guide.close": {
+  "en": "Close",
+  "vi": "Đóng",
+  "es": "Cerrar",
+  "zh": "关闭"
+ },
+ "guide.a": {
+  "en": "A. Get the free handbook from NCEES",
+  "vi": "A. Lấy sổ tay miễn phí từ NCEES",
+  "es": "A. Obtenga el manual gratuito de NCEES",
+  "zh": "A. 从 NCEES 获取免费手册"
+ },
+ "guide.a1": {
+  "en": "Sign in to your MyNCEES account at <a href=\"https://account.ncees.org/\" target=\"_blank\" rel=\"noopener\">account.ncees.org</a> (creating an account is free).",
+  "vi": "Đăng nhập tài khoản MyNCEES tại <a href=\"https://account.ncees.org/\" target=\"_blank\" rel=\"noopener\">account.ncees.org</a> (tạo tài khoản miễn phí).",
+  "es": "Inicie sesión en su cuenta MyNCEES en <a href=\"https://account.ncees.org/\" target=\"_blank\" rel=\"noopener\">account.ncees.org</a> (crear una cuenta es gratis).",
+  "zh": "登录您的 MyNCEES 账户：<a href=\"https://account.ncees.org/\" target=\"_blank\" rel=\"noopener\">account.ncees.org</a>（注册免费）。"
+ },
+ "guide.a2": {
+  "en": "Open the NCEES page <a href=\"https://help.ncees.org/article/87-ncees-exam-reference-handbooks\" target=\"_blank\" rel=\"noopener\">Exam reference handbooks</a> and choose the handbook for your exam (for FE: the FE Reference Handbook).",
+  "vi": "Mở trang NCEES <a href=\"https://help.ncees.org/article/87-ncees-exam-reference-handbooks\" target=\"_blank\" rel=\"noopener\">Exam reference handbooks</a> và chọn sổ tay cho kỳ thi của bạn (FE: FE Reference Handbook).",
+  "es": "Abra la página de NCEES <a href=\"https://help.ncees.org/article/87-ncees-exam-reference-handbooks\" target=\"_blank\" rel=\"noopener\">Exam reference handbooks</a> y elija el manual de su examen (para FE: FE Reference Handbook).",
+  "zh": "打开 NCEES 页面 <a href=\"https://help.ncees.org/article/87-ncees-exam-reference-handbooks\" target=\"_blank\" rel=\"noopener\">Exam reference handbooks</a>，选择您考试对应的手册（FE 考试选 FE Reference Handbook）。"
+ },
+ "guide.a3": {
+  "en": "Save the PDF on your computer. Do not share or post it: NCEES allows personal use only.",
+  "vi": "Lưu tệp PDF vào máy tính. Không chia sẻ hay đăng tệp lên mạng: NCEES chỉ cho phép dùng cá nhân.",
+  "es": "Guarde el PDF en su equipo. No lo comparta ni lo publique: NCEES solo permite el uso personal.",
+  "zh": "将 PDF 保存到电脑。请勿分享或上传：NCEES 只允许个人使用。"
+ },
+ "guide.b": {
+  "en": "B. Load it into this app (once)",
+  "vi": "B. Tải sổ tay vào ứng dụng (một lần)",
+  "es": "B. Cárguelo en esta aplicación (una vez)",
+  "zh": "B. 将手册载入本应用（一次即可）"
+ },
+ "guide.b1": {
+  "en": "Open your exam (for example FE Civil) on the home page.",
+  "vi": "Mở kỳ thi của bạn (ví dụ FE Civil) ở trang chủ.",
+  "es": "Abra su examen (por ejemplo FE Civil) en la página de inicio.",
+  "zh": "在首页打开您的考试（例如 FE Civil）。"
+ },
+ "guide.b2": {
+  "en": "In the Reference handbook box, press Choose PDF… and pick the file you saved.",
+  "vi": "Trong ô Sổ tay tham khảo, bấm Chọn PDF… và chọn tệp bạn đã lưu.",
+  "es": "En el recuadro Manual de referencia, pulse Elegir PDF… y seleccione el archivo guardado.",
+  "zh": "在“参考手册”框中点击“选择 PDF…”，选中您保存的文件。"
+ },
+ "guide.b3": {
+  "en": "Wait while the app checks the file. When it is right you see ✓ with the title, version and page count, and “search ready”. The file stays in this browser and is never uploaded.",
+  "vi": "Chờ ứng dụng kiểm tra tệp. Nếu đúng, bạn thấy ✓ cùng tên, phiên bản, số trang và “sẵn sàng tìm kiếm”. Tệp chỉ nằm trong trình duyệt này và không bao giờ được tải lên.",
+  "es": "Espere mientras la aplicación revisa el archivo. Si es correcto verá ✓ con el título, la versión, el número de páginas y “búsqueda lista”. El archivo queda en este navegador y nunca se sube.",
+  "zh": "等待应用检查文件。文件正确时会显示 ✓、标题、版本、页数和“搜索已就绪”。文件只保存在此浏览器中，绝不会上传。"
+ },
+ "guide.b4": {
+  "en": "If you see an error, it says what is wrong (not a PDF, a different document, or a scan without text). Download the handbook again from NCEES and retry.",
+  "vi": "Nếu có lỗi, thông báo sẽ nói rõ vấn đề (không phải PDF, tài liệu khác, hoặc bản quét không có chữ). Hãy tải lại sổ tay từ NCEES và thử lại.",
+  "es": "Si ve un error, este indica el problema (no es un PDF, es otro documento o es un escaneo sin texto). Descargue de nuevo el manual de NCEES e inténtelo otra vez.",
+  "zh": "如出现错误，提示会说明原因（不是 PDF、文件不对或是没有文字的扫描件）。请从 NCEES 重新下载手册后再试。"
+ },
+ "guide.c": {
+  "en": "C. Use the handbook during a test",
+  "vi": "C. Dùng sổ tay khi làm bài",
+  "es": "C. Use el manual durante la prueba",
+  "zh": "C. 考试中使用手册"
+ },
+ "guide.c1": {
+  "en": "Press Reference Handbook (or the H key) in the exam toolbar. It opens on the left of the question, as at the real CBT; drag the divider to resize it.",
+  "vi": "Bấm Sổ tay tham khảo (hoặc phím H) trên thanh công cụ. Sổ tay mở bên trái câu hỏi, giống bài thi CBT thật; kéo đường chia để đổi kích thước.",
+  "es": "Pulse Manual de referencia (o la tecla H) en la barra de la prueba. Se abre a la izquierda de la pregunta, como en el CBT real; arrastre el divisor para cambiar el tamaño.",
+  "zh": "点击考试工具栏中的“参考手册”（或按 H 键）。与真实机考一样，手册在题目左侧打开，可拖动分隔线调整宽度。"
+ },
+ "guide.c2": {
+  "en": "Type a word or phrase in the handbook search box and press Enter, as at the real CBT (Ctrl+F does not search it). Use ◀ ▶ to move between matches, or click a result to jump to its page.",
+  "vi": "Gõ từ hoặc cụm từ vào ô tìm kiếm của sổ tay rồi bấm Enter, giống bài thi CBT thật (Ctrl+F không tìm trong sổ tay). Dùng ◀ ▶ để chuyển giữa các kết quả, hoặc bấm vào kết quả để đến trang đó.",
+  "es": "Escriba una palabra o frase en el buscador del manual y pulse Enter, como en el CBT real (Ctrl+F no busca en él). Use ◀ ▶ para pasar entre coincidencias o pulse un resultado para ir a su página.",
+  "zh": "在手册搜索框中输入词语并按 Enter，与真实机考相同（Ctrl+F 无法搜索手册）。用 ◀ ▶ 在匹配项之间切换，或点击结果跳到对应页面。"
+ },
+ "guide.c3": {
+  "en": "Use Bookmarks for chapters, or type a page number to jump. In practice mode, Hint gives the exact search words and an Open page button for each question.",
+  "vi": "Dùng Mục lục để đến các chương, hoặc gõ số trang để chuyển nhanh. Ở chế độ luyện tập, Gợi ý cho từ khóa tìm kiếm chính xác và nút Mở trang cho mỗi câu.",
+  "es": "Use Marcadores para ir a los capítulos o escriba un número de página. En modo práctica, Pista da las palabras exactas para buscar y un botón Abrir página para cada pregunta.",
+  "zh": "用“书签”跳到各章，或输入页码直接跳转。练习模式中，“提示”为每题给出准确的搜索词和“打开页面”按钮。"
+ },
+ "guide.d": {
+  "en": "D. Official NCEES Practice Exam (optional)",
+  "vi": "D. Đề luyện tập chính thức của NCEES (tùy chọn)",
+  "es": "D. Examen de práctica oficial de NCEES (opcional)",
+  "zh": "D. NCEES 官方练习题（可选）"
+ },
+ "guide.d1": {
+  "en": "NCEES sells its practice exam in MyNCEES, so this app cannot include it. If you have a pack file (.json) made from your own copy, press Import pack… on its card.",
+  "vi": "NCEES bán đề luyện tập trong MyNCEES nên ứng dụng không thể kèm sẵn. Nếu bạn có tệp gói (.json) tạo từ bản của chính mình, bấm Nhập gói… trên thẻ đó.",
+  "es": "NCEES vende su examen de práctica en MyNCEES, por eso esta aplicación no puede incluirlo. Si tiene un archivo de paquete (.json) hecho con su propia copia, pulse Importar paquete… en su tarjeta.",
+  "zh": "NCEES 在 MyNCEES 中销售官方练习题，因此本应用无法内置。如果您有用自己副本制作的题库文件（.json），请在该卡片上点击“导入题库…”。"
+ },
+ "guide.d2": {
+  "en": "The app checks every question and the answer key, then shows ✓ with the number of questions. The pack stays in this browser only.",
+  "vi": "Ứng dụng kiểm tra từng câu và đáp án, rồi hiện ✓ cùng số câu. Gói chỉ nằm trong trình duyệt này.",
+  "es": "La aplicación revisa cada pregunta y la clave de respuestas y luego muestra ✓ con el número de preguntas. El paquete queda solo en este navegador.",
+  "zh": "应用会检查每道题和答案，然后显示 ✓ 和题目数量。题库只保存在此浏览器中。"
+ },
+ "hb.verified": {
+  "en": "{title} {v} · {n} pages · search ready",
+  "vi": "{title} {v} · {n} trang · sẵn sàng tìm kiếm",
+  "es": "{title} {v} · {n} páginas · búsqueda lista",
+  "zh": "{title} {v} · {n} 页 · 搜索已就绪"
+ },
+ "hb.checking": {
+  "en": "Checking your PDF and preparing search: page {a} of {b}…",
+  "vi": "Đang kiểm tra PDF và chuẩn bị tìm kiếm: trang {a} / {b}…",
+  "es": "Revisando su PDF y preparando la búsqueda: página {a} de {b}…",
+  "zh": "正在检查 PDF 并准备搜索：第 {a} / {b} 页…"
+ },
+ "hb.wrong": {
+  "en": "This PDF is not the {want}. Download the handbook from NCEES and choose that file.",
+  "vi": "Tệp PDF này không phải {want}. Hãy tải sổ tay từ NCEES và chọn đúng tệp đó.",
+  "es": "Este PDF no es el {want}. Descargue el manual de NCEES y elija ese archivo.",
+  "zh": "此 PDF 不是 {want}。请从 NCEES 下载手册并选择该文件。"
+ },
+ "hb.notext": {
+  "en": "This PDF has no searchable text (it looks like a scan). Use the original PDF from NCEES.",
+  "vi": "PDF này không có chữ để tìm (có vẻ là bản quét). Hãy dùng tệp PDF gốc từ NCEES.",
+  "es": "Este PDF no tiene texto que se pueda buscar (parece un escaneo). Use el PDF original de NCEES.",
+  "zh": "此 PDF 没有可搜索的文字（似乎是扫描件）。请使用 NCEES 的原始 PDF。"
+ },
+ "hb.short": {
+  "en": "This PDF has only {n} pages; the handbook has about 500. Download the full handbook from NCEES.",
+  "vi": "PDF này chỉ có {n} trang; sổ tay có khoảng 500 trang. Hãy tải bản đầy đủ từ NCEES.",
+  "es": "Este PDF solo tiene {n} páginas; el manual tiene unas 500. Descargue el manual completo de NCEES.",
+  "zh": "此 PDF 只有 {n} 页，手册约有 500 页。请从 NCEES 下载完整手册。"
+ },
+ "hb.otherver": {
+  "en": "You loaded version {v}. The questions here cite pages of version {want}, so page numbers may differ.",
+  "vi": "Bạn đã tải phiên bản {v}. Các câu hỏi ở đây dẫn số trang của phiên bản {want}, nên số trang có thể khác.",
+  "es": "Cargó la versión {v}. Las preguntas citan páginas de la versión {want}, así que los números de página pueden variar.",
+  "zh": "您加载的是 {v} 版。此处题目引用的是 {want} 版的页码，页码可能不同。"
+ },
+ "imp.verified": {
+  "en": "Checked: {n} questions, answer key complete ({a} scored automatically, {s} you grade yourself)",
+  "vi": "Đã kiểm tra: {n} câu, đủ đáp án ({a} câu chấm tự động, {s} câu tự chấm)",
+  "es": "Revisado: {n} preguntas, clave completa ({a} se califican automáticamente, {s} las califica usted)",
+  "zh": "已检查：{n} 道题，答案完整（{a} 道自动评分，{s} 道自评）"
+ },
+ "imp.broken": {
+  "en": "This pack has problems in: {list}. Nothing was imported.",
+  "vi": "Gói này có lỗi ở: {list}. Chưa nhập gì.",
+  "es": "Este paquete tiene problemas en: {list}. No se importó nada.",
+  "zh": "此题库有问题：{list}。未导入任何内容。"
+ },
+ "form.official": {
+  "en": "Your own copy of the official NCEES FE Civil Practice Exam, loaded from a pack file (.json). NCEES sells it, so the app cannot include it; the pack stays in this browser and is never uploaded.",
+  "vi": "Bản đề luyện tập chính thức FE Civil của NCEES do bạn sở hữu, tải từ tệp gói (.json). NCEES bán đề này nên ứng dụng không thể kèm sẵn; gói chỉ nằm trong trình duyệt này và không bao giờ được tải lên.",
+  "es": "Su propia copia del examen de práctica oficial FE Civil de NCEES, cargada desde un archivo de paquete (.json). NCEES lo vende, por eso la aplicación no puede incluirlo; el paquete queda en este navegador y nunca se sube.",
+  "zh": "您自己的 NCEES FE Civil 官方练习题副本，从题库文件（.json）载入。NCEES 出售该练习题，因此本应用无法内置；题库只保存在此浏览器中，绝不会上传。"
+ },
+ "foot.disc": {
+  "en": "A free, personal, non-commercial tool made to help candidates test themselves. Not affiliated with or endorsed by NCEES; NCEES, FE and PE are trademarks of NCEES. The built-in questions are original practice items written from publicly available references, not NCEES exam questions, and they may contain errors. You use this tool at your own responsibility: check everything against official NCEES materials.",
+  "vi": "Công cụ cá nhân, miễn phí, phi thương mại, giúp thí sinh tự kiểm tra. Không liên kết và không được NCEES xác nhận; NCEES, FE và PE là nhãn hiệu của NCEES. Các câu hỏi có sẵn là câu luyện tập tự soạn dựa trên tài liệu công khai, không phải câu hỏi thi của NCEES, và có thể có sai sót. Bạn tự chịu trách nhiệm khi sử dụng công cụ này: hãy đối chiếu mọi nội dung với tài liệu chính thức của NCEES.",
+  "es": "Herramienta personal, gratuita y sin fines comerciales, hecha para que los candidatos se autoevalúen. No está afiliada ni respaldada por NCEES; NCEES, FE y PE son marcas de NCEES. Las preguntas incluidas son ejercicios originales basados en fuentes públicas, no preguntas de examen de NCEES, y pueden contener errores. Usted usa esta herramienta bajo su propia responsabilidad: verifique todo con los materiales oficiales de NCEES.",
+  "zh": "这是一个免费的个人非商业工具，旨在帮助考生自我测试。本工具与 NCEES 无关，也未获其认可；NCEES、FE 和 PE 是 NCEES 的商标。内置题目是依据公开资料编写的原创练习题，并非 NCEES 考题，可能存在错误。使用本工具的责任由您自行承担：请以 NCEES 官方资料为准核对所有内容。"
+ },
+ "notice.title": {
+  "en": "Free and non-commercial.",
+  "vi": "Miễn phí và phi thương mại.",
+  "es": "Gratuita y sin fines comerciales.",
+  "zh": "免费、非商业。"
+ },
+ "foot.priv": {
+  "en": "No account and no server: your answers, results and handbook file stay in this browser.",
+  "vi": "Không cần tài khoản, không có máy chủ: câu trả lời, kết quả và tệp sổ tay của bạn chỉ nằm trong trình duyệt này.",
+  "es": "Sin cuenta ni servidor: sus respuestas, resultados y el archivo del manual se quedan en este navegador.",
+  "zh": "无需账户，没有服务器：您的答案、成绩和手册文件都只保存在此浏览器中。"
+ },
+ "exam.rules": {
+  "en": "{n} questions in {s} sections of {per}, {time} of exam time, an optional {brk}-minute break.",
+  "vi": "{n} câu hỏi trong {s} phần, mỗi phần {per} câu, {time} thời gian làm bài, giờ nghỉ tùy chọn {brk} phút.",
+  "es": "{n} preguntas en {s} secciones de {per}, {time} de tiempo de examen y un descanso opcional de {brk} minutos.",
+  "zh": "共 {n} 题，分 {s} 部分，每部分 {per} 题，考试时间 {time}，可选 {brk} 分钟休息。"
+ },
+ "exam.test": {
+  "en": "Test mode",
+  "vi": "Chế độ thi",
+  "es": "Modo examen",
+  "zh": "考试模式"
+ },
+ "exam.practice": {
+  "en": "Practice mode",
+  "vi": "Chế độ luyện tập",
+  "es": "Modo práctica",
+  "zh": "练习模式"
+ },
+ "exam.inprogT": {
+  "en": "A test is in progress.",
+  "vi": "Đang có một bài thi dở dang.",
+  "es": "Hay un examen en curso.",
+  "zh": "有一场考试正在进行。"
+ },
+ "exam.inprogP": {
+  "en": "A practice session is in progress.",
+  "vi": "Đang có một buổi luyện tập dở dang.",
+  "es": "Hay una práctica en curso.",
+  "zh": "有一次练习正在进行。"
+ },
+ "exam.resume": {
+  "en": "Continue",
+  "vi": "Tiếp tục",
+  "es": "Continuar",
+  "zh": "继续"
+ },
+ "exam.discard": {
+  "en": "Discard",
+  "vi": "Hủy bỏ",
+  "es": "Descartar",
+  "zh": "放弃"
+ },
+ "exam.discardq": {
+  "en": "Discard this attempt?",
+  "vi": "Hủy lần làm bài này?",
+  "es": "¿Descartar este intento?",
+  "zh": "放弃本次作答？"
+ },
+ "exam.discardb": {
+  "en": "Its answers and time will be deleted and it will not count in your progress.",
+  "vi": "Câu trả lời và thời gian sẽ bị xóa và không được tính vào tiến độ.",
+  "es": "Se borrarán sus respuestas y tiempo, y no contará en su progreso.",
+  "zh": "其答案和用时将被删除，不计入进度。"
+ },
+ "exam.checking": {
+  "en": "Checking…",
+  "vi": "Đang kiểm tra…",
+  "es": "Comprobando…",
+  "zh": "检查中…"
+ },
+ "form.mock1": {
+  "en": "110 original questions in the NCEES specification proportions, each with a hint, a step-by-step solution, calculator keystrokes and why each wrong option is wrong.",
+  "vi": "110 câu hỏi tự soạn theo tỉ lệ đề cương NCEES, mỗi câu có gợi ý, lời giải từng bước, phím bấm máy tính và lý do vì sao các đáp án khác sai.",
+  "es": "110 preguntas originales en las proporciones de la especificación NCEES, cada una con pista, solución paso a paso, teclas de calculadora y por qué cada opción incorrecta es incorrecta.",
+  "zh": "110 道原创题，按 NCEES 考纲比例分布，每题附提示、分步解答、计算器按键，以及每个错误选项为何错误。"
+ },
+ "form.mock2": {
+  "en": "Your own exam pack. Import a private pack file (.json) from your computer; it stays in this browser and is never uploaded.",
+  "vi": "Gói đề của riêng bạn. Nhập tệp gói riêng (.json) từ máy tính; tệp chỉ nằm trong trình duyệt này và không bao giờ được tải lên.",
+  "es": "Su propio paquete de examen. Importe un archivo privado (.json) desde su equipo; queda en este navegador y nunca se sube.",
+  "zh": "您自己的题库包。从电脑导入私有题库文件（.json），它只保存在此浏览器中，绝不会上传。"
+ },
+ "form.mock3": {
+  "en": "110 new original questions in the NCEES specification proportions, each with a hint, a step-by-step solution, calculator keystrokes where there is a calculation, and why each wrong option is wrong.",
+  "vi": "110 câu hỏi tự soạn mới theo tỉ lệ đề cương NCEES, mỗi câu có gợi ý, lời giải từng bước, phím bấm máy tính cho các bước tính, và lý do vì sao các đáp án khác sai.",
+  "es": "110 nuevas preguntas originales en las proporciones de la especificación NCEES, cada una con pista, solución paso a paso, teclas de calculadora cuando hay cálculo y por qué cada opción incorrecta es incorrecta.",
+  "zh": "110 道全新原创题，按 NCEES 考纲比例分布，每题附提示、分步解答、需计算时的计算器按键，以及每个错误选项为何错误。"
+ },
+ "imp.need": {
+  "en": "Import the pack file ({file}) once.",
+  "vi": "Nhập tệp gói ({file}) một lần.",
+  "es": "Importe el archivo del paquete ({file}) una vez.",
+  "zh": "导入题库文件（{file}）一次即可。"
+ },
+ "imp.choose": {
+  "en": "Import pack…",
+  "vi": "Nhập gói…",
+  "es": "Importar paquete…",
+  "zh": "导入题库…"
+ },
+ "imp.ready": {
+  "en": "Imported: {name} ({n} questions)",
+  "vi": "Đã nhập: {name} ({n} câu)",
+  "es": "Importado: {name} ({n} preguntas)",
+  "zh": "已导入：{name}（{n} 题）"
+ },
+ "imp.replace": {
+  "en": "Replace",
+  "vi": "Thay thế",
+  "es": "Reemplazar",
+  "zh": "替换"
+ },
+ "imp.bad": {
+  "en": "This file is not an exam pack for this app.",
+  "vi": "Tệp này không phải gói đề của ứng dụng này.",
+  "es": "Este archivo no es un paquete de examen de esta aplicación.",
+  "zh": "此文件不是本应用的题库包。"
+ },
+ "imp.wrong": {
+  "en": "This pack is for a different slot, not {name}.",
+  "vi": "Gói này dành cho mục khác, không phải {name}.",
+  "es": "Este paquete es para otro espacio, no para {name}.",
+  "zh": "此题库包属于其他位置，不是 {name}。"
+ },
+ "hb.title": {
+  "en": "Reference handbook",
+  "vi": "Sổ tay tham khảo",
+  "es": "Manual de referencia",
+  "zh": "参考手册"
+ },
+ "hb.ready": {
+  "en": "Loaded in this browser: {name} ({mb} MB)",
+  "vi": "Đã tải trong trình duyệt này: {name} ({mb} MB)",
+  "es": "Cargado en este navegador: {name} ({mb} MB)",
+  "zh": "已加载到此浏览器：{name}（{mb} MB）"
+ },
+ "hb.missing": {
+  "en": "Not loaded yet. Choose your PDF copy ({file}) once; it stays in this browser.",
+  "vi": "Chưa tải. Chọn bản PDF của bạn ({file}) một lần; tệp sẽ ở lại trong trình duyệt này.",
+  "es": "Aún no se ha cargado. Elija su copia en PDF ({file}) una vez; queda en este navegador.",
+  "zh": "尚未加载。选择您的 PDF 副本（{file}）一次，它会保存在此浏览器中。"
+ },
+ "hb.choose": {
+  "en": "Choose PDF…",
+  "vi": "Chọn PDF…",
+  "es": "Elegir PDF…",
+  "zh": "选择 PDF…"
+ },
+ "hb.change": {
+  "en": "Change file",
+  "vi": "Đổi tệp",
+  "es": "Cambiar archivo",
+  "zh": "更换文件"
+ },
+ "hb.pick1": {
+  "en": "Choose your copy of the handbook PDF ({file}).",
+  "vi": "Chọn bản PDF sổ tay của bạn ({file}).",
+  "es": "Elija su copia del manual en PDF ({file}).",
+  "zh": "选择您的手册 PDF 副本（{file}）。"
+ },
+ "hb.pick2": {
+  "en": "It is kept in this browser, so you choose it only once. It is never uploaded. NCEES gives the handbook free in your MyNCEES account.",
+  "vi": "Tệp được giữ trong trình duyệt nên bạn chỉ chọn một lần. Tệp không bao giờ được tải lên. NCEES cung cấp sổ tay miễn phí trong tài khoản MyNCEES.",
+  "es": "Se guarda en este navegador, así que lo elige una sola vez. Nunca se sube. NCEES ofrece el manual gratis en su cuenta MyNCEES.",
+  "zh": "它保存在此浏览器中，只需选择一次，绝不会上传。NCEES 在 MyNCEES 账户中免费提供手册。"
+ },
+ "hb.notpdf": {
+  "en": "That file is not a PDF.",
+  "vi": "Tệp đó không phải PDF.",
+  "es": "Ese archivo no es un PDF.",
+  "zh": "该文件不是 PDF。"
+ },
+ "hb.bad": {
+  "en": "The PDF could not be opened.",
+  "vi": "Không mở được tệp PDF.",
+  "es": "No se pudo abrir el PDF.",
+  "zh": "无法打开该 PDF。"
+ },
+ "hb.loading": {
+  "en": "Opening the handbook…",
+  "vi": "Đang mở sổ tay…",
+  "es": "Abriendo el manual…",
+  "zh": "正在打开手册…"
+ },
+ "hb.searchph": {
+  "en": "Search the handbook",
+  "vi": "Tìm trong sổ tay",
+  "es": "Buscar en el manual",
+  "zh": "搜索手册"
+ },
+ "hb.search": {
+  "en": "Search",
+  "vi": "Tìm",
+  "es": "Buscar",
+  "zh": "搜索"
+ },
+ "hb.bookmarks": {
+  "en": "Bookmarks",
+  "vi": "Mục lục",
+  "es": "Marcadores",
+  "zh": "书签"
+ },
+ "hb.fit": {
+  "en": "Fit width",
+  "vi": "Vừa chiều rộng",
+  "es": "Ajustar ancho",
+  "zh": "适合宽度"
+ },
+ "hb.count": {
+  "en": "{a} of {b}",
+  "vi": "{a} / {b}",
+  "es": "{a} de {b}",
+  "zh": "第 {a} / {b} 个"
+ },
+ "hb.none": {
+  "en": "No matches",
+  "vi": "Không tìm thấy",
+  "es": "Sin coincidencias",
+  "zh": "无匹配"
+ },
+ "hb.wait": {
+  "en": "Preparing search…",
+  "vi": "Đang chuẩn bị tìm kiếm…",
+  "es": "Preparando la búsqueda…",
+  "zh": "正在准备搜索…"
+ },
+ "hb.indexing": {
+  "en": "Preparing search: page {a} of {b} (first time only)",
+  "vi": "Đang chuẩn bị tìm kiếm: trang {a} / {b} (chỉ lần đầu)",
+  "es": "Preparando la búsqueda: página {a} de {b} (solo la primera vez)",
+  "zh": "正在准备搜索：第 {a} / {b} 页（仅首次）"
+ },
+ "hb.results": {
+  "en": "Results",
+  "vi": "Kết quả",
+  "es": "Resultados",
+  "zh": "结果"
+ },
+ "hb.page": {
+  "en": "p.",
+  "vi": "tr.",
+  "es": "p.",
+  "zh": "第"
+ },
+ "hb.more": {
+  "en": "Showing the first 400 matches. Add a word to narrow the search.",
+  "vi": "Hiển thị 400 kết quả đầu. Thêm từ để thu hẹp.",
+  "es": "Se muestran las primeras 400 coincidencias. Añada una palabra para acotar.",
+  "zh": "仅显示前 400 个匹配。请添加关键词以缩小范围。"
+ },
+ "hb.nobm": {
+  "en": "This PDF has no bookmarks.",
+  "vi": "PDF này không có mục lục.",
+  "es": "Este PDF no tiene marcadores.",
+  "zh": "此 PDF 没有书签。"
+ },
+ "intro.title": {
+  "en": "{exam}, {form}: test mode",
+  "vi": "{exam}, {form}: chế độ thi",
+  "es": "{exam}, {form}: modo examen",
+  "zh": "{exam}，{form}：考试模式"
+ },
+ "intro.l1": {
+  "en": "{n} questions in {s} sections ({per}).",
+  "vi": "{n} câu hỏi trong {s} phần ({per}).",
+  "es": "{n} preguntas en {s} secciones ({per}).",
+  "zh": "{n} 道题，分 {s} 部分（{per}）。"
+ },
+ "intro.l2": {
+  "en": "One exam clock of {time} covers both sections. It runs from the first question and is shown at the top right; click it to hide or show it.",
+  "vi": "Một đồng hồ {time} cho cả hai phần. Đồng hồ chạy từ câu đầu tiên và hiện ở góc trên bên phải; bấm vào để ẩn hoặc hiện.",
+  "es": "Un reloj de {time} cubre ambas secciones. Corre desde la primera pregunta y aparece arriba a la derecha; haga clic para ocultarlo o mostrarlo.",
+  "zh": "一个 {time} 的考试计时覆盖两个部分，从第一题开始计时，显示在右上角；点击可隐藏或显示。"
+ },
+ "intro.l3": {
+  "en": "Flag questions to come back to. At the end of each section the review screen lists unanswered and flagged questions.",
+  "vi": "Đánh dấu câu muốn xem lại. Cuối mỗi phần, màn hình xem lại liệt kê các câu chưa làm và câu đã đánh dấu.",
+  "es": "Marque las preguntas a las que quiera volver. Al final de cada sección, la pantalla de revisión muestra las preguntas sin responder y marcadas.",
+  "zh": "可标记需要回看的题目。每部分结束时，复查界面会列出未答和已标记的题目。"
+ },
+ "intro.l4": {
+  "en": "Once you submit section 1 you cannot return to it. You may then take an optional {brk}-minute break; any break time beyond {brk} minutes comes off your exam time.",
+  "vi": "Sau khi nộp phần 1, bạn không thể quay lại. Sau đó bạn có thể nghỉ tùy chọn {brk} phút; thời gian nghỉ quá {brk} phút sẽ bị trừ vào thời gian thi.",
+  "es": "Una vez enviada la sección 1 no podrá volver a ella. Luego puede tomar un descanso opcional de {brk} minutos; el tiempo que pase de {brk} minutos se descuenta del examen.",
+  "zh": "提交第 1 部分后将无法返回。之后可选择休息 {brk} 分钟；超过 {brk} 分钟的休息时间将从考试时间中扣除。"
+ },
+ "intro.l6": {
+  "en": "The reference handbook opens on the left of the questions, as in the real CBT; use its search box, not Ctrl+F.",
+  "vi": "Sổ tay tham khảo mở bên trái câu hỏi, giống bài thi CBT thật; dùng ô tìm kiếm của sổ tay, không dùng Ctrl+F.",
+  "es": "El manual se abre a la izquierda de las preguntas, como en el CBT real; use su buscador, no Ctrl+F.",
+  "zh": "与真实机考一样，参考手册在题目左侧打开；请使用其搜索框，而不是 Ctrl+F。"
+ },
+ "intro.l7": {
+  "en": "There are no hints or explanations in test mode. Your score, area breakdown and every answer appear when you finish.",
+  "vi": "Chế độ thi không có gợi ý hay giải thích. Điểm, phân tích theo lĩnh vực và từng câu trả lời hiện ra khi bạn hoàn thành.",
+  "es": "En modo examen no hay pistas ni explicaciones. Su puntuación, el desglose por área y cada respuesta aparecen al terminar.",
+  "zh": "考试模式没有提示和讲解。完成后显示分数、各领域分析和每题作答。"
+ },
+ "intro.keys": {
+  "en": "Keyboard: A–D choose an answer, ← → move between questions, F flags, H opens the handbook.",
+  "vi": "Bàn phím: A–D chọn đáp án, ← → chuyển câu, F đánh dấu, H mở sổ tay.",
+  "es": "Teclado: A–D eligen respuesta, ← → cambian de pregunta, F marca, H abre el manual.",
+  "zh": "键盘：A–D 选择答案，← → 切换题目，F 标记，H 打开手册。"
+ },
+ "intro.start": {
+  "en": "Begin the exam",
+  "vi": "Bắt đầu làm bài",
+  "es": "Comenzar el examen",
+  "zh": "开始考试"
+ },
+ "setup.title": {
+  "en": "{form}: practice mode",
+  "vi": "{form}: chế độ luyện tập",
+  "es": "{form}: modo práctica",
+  "zh": "{form}：练习模式"
+ },
+ "setup.sub": {
+  "en": "The 5:20 exam clock (scaled to the questions you choose) never stops you: past zero it records your overtime. Each question shows a 2.9-minute countdown so you learn the pace, and your time on every question is recorded. Hint points you to the right handbook page; Explain shows the full solution and locks your answer. Pause any time and continue later.",
+  "vi": "Đồng hồ thi 5:20 (tính theo số câu bạn chọn) không bao giờ dừng bài: khi về 0 sẽ ghi lại thời gian vượt. Mỗi câu có đồng hồ đếm ngược 2,9 phút để bạn quen nhịp độ, và thời gian từng câu được ghi lại. Gợi ý chỉ đến trang sổ tay cần mở; Giải thích hiện lời giải đầy đủ và khóa câu trả lời. Có thể tạm dừng bất cứ lúc nào và làm tiếp sau.",
+  "es": "El reloj de 5:20 (ajustado a las preguntas elegidas) nunca lo detiene: pasado cero registra el tiempo extra. Cada pregunta muestra una cuenta regresiva de 2,9 minutos para aprender el ritmo, y se registra su tiempo en cada una. Pista le lleva a la página correcta del manual; Explicar muestra la solución completa y fija su respuesta. Pause cuando quiera y continúe después.",
+  "zh": "5:20 考试计时（按所选题量折算）不会中止练习：归零后记录超时。每题显示 2.9 分钟倒计时，帮助您熟悉节奏，并记录每题用时。提示指向手册中的正确页面；讲解显示完整解答并锁定答案。可随时暂停，稍后继续。"
+ },
+ "setup.which": {
+  "en": "Questions",
+  "vi": "Câu hỏi",
+  "es": "Preguntas",
+  "zh": "题目"
+ },
+ "setup.all": {
+  "en": "All {n}",
+  "vi": "Tất cả {n}",
+  "es": "Las {n}",
+  "zh": "全部 {n} 题"
+ },
+ "setup.byarea": {
+  "en": "By knowledge area",
+  "vi": "Theo lĩnh vực",
+  "es": "Por área",
+  "zh": "按知识领域"
+ },
+ "setup.missed": {
+  "en": "Missed last time ({n})",
+  "vi": "Câu sai lần trước ({n})",
+  "es": "Falladas la última vez ({n})",
+  "zh": "上次答错（{n}）"
+ },
+ "setup.selall": {
+  "en": "Select all",
+  "vi": "Chọn tất cả",
+  "es": "Seleccionar todo",
+  "zh": "全选"
+ },
+ "setup.selnone": {
+  "en": "Clear",
+  "vi": "Bỏ chọn",
+  "es": "Ninguno",
+  "zh": "清除"
+ },
+ "setup.order": {
+  "en": "Order",
+  "vi": "Thứ tự",
+  "es": "Orden",
+  "zh": "顺序"
+ },
+ "setup.seq": {
+  "en": "In order",
+  "vi": "Theo thứ tự",
+  "es": "En orden",
+  "zh": "按顺序"
+ },
+ "setup.rand": {
+  "en": "Shuffled",
+  "vi": "Xáo trộn",
+  "es": "Aleatorio",
+  "zh": "随机"
+ },
+ "setup.start": {
+  "en": "Start practice",
+  "vi": "Bắt đầu luyện tập",
+  "es": "Empezar práctica",
+  "zh": "开始练习"
+ },
+ "setup.noarea": {
+  "en": "Choose at least one area.",
+  "vi": "Chọn ít nhất một lĩnh vực.",
+  "es": "Elija al menos un área.",
+  "zh": "请至少选择一个领域。"
+ },
+ "mode.test": {
+  "en": "Test",
+  "vi": "Thi",
+  "es": "Examen",
+  "zh": "考试"
+ },
+ "mode.practice": {
+  "en": "Practice",
+  "vi": "Luyện tập",
+  "es": "Práctica",
+  "zh": "练习"
+ },
+ "cbt.section": {
+  "en": "Section {a} of {b}",
+  "vi": "Phần {a} / {b}",
+  "es": "Sección {a} de {b}",
+  "zh": "第 {a} / {b} 部分"
+ },
+ "cbt.qof": {
+  "en": "Question {a} of {b}",
+  "vi": "Câu {a} / {b}",
+  "es": "Pregunta {a} de {b}",
+  "zh": "第 {a} / {b} 题"
+ },
+ "cbt.remaining": {
+  "en": "Time remaining",
+  "vi": "Thời gian còn lại",
+  "es": "Tiempo restante",
+  "zh": "剩余时间"
+ },
+ "cbt.elapsed": {
+  "en": "Time used",
+  "vi": "Đã dùng",
+  "es": "Tiempo usado",
+  "zh": "已用时间"
+ },
+ "cbt.hideclock": {
+  "en": "Click to hide or show the clock",
+  "vi": "Bấm để ẩn hoặc hiện đồng hồ",
+  "es": "Haga clic para ocultar o mostrar el reloj",
+  "zh": "点击隐藏或显示计时"
+ },
+ "cbt.hidden": {
+  "en": "Hidden",
+  "vi": "Đã ẩn",
+  "es": "Oculto",
+  "zh": "已隐藏"
+ },
+ "cbt.qtimer": {
+  "en": "Question pace",
+  "vi": "Nhịp mỗi câu",
+  "es": "Ritmo por pregunta",
+  "zh": "每题节奏"
+ },
+ "cbt.pacehint": {
+  "en": "Advisory {pace}-minute target per question. It never stops you.",
+  "vi": "Mục tiêu tham khảo {pace} phút mỗi câu. Không bao giờ chặn bạn.",
+  "es": "Objetivo orientativo de {pace} minutos por pregunta. Nunca lo detiene.",
+  "zh": "每题建议 {pace} 分钟，仅供参考，不会强制停止。"
+ },
+ "cbt.flag": {
+  "en": "Flag for review",
+  "vi": "Đánh dấu xem lại",
+  "es": "Marcar para revisar",
+  "zh": "标记复查"
+ },
+ "cbt.flagged": {
+  "en": "Flagged",
+  "vi": "Đã đánh dấu",
+  "es": "Marcada",
+  "zh": "已标记"
+ },
+ "cbt.handbook": {
+  "en": "Reference Handbook",
+  "vi": "Sổ tay tham khảo",
+  "es": "Manual de referencia",
+  "zh": "参考手册"
+ },
+ "cbt.hint": {
+  "en": "Hint",
+  "vi": "Gợi ý",
+  "es": "Pista",
+  "zh": "提示"
+ },
+ "cbt.explain": {
+  "en": "Explain",
+  "vi": "Giải thích",
+  "es": "Explicar",
+  "zh": "讲解"
+ },
+ "cbt.pause": {
+  "en": "Pause",
+  "vi": "Tạm dừng",
+  "es": "Pausa",
+  "zh": "暂停"
+ },
+ "cbt.paused": {
+  "en": "Paused",
+  "vi": "Đã tạm dừng",
+  "es": "En pausa",
+  "zh": "已暂停"
+ },
+ "cbt.pausedsub": {
+  "en": "The clocks are stopped and your place is saved. You can close the page and continue later from the exam page.",
+  "vi": "Đồng hồ đã dừng và vị trí của bạn đã được lưu. Bạn có thể đóng trang và tiếp tục sau từ trang kỳ thi.",
+  "es": "Los relojes están detenidos y su lugar está guardado. Puede cerrar la página y continuar después desde la página del examen.",
+  "zh": "计时已停止，进度已保存。您可以关闭页面，稍后从考试页面继续。"
+ },
+ "cbt.resume": {
+  "en": "Resume",
+  "vi": "Tiếp tục",
+  "es": "Reanudar",
+  "zh": "继续"
+ },
+ "cbt.question": {
+  "en": "Question",
+  "vi": "Câu",
+  "es": "Pregunta",
+  "zh": "题"
+ },
+ "cbt.bankno": {
+  "en": "Bank #{n}",
+  "vi": "Mã câu #{n}",
+  "es": "Banco n.º {n}",
+  "zh": "题库 #{n}"
+ },
+ "cbt.prev": {
+  "en": "Previous",
+  "vi": "Trước",
+  "es": "Anterior",
+  "zh": "上一题"
+ },
+ "cbt.next": {
+  "en": "Next",
+  "vi": "Tiếp",
+  "es": "Siguiente",
+  "zh": "下一题"
+ },
+ "cbt.reviewscreen": {
+  "en": "Review screen",
+  "vi": "Màn hình xem lại",
+  "es": "Pantalla de revisión",
+  "zh": "复查界面"
+ },
+ "cbt.navigator": {
+  "en": "Navigator",
+  "vi": "Danh sách câu",
+  "es": "Navegador",
+  "zh": "题目导航"
+ },
+ "cbt.reviewing": {
+  "en": "Reviewing {what}: {a} of {b}",
+  "vi": "Đang xem lại {what}: {a} / {b}",
+  "es": "Revisando {what}: {a} de {b}",
+  "zh": "正在复查{what}：{a} / {b}"
+ },
+ "rk.all": {
+  "en": "all",
+  "vi": "tất cả",
+  "es": "todas",
+  "zh": "全部"
+ },
+ "rk.incomplete": {
+  "en": "unanswered",
+  "vi": "chưa làm",
+  "es": "sin responder",
+  "zh": "未答"
+ },
+ "rk.flagged": {
+  "en": "flagged",
+  "vi": "đã đánh dấu",
+  "es": "marcadas",
+  "zh": "已标记"
+ },
+ "cbt.drag": {
+  "en": "Drag to resize",
+  "vi": "Kéo để đổi kích thước",
+  "es": "Arrastre para cambiar el tamaño",
+  "zh": "拖动调整大小"
+ },
+ "cbt.selectall": {
+  "en": "Select all that apply.",
+  "vi": "Chọn tất cả đáp án đúng.",
+  "es": "Seleccione todas las que correspondan.",
+  "zh": "选择所有正确项。"
+ },
+ "cbt.youranswer": {
+  "en": "Your answer:",
+  "vi": "Câu trả lời:",
+  "es": "Su respuesta:",
+  "zh": "您的答案："
+ },
+ "cbt.selfans": {
+  "en": "Your answer (write what you would click or enter):",
+  "vi": "Câu trả lời (ghi điều bạn sẽ chọn hoặc nhập):",
+  "es": "Su respuesta (escriba lo que haría clic o ingresaría):",
+  "zh": "您的答案（写下您会点击或输入的内容）："
+ },
+ "cbt.selfhint": {
+  "en": "This item type is graded by you against the solution after the exam.",
+  "vi": "Loại câu này do bạn tự chấm theo lời giải sau khi thi.",
+  "es": "Este tipo de pregunta lo califica usted con la solución después del examen.",
+  "zh": "此题型在考试结束后由您对照解答自行评分。"
+ },
+ "rev.title": {
+  "en": "Section {a} review",
+  "vi": "Xem lại phần {a}",
+  "es": "Revisión de la sección {a}",
+  "zh": "第 {a} 部分复查"
+ },
+ "rev.navtitle": {
+  "en": "Question navigator",
+  "vi": "Danh sách câu hỏi",
+  "es": "Navegador de preguntas",
+  "zh": "题目导航"
+ },
+ "rev.instr": {
+  "en": "Click a question to go to it, or review a group.",
+  "vi": "Bấm vào một câu để đi tới, hoặc xem lại theo nhóm.",
+  "es": "Haga clic en una pregunta para ir a ella o revise un grupo.",
+  "zh": "点击题目前往，或按组复查。"
+ },
+ "rev.answered": {
+  "en": "Answered",
+  "vi": "Đã làm",
+  "es": "Respondida",
+  "zh": "已答"
+ },
+ "rev.unanswered": {
+  "en": "Unanswered",
+  "vi": "Chưa làm",
+  "es": "Sin responder",
+  "zh": "未答"
+ },
+ "rev.unseen": {
+  "en": "Not seen",
+  "vi": "Chưa xem",
+  "es": "No vista",
+  "zh": "未查看"
+ },
+ "rev.all": {
+  "en": "Review all",
+  "vi": "Xem lại tất cả",
+  "es": "Revisar todas",
+  "zh": "复查全部"
+ },
+ "rev.incomplete": {
+  "en": "Review unanswered",
+  "vi": "Xem câu chưa làm",
+  "es": "Revisar sin responder",
+  "zh": "复查未答"
+ },
+ "rev.flaggedbtn": {
+  "en": "Review flagged",
+  "vi": "Xem câu đánh dấu",
+  "es": "Revisar marcadas",
+  "zh": "复查已标记"
+ },
+ "rev.back": {
+  "en": "Return to question",
+  "vi": "Quay lại câu hỏi",
+  "es": "Volver a la pregunta",
+  "zh": "返回题目"
+ },
+ "rev.submit": {
+  "en": "Submit section",
+  "vi": "Nộp phần thi",
+  "es": "Enviar sección",
+  "zh": "提交本部分"
+ },
+ "rev.submitlast": {
+  "en": "Submit exam",
+  "vi": "Nộp bài thi",
+  "es": "Enviar examen",
+  "zh": "提交考试"
+ },
+ "rev.finish": {
+  "en": "Finish practice",
+  "vi": "Kết thúc luyện tập",
+  "es": "Terminar práctica",
+  "zh": "结束练习"
+ },
+ "sub.title": {
+  "en": "Submit section {a}?",
+  "vi": "Nộp phần {a}?",
+  "es": "¿Enviar la sección {a}?",
+  "zh": "提交第 {a} 部分？"
+ },
+ "sub.titlelast": {
+  "en": "Submit the exam?",
+  "vi": "Nộp bài thi?",
+  "es": "¿Enviar el examen?",
+  "zh": "提交考试？"
+ },
+ "sub.unans": {
+  "en": "{n} questions are unanswered.",
+  "vi": "Còn {n} câu chưa làm.",
+  "es": "Hay {n} preguntas sin responder.",
+  "zh": "有 {n} 道题未作答。"
+ },
+ "sub.body": {
+  "en": "After you submit section {a} you cannot return to it or change its answers.",
+  "vi": "Sau khi nộp phần {a}, bạn không thể quay lại hoặc sửa câu trả lời.",
+  "es": "Después de enviar la sección {a} no podrá volver ni cambiar sus respuestas.",
+  "zh": "提交第 {a} 部分后，将无法返回或修改答案。"
+ },
+ "sub.bodylast": {
+  "en": "This ends the exam and shows your results.",
+  "vi": "Thao tác này kết thúc bài thi và hiện kết quả.",
+  "es": "Esto termina el examen y muestra sus resultados.",
+  "zh": "这将结束考试并显示成绩。"
+ },
+ "sub.ok": {
+  "en": "Submit section",
+  "vi": "Nộp phần thi",
+  "es": "Enviar sección",
+  "zh": "提交本部分"
+ },
+ "sub.oklast": {
+  "en": "Submit exam",
+  "vi": "Nộp bài thi",
+  "es": "Enviar examen",
+  "zh": "提交考试"
+ },
+ "fin.title": {
+  "en": "Finish this practice session?",
+  "vi": "Kết thúc buổi luyện tập?",
+  "es": "¿Terminar esta práctica?",
+  "zh": "结束本次练习？"
+ },
+ "fin.body": {
+  "en": "Your answers and times are saved to your progress. Unanswered questions are not counted against your history.",
+  "vi": "Câu trả lời và thời gian được lưu vào tiến độ. Câu chưa làm không bị tính vào lịch sử.",
+  "es": "Sus respuestas y tiempos se guardan en su progreso. Las preguntas sin responder no cuentan en su historial.",
+  "zh": "答案和用时将保存到进度中。未作答的题目不计入历史。"
+ },
+ "fin.ok": {
+  "en": "Finish",
+  "vi": "Kết thúc",
+  "es": "Terminar",
+  "zh": "结束"
+ },
+ "brk.done": {
+  "en": "Section {a} submitted",
+  "vi": "Đã nộp phần {a}",
+  "es": "Sección {a} enviada",
+  "zh": "第 {a} 部分已提交"
+ },
+ "brk.title": {
+  "en": "Optional {m}-minute break",
+  "vi": "Giờ nghỉ tùy chọn {m} phút",
+  "es": "Descanso opcional de {m} minutos",
+  "zh": "可选 {m} 分钟休息"
+ },
+ "brk.ask": {
+  "en": "You may take a scheduled break of up to {m} minutes before section 2.",
+  "vi": "Bạn có thể nghỉ tối đa {m} phút trước phần 2.",
+  "es": "Puede tomar un descanso programado de hasta {m} minutos antes de la sección 2.",
+  "zh": "进入第 2 部分前，您可以休息最多 {m} 分钟。"
+ },
+ "brk.rule": {
+  "en": "If the break runs longer, the extra time comes off your exam time, as at the test center.",
+  "vi": "Nếu nghỉ lâu hơn, thời gian vượt sẽ bị trừ vào thời gian thi, như tại trung tâm thi.",
+  "es": "Si el descanso se alarga, el exceso se descuenta del tiempo de examen, como en el centro.",
+  "zh": "若休息超时，超出部分将从考试时间中扣除，与考场规则一致。"
+ },
+ "brk.take": {
+  "en": "Start break",
+  "vi": "Bắt đầu nghỉ",
+  "es": "Iniciar descanso",
+  "zh": "开始休息"
+ },
+ "brk.skip": {
+  "en": "Skip break, begin section {a}",
+  "vi": "Bỏ nghỉ, bắt đầu phần {a}",
+  "es": "Omitir descanso, iniciar sección {a}",
+  "zh": "跳过休息，开始第 {a} 部分"
+ },
+ "brk.on": {
+  "en": "Scheduled break",
+  "vi": "Giờ nghỉ",
+  "es": "Descanso programado",
+  "zh": "休息中"
+ },
+ "brk.left": {
+  "en": "Break time left",
+  "vi": "Thời gian nghỉ còn lại",
+  "es": "Tiempo de descanso restante",
+  "zh": "剩余休息时间"
+ },
+ "brk.over": {
+  "en": "Break exceeded by {t}; this is coming off your exam time.",
+  "vi": "Đã nghỉ quá {t}; phần này đang bị trừ vào thời gian thi.",
+  "es": "Descanso excedido en {t}; se está descontando del examen.",
+  "zh": "休息已超时 {t}，正在从考试时间中扣除。"
+ },
+ "brk.end": {
+  "en": "End break, begin section {a}",
+  "vi": "Kết thúc nghỉ, bắt đầu phần {a}",
+  "es": "Terminar descanso, iniciar sección {a}",
+  "zh": "结束休息，开始第 {a} 部分"
+ },
+ "hint.title": {
+  "en": "Hint",
+  "vi": "Gợi ý",
+  "es": "Pista",
+  "zh": "提示"
+ },
+ "hint.sub": {
+  "en": "Points you to the method without giving the answer.",
+  "vi": "Chỉ hướng phương pháp mà không tiết lộ đáp án.",
+  "es": "Le orienta al método sin dar la respuesta.",
+  "zh": "指出方法，但不透露答案。"
+ },
+ "hint.none": {
+  "en": "No hint for this question yet.",
+  "vi": "Câu này chưa có gợi ý.",
+  "es": "Aún no hay pista para esta pregunta.",
+  "zh": "此题暂无提示。"
+ },
+ "hint.concept": {
+  "en": "Concept",
+  "vi": "Khái niệm",
+  "es": "Concepto",
+  "zh": "概念"
+ },
+ "hint.where": {
+  "en": "Where in the handbook",
+  "vi": "Vị trí trong sổ tay",
+  "es": "Dónde en el manual",
+  "zh": "手册位置"
+ },
+ "hint.gopage": {
+  "en": "Open page {p}",
+  "vi": "Mở trang {p}",
+  "es": "Abrir la página {p}",
+  "zh": "打开第 {p} 页"
+ },
+ "hint.search": {
+  "en": "Search for",
+  "vi": "Từ khóa tìm",
+  "es": "Buscar",
+  "zh": "搜索关键词"
+ },
+ "hint.searchbtn": {
+  "en": "Open the handbook and search for this",
+  "vi": "Mở sổ tay và tìm từ này",
+  "es": "Abrir el manual y buscar esto",
+  "zh": "打开手册并搜索此词"
+ },
+ "hint.formula": {
+  "en": "Formula or table",
+  "vi": "Công thức hoặc bảng",
+  "es": "Fórmula o tabla",
+  "zh": "公式或表格"
+ },
+ "hint.why": {
+  "en": "Why it applies",
+  "vi": "Vì sao áp dụng",
+  "es": "Por qué se aplica",
+  "zh": "为何适用"
+ },
+ "exp.title": {
+  "en": "Explanation",
+  "vi": "Giải thích",
+  "es": "Explicación",
+  "zh": "讲解"
+ },
+ "exp.right": {
+  "en": "Correct",
+  "vi": "Đúng",
+  "es": "Correcto",
+  "zh": "正确"
+ },
+ "exp.wrong": {
+  "en": "Incorrect: you chose {you}",
+  "vi": "Sai: bạn chọn {you}",
+  "es": "Incorrecto: eligió {you}",
+  "zh": "错误：您选择了 {you}"
+ },
+ "exp.noans": {
+  "en": "Not answered",
+  "vi": "Chưa trả lời",
+  "es": "Sin responder",
+  "zh": "未作答"
+ },
+ "exp.answer": {
+  "en": "Answer:",
+  "vi": "Đáp án:",
+  "es": "Respuesta:",
+  "zh": "答案："
+ },
+ "exp.topic": {
+  "en": "Topic:",
+  "vi": "Chủ đề:",
+  "es": "Tema:",
+  "zh": "主题："
+ },
+ "exp.hb": {
+  "en": "Handbook",
+  "vi": "Sổ tay",
+  "es": "Manual",
+  "zh": "手册"
+ },
+ "exp.find": {
+  "en": "Find:",
+  "vi": "Cần tìm:",
+  "es": "Hallar:",
+  "zh": "求："
+ },
+ "exp.solution": {
+  "en": "Step-by-step solution",
+  "vi": "Lời giải từng bước",
+  "es": "Solución paso a paso",
+  "zh": "分步解答"
+ },
+ "exp.formula": {
+  "en": "Formula",
+  "vi": "Công thức",
+  "es": "Fórmula",
+  "zh": "公式"
+ },
+ "exp.plug": {
+  "en": "Plug in",
+  "vi": "Thay số",
+  "es": "Sustituir",
+  "zh": "代入"
+ },
+ "exp.keys": {
+  "en": "{calc} keys (example)",
+  "vi": "Phím bấm {calc} (ví dụ)",
+  "es": "Teclas de la {calc} (ejemplo)",
+  "zh": "{calc} 按键（示例）"
+ },
+ "exp.deg": {
+  "en": "DEG mode",
+  "vi": "chế độ DEG",
+  "es": "modo DEG",
+  "zh": "DEG 模式"
+ },
+ "exp.step": {
+  "en": "Step {n}",
+  "vi": "Bước {n}",
+  "es": "Paso {n}",
+  "zh": "第 {n} 步"
+ },
+ "exp.shortcut": {
+  "en": "{calc} shortcut:",
+  "vi": "Mẹo {calc}:",
+  "es": "Atajo de la {calc}:",
+  "zh": "{calc} 快捷方法："
+ },
+ "exp.why": {
+  "en": "Why the other options are wrong",
+  "vi": "Vì sao các đáp án khác sai",
+  "es": "Por qué las otras opciones son incorrectas",
+  "zh": "其他选项为何错误"
+ },
+ "exp.seesol": {
+  "en": "see the solution",
+  "vi": "xem lời giải",
+  "es": "vea la solución",
+  "zh": "见解答"
+ },
+ "res.timeup": {
+  "en": "Time is up. The exam ended automatically and your answers were scored.",
+  "vi": "Hết giờ. Bài thi tự kết thúc và đã được chấm.",
+  "es": "Se acabó el tiempo. El examen terminó automáticamente y se calificó.",
+  "zh": "时间到。考试已自动结束并评分。"
+ },
+ "res.correct": {
+  "en": "correct",
+  "vi": "đúng",
+  "es": "correctas",
+  "zh": "正确"
+ },
+ "res.above": {
+  "en": "At or above your {target}% study target.",
+  "vi": "Đạt hoặc vượt mục tiêu {target}% của bạn.",
+  "es": "En o por encima de su objetivo del {target}%.",
+  "zh": "达到或超过您的 {target}% 目标。"
+ },
+ "res.below": {
+  "en": "Below your {target}% study target.",
+  "vi": "Dưới mục tiêu {target}% của bạn.",
+  "es": "Por debajo de su objetivo del {target}%.",
+  "zh": "低于您的 {target}% 目标。"
+ },
+ "res.used": {
+  "en": "Time used",
+  "vi": "Thời gian đã dùng",
+  "es": "Tiempo usado",
+  "zh": "用时"
+ },
+ "res.avg": {
+  "en": "Average per question",
+  "vi": "Trung bình mỗi câu",
+  "es": "Promedio por pregunta",
+  "zh": "每题平均"
+ },
+ "res.pace": {
+  "en": "pace {p}",
+  "vi": "nhịp {p}",
+  "es": "ritmo {p}",
+  "zh": "节奏 {p}"
+ },
+ "res.answered": {
+  "en": "Answered",
+  "vi": "Đã làm",
+  "es": "Respondidas",
+  "zh": "已答"
+ },
+ "res.slow": {
+  "en": "Over the pace",
+  "vi": "Quá nhịp",
+  "es": "Por encima del ritmo",
+  "zh": "超过节奏"
+ },
+ "res.brkover": {
+  "en": "Break overrun",
+  "vi": "Nghỉ quá giờ",
+  "es": "Exceso de descanso",
+  "zh": "休息超时"
+ },
+ "res.sec": {
+  "en": "Section {a}",
+  "vi": "Phần {a}",
+  "es": "Sección {a}",
+  "zh": "第 {a} 部分"
+ },
+ "res.note": {
+  "en": "NCEES does not publish a passing score. The target and the pass estimate in Progress are study guides, not official results.",
+  "vi": "NCEES không công bố điểm đậu. Mục tiêu và ước tính đậu trong Tiến độ chỉ để tham khảo, không phải kết quả chính thức.",
+  "es": "NCEES no publica una nota de aprobado. El objetivo y la estimación en Progreso son guías de estudio, no resultados oficiales.",
+  "zh": "NCEES 不公布及格分数。目标和进度中的通过估计仅供学习参考，并非官方结果。"
+ },
+ "res.byarea": {
+  "en": "Score by knowledge area",
+  "vi": "Điểm theo lĩnh vực",
+  "es": "Puntuación por área",
+  "zh": "各知识领域得分"
+ },
+ "res.questions": {
+  "en": "Every question",
+  "vi": "Từng câu hỏi",
+  "es": "Cada pregunta",
+  "zh": "逐题"
+ },
+ "res.bank": {
+  "en": "Bank #",
+  "vi": "Mã câu",
+  "es": "N.º banco",
+  "zh": "题库号"
+ },
+ "res.area": {
+  "en": "Area",
+  "vi": "Lĩnh vực",
+  "es": "Área",
+  "zh": "领域"
+ },
+ "res.you": {
+  "en": "You",
+  "vi": "Bạn chọn",
+  "es": "Usted",
+  "zh": "您的答案"
+ },
+ "res.key": {
+  "en": "Key",
+  "vi": "Đáp án",
+  "es": "Clave",
+  "zh": "正确答案"
+ },
+ "res.time": {
+  "en": "Time",
+  "vi": "Thời gian",
+  "es": "Tiempo",
+  "zh": "用时"
+ },
+ "res.blank": {
+  "en": "blank",
+  "vi": "bỏ trống",
+  "es": "en blanco",
+  "zh": "空"
+ },
+ "res.review": {
+  "en": "Review",
+  "vi": "Xem lại",
+  "es": "Revisar",
+  "zh": "查看"
+ },
+ "res.f.all": {
+  "en": "All",
+  "vi": "Tất cả",
+  "es": "Todas",
+  "zh": "全部"
+ },
+ "res.f.wrong": {
+  "en": "Wrong",
+  "vi": "Sai",
+  "es": "Incorrectas",
+  "zh": "答错"
+ },
+ "res.f.flagged": {
+  "en": "Flagged",
+  "vi": "Đã đánh dấu",
+  "es": "Marcadas",
+  "zh": "已标记"
+ },
+ "res.f.slow": {
+  "en": "Over pace",
+  "vi": "Quá nhịp",
+  "es": "Lentas",
+  "zh": "超过节奏"
+ },
+ "res.backexam": {
+  "en": "Back to the exam page",
+  "vi": "Về trang kỳ thi",
+  "es": "Volver a la página del examen",
+  "zh": "返回考试页面"
+ },
+ "res.reviewmode": {
+  "en": "Review",
+  "vi": "Xem lại",
+  "es": "Revisión",
+  "zh": "复查"
+ },
+ "res.backres": {
+  "en": "Back to results",
+  "vi": "Về kết quả",
+  "es": "Volver a resultados",
+  "zh": "返回成绩"
+ },
+ "res.selfgrade": {
+  "en": "Grade yourself against the solution:",
+  "vi": "Tự chấm theo lời giải:",
+  "es": "Califíquese con la solución:",
+  "zh": "对照解答自行评分："
+ },
+ "res.gotit": {
+  "en": "I got it right",
+  "vi": "Tôi làm đúng",
+  "es": "Acerté",
+  "zh": "我答对了"
+ },
+ "res.missed": {
+  "en": "I missed it",
+  "vi": "Tôi làm sai",
+  "es": "Fallé",
+  "zh": "我答错了"
+ },
+ "res.saved": {
+  "en": "Saved.",
+  "vi": "Đã lưu.",
+  "es": "Guardado.",
+  "zh": "已保存。"
+ },
+ "res.missedq": {
+  "en": "Missed (bank #):",
+  "vi": "Câu sai (mã):",
+  "es": "Falladas (n.º):",
+  "zh": "答错（题库号）："
+ },
+ "res.retrymissed": {
+  "en": "Practice missed questions ({n})",
+  "vi": "Luyện lại câu sai ({n})",
+  "es": "Practicar las falladas ({n})",
+  "zh": "练习错题（{n}）"
+ },
+ "res.retryslow": {
+  "en": "Practice slow questions ({n})",
+  "vi": "Luyện lại câu chậm ({n})",
+  "es": "Practicar las lentas ({n})",
+  "zh": "练习超时题（{n}）"
+ },
+ "hist.title": {
+  "en": "Your attempts",
+  "vi": "Các lần làm bài",
+  "es": "Sus intentos",
+  "zh": "作答记录"
+ },
+ "hist.all": {
+  "en": "See all",
+  "vi": "Xem tất cả",
+  "es": "Ver todo",
+  "zh": "查看全部"
+ },
+ "hist.none": {
+  "en": "No attempts yet.",
+  "vi": "Chưa có lần làm bài nào.",
+  "es": "Aún no hay intentos.",
+  "zh": "暂无记录。"
+ },
+ "hist.date": {
+  "en": "Date",
+  "vi": "Ngày",
+  "es": "Fecha",
+  "zh": "日期"
+ },
+ "hist.form": {
+  "en": "Mock",
+  "vi": "Đề",
+  "es": "Simulacro",
+  "zh": "模拟卷"
+ },
+ "hist.mode": {
+  "en": "Mode",
+  "vi": "Chế độ",
+  "es": "Modo",
+  "zh": "模式"
+ },
+ "hist.score": {
+  "en": "Score",
+  "vi": "Điểm",
+  "es": "Puntuación",
+  "zh": "得分"
+ },
+ "hist.time": {
+  "en": "Time",
+  "vi": "Thời gian",
+  "es": "Tiempo",
+  "zh": "用时"
+ },
+ "hist.open": {
+  "en": "Open",
+  "vi": "Mở",
+  "es": "Abrir",
+  "zh": "打开"
+ },
+ "prog.title": {
+  "en": "Progress",
+  "vi": "Tiến độ",
+  "es": "Progreso",
+  "zh": "进度"
+ },
+ "prog.sub": {
+  "en": "Everything you have done in test and practice mode, saved in this browser.",
+  "vi": "Mọi thứ bạn đã làm ở chế độ thi và luyện tập, lưu trong trình duyệt này.",
+  "es": "Todo lo que ha hecho en modo examen y práctica, guardado en este navegador.",
+  "zh": "您在考试和练习模式中的全部记录，保存在此浏览器中。"
+ },
+ "prog.open": {
+  "en": "Open progress",
+  "vi": "Mở tiến độ",
+  "es": "Abrir progreso",
+  "zh": "查看进度"
+ },
+ "prog.empty": {
+  "en": "No attempts yet. Your readiness, weak areas and next steps appear here.",
+  "vi": "Chưa có lần làm bài. Mức sẵn sàng, điểm yếu và bước tiếp theo sẽ hiện ở đây.",
+  "es": "Aún no hay intentos. Aquí aparecerán su preparación, áreas débiles y próximos pasos.",
+  "zh": "暂无记录。这里将显示准备度、薄弱领域和下一步建议。"
+ },
+ "prog.line": {
+  "en": "{n} attempts so far · latest test {last}",
+  "vi": "Đã làm {n} lần · bài thi gần nhất {last}",
+  "es": "{n} intentos · último examen {last}",
+  "zh": "已作答 {n} 次 · 最近考试 {last}"
+ },
+ "prog.ready": {
+  "en": "Estimated readiness",
+  "vi": "Mức sẵn sàng ước tính",
+  "es": "Preparación estimada",
+  "zh": "估计准备度"
+ },
+ "prog.nodata": {
+  "en": "Not enough data yet",
+  "vi": "Chưa đủ dữ liệu",
+  "es": "Aún no hay datos suficientes",
+  "zh": "数据不足"
+ },
+ "prog.b.early": {
+  "en": "Too early to estimate: you have covered {p}% of the blueprint (needs 30%)",
+  "vi": "Chưa đủ dữ liệu để ước tính: bạn mới phủ {p}% đề cương (cần 30%)",
+  "es": "Aún es pronto para estimar: ha cubierto el {p}% del temario (se necesita 30%)",
+  "zh": "尚无法估计：您已覆盖考纲的 {p}%（需达到 30%）"
+ },
+ "prog.b.pass": {
+  "en": "Likely pass (estimate)",
+  "vi": "Có khả năng đậu (ước tính)",
+  "es": "Probable aprobado (estimación)",
+  "zh": "可能通过（估计）"
+ },
+ "prog.b.border": {
+  "en": "Borderline (estimate)",
+  "vi": "Sát ngưỡng (ước tính)",
+  "es": "En el límite (estimación)",
+  "zh": "临界（估计）"
+ },
+ "prog.b.fail": {
+  "en": "Not yet ready (estimate)",
+  "vi": "Chưa sẵn sàng (ước tính)",
+  "es": "Aún sin preparación suficiente (estimación)",
+  "zh": "尚未准备好（估计）"
+ },
+ "prog.coverage": {
+  "en": "Coverage",
+  "vi": "Độ phủ",
+  "es": "Cobertura",
+  "zh": "覆盖率"
+ },
+ "prog.ofbp": {
+  "en": "of the exam blueprint",
+  "vi": "đề cương thi",
+  "es": "del temario",
+  "zh": "的考纲"
+ },
+ "prog.lasttest": {
+  "en": "Latest test",
+  "vi": "Bài thi gần nhất",
+  "es": "Último examen",
+  "zh": "最近考试"
+ },
+ "prog.besttest": {
+  "en": "Best test",
+  "vi": "Bài thi tốt nhất",
+  "es": "Mejor examen",
+  "zh": "最佳考试"
+ },
+ "prog.attempts": {
+  "en": "Attempts",
+  "vi": "Số lần làm",
+  "es": "Intentos",
+  "zh": "作答次数"
+ },
+ "prog.estnote": {
+  "en": "Readiness = your latest result on each question you have tried, weighted by how many exam questions each area is worth. NCEES does not publish a cut score; about 55–65% correct is the range commonly cited, so 65% and up reads as a likely pass and 55–65% as borderline. Your own target is {target}%.",
+  "vi": "Mức sẵn sàng = kết quả gần nhất của mỗi câu bạn đã làm, có trọng số theo số câu mỗi lĩnh vực trong đề thi. NCEES không công bố điểm đậu; khoảng 55–65% đúng là mức thường được nhắc đến, nên từ 65% trở lên được xem là có khả năng đậu và 55–65% là sát ngưỡng. Mục tiêu của bạn là {target}%.",
+  "es": "Preparación = su último resultado en cada pregunta intentada, ponderado por cuántas preguntas vale cada área en el examen. NCEES no publica una nota de corte; se suele citar alrededor de 55–65% de aciertos, así que 65% o más indica un probable aprobado y 55–65% está en el límite. Su objetivo es {target}%.",
+  "zh": "准备度 = 您每道已做题目的最近结果，按各领域在考试中的题量加权。NCEES 不公布及格线；通常引用的范围约为 55–65% 正确率，因此 65% 及以上视为可能通过，55–65% 为临界。您的目标是 {target}%。"
+ },
+ "prog.trend": {
+  "en": "Score trend",
+  "vi": "Xu hướng điểm",
+  "es": "Tendencia de puntuación",
+  "zh": "得分趋势"
+ },
+ "prog.notrend": {
+  "en": "Finish a test or a practice session of 10 or more questions to see your trend.",
+  "vi": "Hoàn thành một bài thi hoặc buổi luyện tập từ 10 câu trở lên để xem xu hướng.",
+  "es": "Termine un examen o una práctica de 10 o más preguntas para ver su tendencia.",
+  "zh": "完成一次考试或至少 10 题的练习后即可查看趋势。"
+ },
+ "prog.bandlbl": {
+  "en": "typical cut range 55–65%",
+  "vi": "ngưỡng thường gặp 55–65%",
+  "es": "rango de corte típico 55–65%",
+  "zh": "常见及格范围 55–65%"
+ },
+ "prog.bandtip": {
+  "en": "Commonly cited passing range (estimate; NCEES does not publish it)",
+  "vi": "Khoảng điểm đậu thường được nhắc đến (ước tính; NCEES không công bố)",
+  "es": "Rango de aprobado citado con frecuencia (estimación; NCEES no lo publica)",
+  "zh": "常被引用的及格范围（估计；NCEES 未公布）"
+ },
+ "prog.target": {
+  "en": "your target {p}%",
+  "vi": "mục tiêu {p}%",
+  "es": "su objetivo {p}%",
+  "zh": "您的目标 {p}%"
+ },
+ "prog.next": {
+  "en": "Next steps",
+  "vi": "Bước tiếp theo",
+  "es": "Próximos pasos",
+  "zh": "下一步"
+ },
+ "prog.allgood": {
+  "en": "Every area you tried is at or above {target}%. Take a full test to confirm it under time.",
+  "vi": "Mọi lĩnh vực bạn đã làm đều đạt từ {target}% trở lên. Hãy làm một bài thi đầy đủ để kiểm chứng khi có giới hạn thời gian.",
+  "es": "Todas las áreas intentadas están en {target}% o más. Haga un examen completo para confirmarlo con tiempo.",
+  "zh": "您做过的所有领域都达到 {target}% 或以上。请完成一次完整计时考试来确认。"
+ },
+ "prog.worth": {
+  "en": "{q} exam questions",
+  "vi": "{q} câu trong đề",
+  "es": "{q} preguntas del examen",
+  "zh": "考试中 {q} 题"
+ },
+ "prog.ns.untried": {
+  "en": "Not practiced yet.",
+  "vi": "Chưa luyện.",
+  "es": "Aún sin practicar.",
+  "zh": "尚未练习。"
+ },
+ "prog.ns.acc": {
+  "en": "You get {p}% right here.",
+  "vi": "Bạn đúng {p}% ở phần này.",
+  "es": "Aquí acierta el {p}%.",
+  "zh": "此处正确率 {p}%。"
+ },
+ "prog.ns.read": {
+  "en": "Read handbook {hb}.",
+  "vi": "Đọc sổ tay {hb}.",
+  "es": "Lea el manual {hb}.",
+  "zh": "阅读手册 {hb}。"
+ },
+ "prog.ns.search": {
+  "en": "Search terms:",
+  "vi": "Từ khóa tìm:",
+  "es": "Términos de búsqueda:",
+  "zh": "搜索关键词："
+ },
+ "prog.ns.pace": {
+  "en": "Work on your pace",
+  "vi": "Cải thiện tốc độ",
+  "es": "Mejore su ritmo",
+  "zh": "提高速度"
+ },
+ "prog.ns.pacebody": {
+  "en": "{n} questions take you longer than {p} minutes on average. Redo them with the countdown until they fit.",
+  "vi": "{n} câu bạn làm trung bình lâu hơn {p} phút. Làm lại với đồng hồ đếm ngược đến khi kịp giờ.",
+  "es": "{n} preguntas le llevan en promedio más de {p} minutos. Repítalas con la cuenta regresiva hasta hacerlas dentro del tiempo.",
+  "zh": "有 {n} 道题平均用时超过 {p} 分钟。请在倒计时下反复练习直到达标。"
+ },
+ "prog.retrymissed": {
+  "en": "Retry missed",
+  "vi": "Làm lại câu sai",
+  "es": "Repetir falladas",
+  "zh": "重做错题"
+ },
+ "prog.practicearea": {
+  "en": "Practice this area",
+  "vi": "Luyện lĩnh vực này",
+  "es": "Practicar esta área",
+  "zh": "练习此领域"
+ },
+ "prog.retryslow": {
+  "en": "Retry slow ones",
+  "vi": "Làm lại câu chậm",
+  "es": "Repetir lentas",
+  "zh": "重做慢题"
+ },
+ "prog.areas": {
+  "en": "Knowledge areas",
+  "vi": "Các lĩnh vực kiến thức",
+  "es": "Áreas de conocimiento",
+  "zh": "知识领域"
+ },
+ "prog.areasnote": {
+  "en": "Ranked by points at stake: exam questions in the area × the share you still miss. Average time is compared with the {pace} pace.",
+  "vi": "Xếp theo điểm có thể mất: số câu của lĩnh vực × tỉ lệ bạn còn sai. Thời gian trung bình so với nhịp {pace}.",
+  "es": "Ordenadas por puntos en juego: preguntas del área × proporción que aún falla. El tiempo medio se compara con el ritmo de {pace}.",
+  "zh": "按可失分数排序：该领域考题数 × 您仍答错的比例。平均用时与 {pace} 节奏比较。"
+ },
+ "prog.examq": {
+  "en": "Exam Qs",
+  "vi": "Số câu thi",
+  "es": "Preg. examen",
+  "zh": "考题数"
+ },
+ "prog.tried": {
+  "en": "Tried",
+  "vi": "Đã làm",
+  "es": "Intentadas",
+  "zh": "已做"
+ },
+ "prog.acc": {
+  "en": "Accuracy",
+  "vi": "Độ chính xác",
+  "es": "Acierto",
+  "zh": "正确率"
+ },
+ "prog.avgt": {
+  "en": "Avg time",
+  "vi": "TB thời gian",
+  "es": "Tiempo medio",
+  "zh": "平均用时"
+ },
+ "prog.stake": {
+  "en": "At stake",
+  "vi": "Có thể mất",
+  "es": "En juego",
+  "zh": "可失分"
+ },
+ "prog.staketip": {
+  "en": "Exam questions in the area × share still missed",
+  "vi": "Số câu thi của lĩnh vực × tỉ lệ còn sai",
+  "es": "Preguntas del área × proporción aún fallada",
+  "zh": "该领域考题数 × 仍答错比例"
+ },
+ "prog.untried": {
+  "en": "not tried",
+  "vi": "chưa làm",
+  "es": "sin intentar",
+  "zh": "未做"
+ },
+ "prog.qhist": {
+  "en": "Question history",
+  "vi": "Lịch sử từng câu",
+  "es": "Historial por pregunta",
+  "zh": "逐题记录"
+ },
+ "prog.tries": {
+  "en": "Tries",
+  "vi": "Số lần",
+  "es": "Intentos",
+  "zh": "次数"
+ },
+ "prog.right": {
+  "en": "Right",
+  "vi": "Đúng",
+  "es": "Aciertos",
+  "zh": "答对"
+ },
+ "prog.last": {
+  "en": "Last",
+  "vi": "Gần nhất",
+  "es": "Último",
+  "zh": "最近"
+ },
+ "prog.recent": {
+  "en": "Recent",
+  "vi": "Gần đây",
+  "es": "Recientes",
+  "zh": "近期"
+ },
+ "prog.retry": {
+  "en": "Retry",
+  "vi": "Làm lại",
+  "es": "Repetir",
+  "zh": "重做"
+ },
+ "prog.noq": {
+  "en": "No questions match this filter.",
+  "vi": "Không có câu nào khớp bộ lọc.",
+  "es": "Ninguna pregunta coincide con el filtro.",
+  "zh": "没有符合筛选条件的题目。"
+ },
+ "prog.f.all": {
+  "en": "All",
+  "vi": "Tất cả",
+  "es": "Todas",
+  "zh": "全部"
+ },
+ "prog.f.missed": {
+  "en": "Missed last time",
+  "vi": "Sai lần trước",
+  "es": "Falladas",
+  "zh": "上次答错"
+ },
+ "prog.f.slow": {
+  "en": "Over pace",
+  "vi": "Quá nhịp",
+  "es": "Lentas",
+  "zh": "超过节奏"
+ },
+ "prog.f.new": {
+  "en": "Not tried",
+  "vi": "Chưa làm",
+  "es": "Sin intentar",
+  "zh": "未做"
+ },
+ "cbt.budget": {
+  "en": "Time left",
+  "vi": "Thời gian còn lại",
+  "es": "Tiempo restante",
+  "zh": "剩余时间"
+ },
+ "cbt.overtime": {
+  "en": "Over time",
+  "vi": "Quá giờ",
+  "es": "Tiempo extra",
+  "zh": "超时"
+ },
+ "cbt.budgethint": {
+  "en": "Exam time for the questions you chose (5:20 for all 110). It never stops a practice session; past zero it counts your overtime.",
+  "vi": "Thời gian thi cho số câu bạn chọn (5:20 cho cả 110 câu). Không bao giờ dừng buổi luyện tập; quá 0 sẽ đếm thời gian vượt.",
+  "es": "Tiempo de examen para las preguntas elegidas (5:20 para las 110). Nunca detiene la práctica; pasado cero cuenta el tiempo extra.",
+  "zh": "所选题目对应的考试时间（110 题为 5:20）。不会中止练习；超过后计入超时。"
+ },
+ "cbt.continue": {
+  "en": "Continue your unfinished practice",
+  "vi": "Tiếp tục buổi luyện tập dở dang",
+  "es": "Continúe su práctica sin terminar",
+  "zh": "继续未完成的练习"
+ },
+ "cbt.pprog": {
+  "en": "{a} of {b} answered · on question {q} · {t} used",
+  "vi": "Đã làm {a}/{b} · đang ở câu {q} · đã dùng {t}",
+  "es": "{a} de {b} respondidas · en la pregunta {q} · {t} usados",
+  "zh": "已答 {a}/{b} · 当前第 {q} 题 · 已用 {t}"
+ },
+ "cbt.saveexit": {
+  "en": "Save and exit",
+  "vi": "Lưu và thoát",
+  "es": "Guardar y salir",
+  "zh": "保存并退出"
+ },
+ "exam.inprogD": {
+  "en": "({a} of {b} answered, {t} used)",
+  "vi": "(đã làm {a}/{b}, dùng {t})",
+  "es": "({a} de {b} respondidas, {t} usados)",
+  "zh": "（已答 {a}/{b}，已用 {t}）"
+ },
+ "res.budget": {
+  "en": "budget {b}",
+  "vi": "định mức {b}",
+  "es": "previsto {b}",
+  "zh": "预算 {b}"
+ },
+ "res.over": {
+  "en": "{t} over",
+  "vi": "vượt {t}",
+  "es": "{t} de más",
+  "zh": "超出 {t}"
+ },
+ "res.skipped": {
+  "en": "skipped",
+  "vi": "bỏ qua",
+  "es": "omitida",
+  "zh": "跳过"
+ },
+ "fam.FE": {
+  "en": "Fundamentals of Engineering",
+  "vi": "Kỹ thuật cơ sở (Fundamentals of Engineering)",
+  "es": "Fundamentos de Ingeniería (Fundamentals of Engineering)",
+  "zh": "工程基础（Fundamentals of Engineering）"
+ },
+ "fam.PE": {
+  "en": "Principles and Practice of Engineering",
+  "vi": "Nguyên lý và thực hành kỹ thuật (Principles and Practice of Engineering)",
+  "es": "Principios y Práctica de Ingeniería (Principles and Practice of Engineering)",
+  "zh": "工程原理与实践（Principles and Practice of Engineering）"
+ },
+ "notice.disc": {
+  "en": "Not affiliated with or endorsed by NCEES; NCEES, FE and PE are trademarks of NCEES. The built-in questions are original practice items written from publicly available references, not NCEES exam questions, and they may contain errors. Check everything against official NCEES materials.",
+  "vi": "Không liên kết và không được NCEES xác nhận; NCEES, FE và PE là nhãn hiệu của NCEES. Các câu hỏi có sẵn là câu luyện tập tự soạn dựa trên tài liệu công khai, không phải câu hỏi thi của NCEES, và có thể có sai sót. Hãy đối chiếu mọi nội dung với tài liệu chính thức của NCEES.",
+  "es": "No está afiliada ni respaldada por NCEES; NCEES, FE y PE son marcas de NCEES. Las preguntas incluidas son ejercicios originales basados en fuentes públicas, no preguntas de examen de NCEES, y pueden contener errores. Verifique todo con los materiales oficiales de NCEES.",
+  "zh": "本工具与 NCEES 无关，也未获其认可；NCEES、FE 和 PE 是 NCEES 的商标。内置题目是依据公开资料编写的原创练习题，并非 NCEES 考题，可能存在错误。请以 NCEES 官方资料为准核对所有内容。"
+ }
+};
