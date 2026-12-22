@@ -1296,6 +1296,18 @@ window.APP_TEXTS = {
   "es": "Forma 1: el método del manual",
   "zh": "方法 1：按手册方法"
  },
+ "exp.way1off": {
+  "en": "Way 1: the official NCEES solution (it uses the handbook)",
+  "vi": "Cách 1: lời giải chính thức của NCEES (dùng sổ tay)",
+  "es": "Forma 1: la solución oficial de NCEES (usa el manual)",
+  "zh": "方法 1：NCEES 官方解答（使用手册）"
+ },
+ "exp.official": {
+  "en": "The official NCEES solution",
+  "vi": "Lời giải chính thức của NCEES",
+  "es": "La solución oficial de NCEES",
+  "zh": "NCEES 官方解答"
+ },
  "exp.wayn": {
   "en": "Way {n}",
   "vi": "Cách {n}",

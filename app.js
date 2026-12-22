@@ -552,9 +552,12 @@
         list.map(function (k) { return '<div class="keyline"><span class="st-l">' + t('exp.step', { n: k.step }) + '</span><span class="kl">' + k.keys + ' <span class="arrow-to">&rarr;</span> <b>' + k.res + '</b></span></div>'; }).join('') + '</div>' : '';
     };
     var ways = q.ways && q.ways.length;
-    if (q.steps && q.steps.length) h += '<h4>' + (ways ? t('exp.way1') : t('exp.solution')) + '</h4>' + stepsHtml(q.steps);
-    if (q.solImg) h += '<div class="qimg sol"><img src="' + q.solImg + '" alt="Solution ' + q.n + '" data-act="zoom" title="' + t('img.zoom') + '"></div><p class="zoom-tip muted small">' + t('img.zoom') + '</p>';
+    var hasSteps = q.steps && q.steps.length;
+    if (hasSteps) h += '<h4>' + (ways ? t('exp.way1') : t('exp.solution')) + '</h4>' + stepsHtml(q.steps);
     h += keysHtml(q.keys, q.deg);
+    // uploaded official pack: the scanned NCEES solution is Way 1 unless the pack gives handbook steps first
+    if (q.solImg) h += (ways || hasSteps ? '<h4>' + (hasSteps ? t('exp.official') : t('exp.way1off')) + '</h4>' : '') +
+      '<div class="qimg sol"><img src="' + q.solImg + '" alt="Solution ' + q.n + '" data-act="zoom" title="' + t('img.zoom') + '"></div><p class="zoom-tip muted small">' + t('img.zoom') + '</p>';
     if (ways) q.ways.forEach(function (w, i) {
       h += '<div class="way"><h4>' + t('exp.wayn', { n: i + 2 }) + ': ' + w.title + '</h4>' + (w.note ? '<p class="way-note">' + w.note + '</p>' : '') + stepsHtml(w.steps) + keysHtml(w.keys, w.deg) + '</div>';
     });

@@ -1,6 +1,6 @@
 // Offline support: keeps every app file on this device so the app opens without internet.
-// Built by tools/build_sw.py for version 20261222r. Questions, the handbook and uploaded packs live in IndexedDB, not here.
-const CACHE = 'fepe-20261222r';
+// Built by tools/build_sw.py for version 20261222s. Questions, the handbook and uploaded packs live in IndexedDB, not here.
+const CACHE = 'fepe-20261222s';
 const FILES = [
 "./",
 "index.html",
@@ -9,15 +9,15 @@ const FILES = [
 "icon-180.png",
 "icon-192.png",
 "icon-512.png",
-"style.css?v=20261222r",
-"texts.js?v=20261222r",
-"app.js?v=20261222r",
-"handbook.js?v=20261222r",
-"exams/registry.js?v=20261222r",
-"exams/fe-civil/figs1.js?v=20261222r",
-"exams/fe-civil/figs3.js?v=20261222r",
-"exams/fe-civil/mock1.js?v=20261222r",
-"exams/fe-civil/mock3.js?v=20261222r",
+"style.css?v=20261222s",
+"texts.js?v=20261222s",
+"app.js?v=20261222s",
+"handbook.js?v=20261222s",
+"exams/registry.js?v=20261222s",
+"exams/fe-civil/figs1.js?v=20261222s",
+"exams/fe-civil/figs3.js?v=20261222s",
+"exams/fe-civil/mock1.js?v=20261222s",
+"exams/fe-civil/mock3.js?v=20261222s",
 "vendor/katex/LICENSE",
 "vendor/katex/katex.min.css",
 "vendor/katex/fonts/KaTeX_AMS-Regular.woff2",
