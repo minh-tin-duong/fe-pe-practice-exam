@@ -108,23 +108,9 @@
       document.head.appendChild(s);
     });
   }
-  // Diagrams inside an imported pack come from a file, so only plain drawing tags and attributes are kept.
-  function packFig(f) {
-    function clean(html) {
-      var d = document.createElement('template'); d.innerHTML = String(html || '');
-      d.content.querySelectorAll('*').forEach(function (e) {
-        if (!/^(svg|g|line|path|rect|circle|text|tspan|sub|sup|b|i)$/i.test(e.tagName)) { e.remove(); return; }
-        Array.prototype.slice.call(e.attributes).forEach(function (a) {
-          if (!/^(class|d|x|y|x1|y1|x2|y2|cx|cy|r|dy|width|height|viewBox|role|aria-label)$/.test(a.name)) e.removeAttribute(a.name);
-        });
-      });
-      return d.innerHTML;
-    }
-    return { svg: clean(f.svg), cap: clean(f.cap), lg: (f.lg || []).filter(function (k) { return /^(load|react|fric|res)$/.test(k); }) };
-  }
   function figHtml(q) {
-    var own = P.figs && P.figs[q.n], f = own ? packFig(own) : (R.figs[P.id] || {})[q.n];
-    if (!f || !f.svg) return '';
+    var f = (R.figs[P.id] || {})[q.n];
+    if (!f) return '';
     return '<h4>' + t('exp.diagram') + '</h4><figure class="fig">' + f.svg +
       (f.lg.length ? '<div class="lg">' + f.lg.map(function (k) { return '<span class="' + k + '"><i></i>' + t('fig.' + k) + '</span>'; }).join('') + '</div>' : '') +
       '<figcaption>' + f.cap + '</figcaption></figure>';
@@ -539,22 +525,28 @@
     if (area) h += '<p class="small"><b>' + t('exp.topic') + '</b> ' + esc(area.title) + (q.hb ? ' &middot; ' + q.hb : '') + '</p>';
     if (q.find) h += '<p><b>' + t('exp.find') + '</b> ' + q.find + '</p>';
     h += figHtml(q);
-    if (q.steps && q.steps.length) {
-      h += '<h4>' + t('exp.solution') + '</h4><ol class="steps">' + q.steps.map(function (s) {
-        if (s.text) return '<li><div class="st-t">' + s.text + '</div></li>';
+    var stepsHtml = function (list) {
+      return '<ol class="steps">' + list.map(function (s) {
+        if (s.text) return '<li><div class="st-t">' + s.text + (s.hb || '') + '</div></li>';
         return '<li><div class="st-t"><b>' + s.title + '</b>' + (s.hb || '') + '</div>' +
           (s.f ? '<div class="st-row"><span class="st-l">' + t('exp.formula') + '</span><span class="st-m">' + s.f + '</span></div>' : '') +
           (s.sub ? '<div class="st-row"><span class="st-l">' + t('exp.plug') + '</span><span class="st-m">' + s.sub + ' <span class="eq">=</span> <b class="res">' + s.res + '</b></span></div>' : '') + '</li>';
       }).join('') + '</ol>';
-    }
+    };
+    var keysHtml = function (list, deg) {
+      return list && list.length ? '<h4>' + t('exp.keys', { calc: esc(EX.calculator || 'Calculator') }) + (deg ? ' <span class="muted">(' + t('exp.deg') + ')</span>' : '') + '</h4><div class="keys">' +
+        list.map(function (k) { return '<div class="keyline"><span class="st-l">' + t('exp.step', { n: k.step }) + '</span><span class="kl">' + k.keys + ' <span class="arrow-to">&rarr;</span> <b>' + k.res + '</b></span></div>'; }).join('') + '</div>' : '';
+    };
+    var ways = q.ways && q.ways.length;
+    if (q.steps && q.steps.length) h += '<h4>' + (ways ? t('exp.way1') : t('exp.solution')) + '</h4>' + stepsHtml(q.steps);
     if (q.solImg) h += '<div class="qimg sol"><img src="' + q.solImg + '" alt="Solution ' + q.n + '" data-act="zoom" title="' + t('img.zoom') + '"></div><p class="zoom-tip muted small">' + t('img.zoom') + '</p>';
-    if (q.keys && q.keys.length) {
-      h += '<h4>' + t('exp.keys', { calc: esc(EX.calculator || 'Calculator') }) + (q.deg ? ' <span class="muted">(' + t('exp.deg') + ')</span>' : '') + '</h4><div class="keys">' +
-        q.keys.map(function (k) { return '<div class="keyline"><span class="st-l">' + t('exp.step', { n: k.step }) + '</span><span class="kl">' + k.keys + ' <span class="arrow-to">&rarr;</span> <b>' + k.res + '</b></span></div>'; }).join('') + '</div>';
-    }
+    h += keysHtml(q.keys, q.deg);
+    if (ways) q.ways.forEach(function (w, i) {
+      h += '<div class="way"><h4>' + t('exp.wayn', { n: i + 2 }) + ': ' + w.title + '</h4>' + (w.note ? '<p class="way-note">' + w.note + '</p>' : '') + stepsHtml(w.steps) + keysHtml(w.keys, w.deg) + '</div>';
+    });
     if (q.tip) h += '<div class="tip"><b>' + t('exp.shortcut', { calc: esc(EX.calculator || '') }) + '</b> ' + q.tip + '</div>';
     if (q.why && q.why.length) h += '<h4>' + t('exp.why') + '</h4><ul class="why">' + q.why.map(function (w) { return '<li><b>(' + w[0] + ')</b> ' + w[1] + ': ' + w[2] + '.</li>'; }).join('') + '</ul>';
-    return h + '</div>';
+    return h.replace(/<span class="nohb"><\/span>/g, '<span class="nohb">' + t('exp.nohb') + '</span>') + '</div>';
   }
 
   function hintHtml(q) {

@@ -1290,6 +1290,24 @@ window.APP_TEXTS = {
   "es": "Respuesta",
   "zh": "答案"
  },
+ "exp.way1": {
+  "en": "Way 1: the handbook method",
+  "vi": "Cách 1: theo sổ tay",
+  "es": "Forma 1: el método del manual",
+  "zh": "方法 1：按手册方法"
+ },
+ "exp.wayn": {
+  "en": "Way {n}",
+  "vi": "Cách {n}",
+  "es": "Forma {n}",
+  "zh": "方法 {n}"
+ },
+ "exp.nohb": {
+  "en": "not in the handbook: memorize or derive",
+  "vi": "không có trong sổ tay: cần nhớ hoặc tự suy ra",
+  "es": "no está en el manual: memorícela o dedúzcala",
+  "zh": "手册中没有：需记住或自行推导"
+ },
  "exp.solution": {
   "en": "Step-by-step solution",
   "vi": "Lời giải từng bước",
