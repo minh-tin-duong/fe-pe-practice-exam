@@ -227,10 +227,13 @@
   function glueMath(root) {
     root.querySelectorAll('.katex').forEach(function (k) {
       var n = k.nextSibling;
-      if (!n || n.nodeType !== 3 || !/^[.,;:!?)\]]/.test(n.nodeValue) || k.parentNode.classList.contains('kglue') || k.getBoundingClientRect().width > 160) return;
-      var m = n.nodeValue.match(/^[.,;:!?)\]]+/)[0], w = document.createElement('span');
-      w.className = 'kglue'; k.parentNode.insertBefore(w, k); w.appendChild(k); w.appendChild(document.createTextNode(m));
-      n.nodeValue = n.nodeValue.slice(m.length);
+      var b = k.previousSibling, end = n && n.nodeType === 3 && n.nodeValue.match(/^[.,;:!?)\]\u201D]+/), start = b && b.nodeType === 3 && b.nodeValue.match(/[(\[\u201C]+$/);
+      if ((!end && !start) || k.parentNode.classList.contains('kglue') || k.getBoundingClientRect().width > 160) return;
+      var w = document.createElement('span');
+      w.className = 'kglue'; k.parentNode.insertBefore(w, k);
+      if (start) { b.nodeValue = b.nodeValue.slice(0, -start[0].length); w.appendChild(document.createTextNode(start[0])); }
+      w.appendChild(k);
+      if (end) { w.appendChild(document.createTextNode(end[0])); n.nodeValue = n.nodeValue.slice(end[0].length); }
     });
   }
   function topbar(extra) {
