@@ -556,7 +556,8 @@
     };
     var ways = q.ways && q.ways.length;
     var hasSteps = q.steps && q.steps.length;
-    if (hasSteps) h += '<h4>' + (ways ? t('exp.way1') : t('exp.solution')) + '</h4>' + stepsHtml(q.steps);
+    var fromHb = hasSteps && q.steps.some(function (s) { return /HB/.test(s.hb || s.text || ''); });   // no printed formula at all: plain "Way 1"
+    if (hasSteps) h += '<h4>' + (!ways ? t('exp.solution') : fromHb ? t('exp.way1') : t('exp.wayn', { n: 1 })) + '</h4>' + stepsHtml(q.steps);
     h += keysHtml(q.keys, q.deg);
     // uploaded official pack: the scanned NCEES solution is Way 1 unless the pack gives handbook steps first
     if (q.solImg) h += (ways || hasSteps ? '<h4>' + (hasSteps ? t('exp.official') : t('exp.way1off')) + '</h4>' : '') +
@@ -746,7 +747,7 @@
     A.order.forEach(function (qi) {
       // practice: once Explain was opened, the answer picked before it is the one scored
       var q = P.questions[qi], v = prac && A.exp[qi] && A.pre && (qi in A.pre) ? A.pre[qi] : A.ans[qi], ok = isCorrect(q, v, A.self && A.self[q.n]);
-      if (prac && !isAnswered(q, v) && qType(q) !== 'self') {   // practice: a skipped question is not scored
+      if (prac && !isAnswered(q, v)) {   // practice: a skipped question is not scored (a self-graded one still can be, in the review)
         per[q.n] = { a: null, ok: 0, t: Math.round(A.tq[qi] || 0), f: A.flag[qi] ? 1 : 0, x: A.exp[qi] ? 1 : 0, h: A.hint[qi] ? 1 : 0, skip: 1 };
         return;
       }
@@ -1177,9 +1178,13 @@
   function selfMark(ok) {
     var h = history(), rec = h.filter(function (x) { return x.id === view.id; })[0];
     var n = rec.order[view.i], was = rec.per[n].ok;
+    var q = P.questions.filter(function (x) { return x.n === n; })[0];
+    if (rec.per[n].skip) {   // left blank in practice, graded now: it starts to count
+      delete rec.per[n].skip; rec.total++;
+      if (q) (rec.areas[q.area] || (rec.areas[q.area] = [0, 0]))[1]++;
+    }
     rec.per[n].ok = ok ? 1 : 0; rec.edited = Date.now();
     rec.correct += (ok ? 1 : 0) - was;
-    var q = P.questions.filter(function (x) { return x.n === n; })[0];
     if (q) rec.areas[q.area][0] += (ok ? 1 : 0) - was;
     save('ncees.history', h); Sync.soon(); alertModal(t('res.saved'));
   }
