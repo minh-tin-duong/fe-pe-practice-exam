@@ -9,7 +9,7 @@
   var COUNTER = '';
   if (COUNTER) { var gc = document.createElement('script'); gc.async = true; gc.src = 'https://gc.zgo.at/count.js'; gc.dataset.goatcounter = COUNTER; document.head.appendChild(gc); }
   function countEvent(name) { try { if (COUNTER && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} }
-  var ICONS = {"help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4\"/>", "book": "<path d=\"M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z\"/>", "bulb": "<path d=\"M9 18h6M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "star": "<path d=\"M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/>", "flag": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4\"/>", "flagf": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4z\" fill=\"currentColor\"/>", "pause": "<path d=\"M9 5v14M15 5v14\"/>", "alert": "<path d=\"M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/>", "minus": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M8 12h8\"/>"};
+  var ICONS = {"help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4\"/>", "book": "<path d=\"M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z\"/>", "bulb": "<path d=\"M9 18h6M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "star": "<path d=\"M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/>", "flag": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4\"/>", "flagf": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4z\" fill=\"currentColor\"/>", "pause": "<path d=\"M9 5v14M15 5v14\"/>", "alert": "<path d=\"M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/>", "cloud": "<path d=\"M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.4 11 4 4 0 0 1 17.5 19z\"/>", "minus": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M8 12h8\"/>"};
   function I(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[n] + '</svg>'; }
   var ASSET_V = ((document.currentScript && document.currentScript.src.match(/[?&]v=([^&]+)/)) || [0, '1'])[1];
   var app = document.getElementById('app'), modalRoot = document.getElementById('modal-root');
@@ -188,7 +188,7 @@
   var P = null;                  // its pack
   var EX = null;                 // its exam (rules)
   function attemptKey(formId) { return 'ncees.attempt.' + formId; }
-  function saveAttempt() { if (A) save(attemptKey(A.form), A); }
+  function saveAttempt() { if (A) { save(attemptKey(A.form), A); if (window.__sync) window.__sync.changed(); } }
   function history() { return load('ncees.history', []); }
   function qstats(formId) { return load('ncees.qstats.' + formId, {}); }
   function lastOk(qs, n) { var l = qs[n]; return l && l.length ? l[l.length - 1].ok : null; }
@@ -202,7 +202,7 @@
   }
   function topbar(extra) {
     return '<header class="appbar"><button class="brand" data-act="home"><span class="logo" aria-hidden="true">FE<br>PE</span><span>' + t('app.name') + '</span></button>' +
-      '<span class="grow"></span>' + (extra || '') + '<button class="btn sm ghost guide-btn" data-act="guide" title="' + t('guide.title') + '" aria-label="' + t('guide.title') + '">' + I('help') + '<span class="bt"> ' + t('guide.btn') + '</span></button>' + prefsHtml() + '</header>';
+      '<span class="grow"></span>' + (extra || '') + syncBtn() + '<button class="btn sm ghost guide-btn" data-act="guide" title="' + t('guide.title') + '" aria-label="' + t('guide.title') + '">' + I('help') + '<span class="bt"> ' + t('guide.btn') + '</span></button>' + prefsHtml() + '</header>';
   }
   function prefsHtml() {
     var langs = [['en', 'English'], ['vi', 'Tiếng Việt'], ['es', 'Español'], ['zh', '中文']];
@@ -714,6 +714,7 @@
       used: Math.round(A.mode === 'test' ? EX.rules.examMinutes * 60 - A.examLeft : A.elapsed), budget: A.budget || null, size: A.order.length, breakOver: Math.round(A.breakOver || 0), timeUp: !!timeUp,
       order: A.order.map(function (qi) { return P.questions[qi].n; }), per: per, areas: areas };
     var h = history(); h.unshift(rec); if (h.length > 60) h.length = 60; save('ncees.history', h);
+    Sync.soon();
     var st = qstats(A.form);
     Object.keys(per).forEach(function (n) {
       if (per[n].a == null && A.mode === 'practice') return;   // skipped in practice: no evidence either way
@@ -973,7 +974,7 @@
     modalRoot.innerHTML = '<div class="modal-bg"><div class="modal guide" role="dialog" aria-label="' + t('guide.title') + '"><div class="row between"><h3>' + t('guide.title') + '</h3>' +
       '<button class="btn sm ghost" data-m="ok">' + t('guide.close') + '</button></div>' +
       sec('guide.a', ['guide.a1', 'guide.a2', 'guide.a3']) + sec('guide.b', ['guide.b1', 'guide.b2', 'guide.b3', 'guide.b4']) +
-      sec('guide.c', ['guide.c1', 'guide.c2', 'guide.c3']) + sec('guide.d', ['guide.d1', 'guide.d2']) +
+      sec('guide.c', ['guide.c1', 'guide.c2', 'guide.c3']) + sec('guide.d', ['guide.d1', 'guide.d2']) + sec('guide.e', ['guide.e1']) +
       '<div class="row end"><button class="btn primary" data-m="ok">' + t('onb.close') + '</button></div></div></div>';
     modalRoot.querySelectorAll('[data-m=ok]').forEach(function (b) { b.onclick = function () { settings.guide = 1; applySettings(); closeModal(); }; });
   }
@@ -1000,7 +1001,7 @@
       case 'setup': go({ name: 'setup', id: id }); break;
       case 'intro': go({ name: 'intro', id: id }); break;
       case 'resume': resume(id); break;
-      case 'discard': confirmModal(t('exam.discardq'), '<p>' + t('exam.discardb') + '</p>', t('exam.discard'), function () { localStorage.removeItem(attemptKey(id)); render(); }); break;
+      case 'discard': confirmModal(t('exam.discardq'), '<p>' + t('exam.discardb') + '</p>', t('exam.discard'), function () { var da = load(attemptKey(id), null), gn = load('ncees.gone', {}); if (da) { gn[da.id] = Date.now(); save('ncees.gone', gn); } localStorage.removeItem(attemptKey(id)); Sync.soon(); render(); }); break;
       case 'starttest': countEvent('start-test-' + id); begin(id, 'test', {}); break;
       case 'startpractice': {
         var scope = document.querySelector('[data-seg=scope] .on').dataset.v, order = document.querySelector('[data-seg=order] .on').dataset.v;
@@ -1029,6 +1030,7 @@
       case 'starshow': settings.starred = 0; applySettings(); rerenderKeep(); break;
       case 'onbclose': settings.onb = 1; applySettings(); render(); break;
       case 'guide': guideModal(); break;
+      case 'sync': Sync.modal(); break;
       case 'prev': prev(); break;
       case 'next': next(); break;
       case 'navigator': A.phase = 'review'; A.filter = null; render(); break;
@@ -1123,11 +1125,11 @@
   function selfMark(ok) {
     var h = history(), rec = h.filter(function (x) { return x.id === view.id; })[0];
     var n = rec.order[view.i], was = rec.per[n].ok;
-    rec.per[n].ok = ok ? 1 : 0;
+    rec.per[n].ok = ok ? 1 : 0; rec.edited = Date.now();
     rec.correct += (ok ? 1 : 0) - was;
     var q = P.questions.filter(function (x) { return x.n === n; })[0];
     if (q) rec.areas[q.area][0] += (ok ? 1 : 0) - was;
-    save('ncees.history', h); alertModal(t('res.saved'));
+    save('ncees.history', h); Sync.soon(); alertModal(t('res.saved'));
   }
   function rerenderKeep() { // re-render the same screen (language/theme/handbook) without leaving it
     var y = (document.querySelector('.qpane') || {}).scrollTop;
@@ -1144,6 +1146,175 @@
     if (A && view.name === 'cbt' && A.mode === 'practice' && !paused) pauseModal();
   });
 
+  // ------------------------------------------------------------------ sync across devices (optional)
+  // Results, question stats and unfinished exams go to a secret gist in the user's own GitHub account,
+  // with a token that can only use gists. The handbook and the official exam never leave the device.
+  var Sync = window.__sync = (function () {
+    var API = 'https://api.github.com', FN = 'fe-pe-practice-progress.json';
+    var TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=FE%20PE%20Practice%20Exam%20sync';
+    var cfg = load('ncees.sync', {}), busy = null, again = false, soonT = null, lastPush = 0, dirty = false, state = cfg.err ? 'err' : '';
+    function on() { return !!cfg.token; }
+    function saveCfg() { save('ncees.sync', cfg); }
+    function req(method, path, body) {
+      return fetch(API + path, { method: method, cache: 'no-store',
+        headers: { 'Authorization': 'Bearer ' + cfg.token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+        if (r.status === 401 || r.status === 403) { var e = new Error('auth'); e.auth = 1; e.status = r.status; throw e; }
+        if (!r.ok) { var e2 = new Error('http ' + r.status); e2.status = r.status; throw e2; }
+        return r.status === 204 ? null : r.json();
+      });
+    }
+    function sortKeys(o) { var r = {}; Object.keys(o).sort().forEach(function (k) { r[k] = o[k]; }); return r; }
+    function used(a) { return (a && a.elapsed) || 0; }
+    function localDoc() {
+      var d = { history: load('ncees.history', []), qstats: {}, attempts: {}, gone: load('ncees.gone', {}) };
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf('ncees.qstats.') === 0) d.qstats[k.slice(13)] = load(k, {});
+        if (k.indexOf('ncees.attempt.') === 0) { var a = load(k, null); if (a && !a.done) d.attempts[k.slice(14)] = a; }
+      });
+      if (A && !A.done) d.attempts[A.form] = A;
+      return d;
+    }
+    function merge(x, y) {
+      var gone = {}, cut = Date.now() - 200 * 864e5;
+      [x.gone || {}, y.gone || {}].forEach(function (g) { for (var k in g) if (g[k] > cut) gone[k] = Math.max(gone[k] || 0, g[k]); });
+      var hist = {};
+      (x.history || []).concat(y.history || []).forEach(function (r) {
+        if (!r || !r.id) return;
+        var o = hist[r.id]; if (!o || (r.edited || r.date) > (o.edited || o.date)) hist[r.id] = r;
+      });
+      var history = Object.keys(hist).map(function (k) { return hist[k]; }).sort(function (a, b) { return b.date - a.date; }).slice(0, 60);
+      var done = {}; Object.keys(hist).forEach(function (k) { done[k] = 1; });
+      var qstats = {};
+      [x.qstats || {}, y.qstats || {}].forEach(function (qs) {
+        for (var f in qs) { var F = qstats[f] || (qstats[f] = {});
+          for (var n in qs[f]) { var l = F[n] || (F[n] = []);
+            (qs[f][n] || []).forEach(function (e) { if (!l.some(function (z) { return z.d === e.d && z.m === e.m; })) l.push(e); }); } }
+      });
+      for (var f in qstats) { for (var n in qstats[f]) { var l = qstats[f][n].sort(function (a, b) { return a.d - b.d; }); if (l.length > 30) l.splice(0, l.length - 30); } qstats[f] = qstats[f]; }
+      var attempts = {};
+      [x.attempts || {}, y.attempts || {}].forEach(function (as) {
+        for (var f in as) { var a = as[f]; if (!a || a.done || gone[a.id] || done[a.id]) continue;
+          if (!attempts[f] || used(a) > used(attempts[f]) + 1) attempts[f] = a; }
+      });
+      return { app: 'fe-pe-practice', v: 1, history: history, qstats: sortKeys(qstats), attempts: sortKeys(attempts), gone: sortKeys(gone) };
+    }
+    function applyLocal(m) {
+      var before = JSON.stringify([load('ncees.history', []), Object.keys(localStorage).filter(function (k) { return /^ncees\.(qstats|attempt)\./.test(k); }).sort().map(function (k) { return localStorage.getItem(k); })]);
+      save('ncees.history', m.history); save('ncees.gone', m.gone);
+      for (var f in m.qstats) save('ncees.qstats.' + f, m.qstats[f]);
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf('ncees.attempt.') !== 0) return;
+        var f = k.slice(14), a = load(k, null);
+        if (A && A.form === f) return;   // the open exam on this screen is never replaced
+        if (!a || a.done || m.gone[a.id] || m.history.some(function (r) { return r.id === a.id; })) localStorage.removeItem(k);
+      });
+      for (var g in m.attempts) {
+        if (A && A.form === g) continue;
+        var cur = load(attemptKey(g), null), ra = m.attempts[g];
+        if (!cur || cur.id === ra.id) { if (!cur || used(ra) > used(cur)) save(attemptKey(g), ra); }
+      }
+      var after = JSON.stringify([load('ncees.history', []), Object.keys(localStorage).filter(function (k) { return /^ncees\.(qstats|attempt)\./.test(k); }).sort().map(function (k) { return localStorage.getItem(k); })]);
+      return before !== after;
+    }
+    function findGist() {
+      var page = 1;
+      function next() {
+        return req('GET', '/gists?per_page=100&page=' + page).then(function (list) {
+          var g = (list || []).filter(function (x) { return x.files && x.files[FN]; })[0];
+          if (g) return g.id;
+          if (list && list.length === 100 && page < 10) { page++; return next(); }
+          return req('POST', '/gists', { description: 'FE PE Practice Exam (unofficial): my progress', public: false, files: (function () { var o = {}; o[FN] = { content: '{}' }; return o; })() }).then(function (n) { return n.id; });
+        });
+      }
+      return next();
+    }
+    function readGist() {
+      return req('GET', '/gists/' + cfg.gist).then(function (g) {
+        cfg.login = (g.owner && g.owner.login) || cfg.login;
+        var f = g.files && g.files[FN]; if (!f) return {};
+        var p = f.truncated ? fetch(f.raw_url, { cache: 'no-store' }).then(function (r) { return r.text(); }) : Promise.resolve(f.content);
+        return p.then(function (s) { try { return JSON.parse(s || '{}') || {}; } catch (e) { return {}; } });
+      });
+    }
+    function run() {
+      if (!on()) return Promise.resolve();
+      if (!navigator.onLine) { state = 'err'; cfg.err = 'off'; saveCfg(); paint(); return Promise.resolve(); }
+      if (busy) { again = true; return busy; }
+      state = 'busy'; paint();
+      var wasDirty = dirty; dirty = false;
+      busy = (cfg.gist ? Promise.resolve(cfg.gist) : findGist().then(function (id) { cfg.gist = id; saveCfg(); return id; }))
+        .then(function () { return readGist().catch(function (e) { if (e.status === 404) { cfg.gist = null; return findGist().then(function (id) { cfg.gist = id; saveCfg(); return readGist(); }); } throw e; }); })
+        .then(function (remote) {
+          var m = merge(localDoc(), remote), changed = applyLocal(m);
+          var rs = JSON.stringify(merge(remote, {})), ms = JSON.stringify(m);
+          var push = rs !== ms ? req('PATCH', '/gists/' + cfg.gist, { files: (function () { var o = {}; o[FN] = { content: JSON.stringify(Object.assign({ updated: Date.now() }, m)) }; return o; })() }) : Promise.resolve();
+          return push.then(function () {
+            cfg.last = Date.now(); cfg.err = ''; saveCfg(); state = 'ok'; lastPush = Date.now();
+            var ra = A && !A.done && m.attempts[A.form];
+            if (ra && ra.id === A.id && used(ra) > used(A) + 30 && view.name === 'cbt' && !modalRoot.innerHTML) offerNewer(ra);
+            if (changed && ['home', 'exam', 'history', 'progress'].indexOf(view.name) >= 0 && !modalRoot.innerHTML) render();
+          });
+        })
+        .catch(function (e) { if (wasDirty) dirty = true; cfg.err = e.auth ? 'auth' : (navigator.onLine ? 'net' : 'off'); saveCfg(); state = 'err'; console.warn('sync', e); })
+        .then(function () { busy = null; paint(); var m = document.querySelector('.modal.sync'); if (m) syncModal(); if (again) { again = false; return run(); } });
+      return busy;
+    }
+    function offerNewer(ra) {
+      confirmModal(t('sync.newer'), '<p>' + t('sync.newerb') + '</p>', t('sync.load'), function () {
+        A = ra; saveAttempt(); render();
+      });
+    }
+    function soon(ms) { if (!on()) return; clearTimeout(soonT); soonT = setTimeout(run, ms == null ? 1500 : ms); }
+    function changed() { if (!on()) return; dirty = true; if (Date.now() - lastPush > 60000) soon(3000); }
+    function paint() {
+      document.querySelectorAll('.sync-btn').forEach(function (b) {
+        b.classList.toggle('on', on() && state !== 'err'); b.classList.toggle('err', on() && state === 'err'); b.classList.toggle('busy', state === 'busy');
+      });
+    }
+    function when(ts) { return ts ? new Date(ts).toLocaleString(settings.lang === 'zh' ? 'zh-CN' : settings.lang) : t('sync.never'); }
+    function syncModal() {
+      var body;
+      if (!on()) {
+        body = '<p>' + t('sync.intro') + '</p><ol><li>' + t('sync.s1') + '</li><li>' + t('sync.s2', { url: TOKEN_URL }) + '</li><li>' + t('sync.s3') + '</li></ol>' +
+          '<label class="sync-tok">' + t('sync.token') + '<input type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" data-tok></label>' +
+          '<p class="err" data-msg hidden></p><p class="muted small">' + t('sync.privacy') + '</p>' +
+          '<div class="row end"><button class="btn" data-m="close">' + t('guide.close') + '</button><button class="btn primary" data-m="connect">' + t('sync.connect') + '</button></div>';
+      } else {
+        var st = state === 'busy' ? t('sync.busy') : cfg.err === 'auth' ? '<span class="err">' + t('sync.errauth') + '</span>' : cfg.err ? '<span class="err">' + t(cfg.err === 'off' ? 'sync.erroff' : 'sync.errnet') + '</span>' : '';
+        body = '<p>' + t('sync.conn', { u: esc(cfg.login || 'GitHub') }) + '</p><p>' + t('sync.last', { t: when(cfg.last) }) + '</p>' + (st ? '<p>' + st + '</p>' : '') +
+          '<p class="muted small">' + t('sync.how') + '</p>' +
+          (cfg.gist ? '<p class="small"><a href="https://gist.github.com/' + esc(cfg.login || '') + '/' + esc(cfg.gist) + '" target="_blank" rel="noopener">' + t('sync.view') + '</a></p>' : '') +
+          '<div class="row end"><button class="btn ghost" data-m="off">' + t('sync.disconnect') + '</button><button class="btn" data-m="close">' + t('guide.close') + '</button><button class="btn primary" data-m="now"' + (state === 'busy' ? ' disabled' : '') + '>' + t('sync.now') + '</button></div>';
+      }
+      modalRoot.innerHTML = '<div class="modal-bg"><div class="modal sync" role="dialog" aria-label="' + t('sync.title') + '"><h3>' + t('sync.title') + '</h3>' + body + '</div></div>';
+      var q = function (s) { return modalRoot.querySelector(s); };
+      q('[data-m=close]').onclick = closeModal;
+      if (q('[data-m=now]')) q('[data-m=now]').onclick = function () { run(); syncModal(); };
+      if (q('[data-m=off]')) q('[data-m=off]').onclick = function () { cfg = {}; saveCfg(); state = ''; paint(); syncModal(); };
+      if (q('[data-m=connect]')) q('[data-m=connect]').onclick = function () {
+        var tok = q('[data-tok]').value.trim(), msg = q('[data-msg]');
+        if (!/^(ghp_|github_pat_|gho_)[A-Za-z0-9_]{20,}$/.test(tok)) { msg.hidden = false; msg.textContent = t('sync.badtok'); return; }
+        cfg = { token: tok }; saveCfg(); this.disabled = true; msg.hidden = false; msg.className = 'muted'; msg.textContent = t('sync.busy');
+        run().then(function () {
+          if (cfg.err === 'auth') { cfg = {}; saveCfg(); state = ''; paint(); syncModal(); var m2 = q('[data-msg]'); m2.hidden = false; m2.textContent = t('sync.errauth'); }
+        });
+      };
+      if (q('[data-tok]')) q('[data-tok]').focus();
+    }
+    window.addEventListener('online', function () { soon(500); });
+    document.addEventListener('visibilitychange', function () {
+      if (!on()) return;
+      if (document.hidden) { if (dirty || (A && !A.done)) run(); }
+      else if (Date.now() - (cfg.last || 0) > 30000) soon(300);
+    });
+    setInterval(function () { if (dirty && on()) run(); }, 60000);
+    return { run: run, soon: soon, changed: changed, modal: syncModal, paint: paint, on: on };
+  })();
+  function syncBtn() {
+    return '<button class="btn sm ghost sync-btn" data-act="sync" title="' + t('sync.title') + '" aria-label="' + t('sync.title') + '">' + I('cloud') + '<span class="bt"> ' + t('sync.btn') + '</span></button>';
+  }
+
   // start: resume a running attempt after a reload
   (function boot() {
     var keys = Object.keys(localStorage).filter(function (k) { return k.indexOf('ncees.attempt.') === 0; });
@@ -1151,5 +1322,6 @@
     if (running.length === 1 && load('ncees.lastview', '') === 'cbt') return resume(running[0].form);
     render();
   })();
+  if (Sync.on()) { Sync.paint(); Sync.soon(800); }
   var _go = go; go = function (v) { save('ncees.lastview', v.name); _go(v); };
 })();
