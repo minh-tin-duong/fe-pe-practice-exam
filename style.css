@@ -481,7 +481,7 @@ svg.trend { width: 100%; height: auto; display: block; }
 .fig svg .fw { stroke-width: 2.6; } .fig svg .cv { stroke-width: 2.4; }
 .fig svg .hd, .fig svg .dot { fill: var(--c, var(--ink)); stroke-width: 1; } .fig svg .dot { stroke: var(--card); stroke-width: 1.5; }
 .fig svg .body { fill: var(--soft); } .fig svg .conc { fill: var(--soft); stroke: var(--muted); } .fig svg .hole { fill: var(--card); }
-.fig svg .wash { fill: var(--c, var(--ink)); fill-opacity: .14; stroke: none; } .fig svg .bar { fill: var(--c, var(--muted)); fill-opacity: .75; stroke: none; }
+.fig svg .wash { fill: var(--c, var(--ink)); fill-opacity: .14; stroke: none; } .fig svg .fill { fill: var(--c, var(--muted)); fill-opacity: .75; stroke: none; }
 .fig svg .mut, .fig svg .ax { stroke: var(--muted); stroke-width: 1.2; } .fig svg .hd.mut { fill: var(--muted); } .fig svg .dash { stroke-dasharray: 5 4; }
 .fig svg .wat { stroke: var(--fg-wat); stroke-width: 2; } .fig svg .watf { fill: var(--fg-wat); fill-opacity: .8; stroke: none; } .fig svg .liq { fill: var(--fg-wat); fill-opacity: .2; stroke: none; }
 .fig svg .soil { fill: #a9834f; fill-opacity: .2; stroke: none; } .fig svg .clay { fill: #7d6a86; fill-opacity: .24; stroke: none; } .fig svg .rock { fill: var(--muted); fill-opacity: .35; stroke: none; }
