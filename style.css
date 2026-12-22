@@ -501,3 +501,5 @@ svg.trend { width: 100%; height: auto; display: block; }
 .modal.sync ol { padding-left: 22px; } .modal.sync li { margin: 6px 0; }
 .sync-tok { display: block; font-weight: 600; margin: 12px 0 6px; }
 .sync-tok input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font: inherit; padding: 9px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+/* phones: a long question counter (Spanish) wraps instead of running off the screen */
+@media (max-width: 480px) { .cbt-top { grid-template-columns: auto minmax(0, 1fr); } .cbt-qnum { white-space: normal; font-size: 14px; line-height: 1.25; } }
