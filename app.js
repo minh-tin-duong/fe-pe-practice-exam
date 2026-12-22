@@ -207,6 +207,17 @@
     if (!paused) closeModal();
     var fn = { progress: vProgress, home: vHome, exam: vExam, setup: vSetup, intro: vIntro, cbt: vCbt, results: vResults, review: vReview, history: vHistory }[view.name] || vHome;
     fn();
+    glueMath(app);
+  }
+  // keep punctuation that follows a formula on the formula's line ("… ½." never leaves "." alone on the next line)
+  function glueMath(root) {
+    root.querySelectorAll('.katex').forEach(function (k) {
+      var n = k.nextSibling;
+      if (!n || n.nodeType !== 3 || !/^[.,;:!?)\]]/.test(n.nodeValue) || k.parentNode.classList.contains('kglue') || k.getBoundingClientRect().width > 160) return;
+      var m = n.nodeValue.match(/^[.,;:!?)\]]+/)[0], w = document.createElement('span');
+      w.className = 'kglue'; k.parentNode.insertBefore(w, k); w.appendChild(k); w.appendChild(document.createTextNode(m));
+      n.nodeValue = n.nodeValue.slice(m.length);
+    });
   }
   function topbar(extra) {
     return '<header class="appbar"><button class="brand" data-act="home"><span class="logo" aria-hidden="true">FE<br>PE</span><span>' + t('app.name') + '</span></button>' +
@@ -458,7 +469,7 @@
   }
   function questionHtml(q, v, locked, reveal) {
     var ty = qType(q), html = '';
-    if (q.img) html += '<div class="qimg"><img src="' + q.img + '" alt="Question ' + q.n + '"></div>';
+    if (q.img) html += '<div class="qimg"><img src="' + q.img + '" alt="Question ' + q.n + '" data-act="zoom" title="' + t('img.zoom') + '"></div><p class="zoom-tip muted small">' + t('img.zoom') + '</p>';
     if (q.q) html += '<div class="qtext">' + q.q + '</div>';
     if (ty === 'single' || ty === 'multi') {
       if (ty === 'multi') html += '<p class="muted small">' + t('cbt.selectall') + '</p>';
@@ -489,7 +500,7 @@
     return html.split(/(<[^>]*>)/).map(function (part) {
       if (part.charAt(0) === '<') return part;
       // "[HB 64]" becomes one button (the brackets were only there to mark the ref in print)
-      return part.replace(/(\[\s*)?HB\s*(\d+(?:\s*[\u2013-]\s*\d+)?(?:\s*,\s*\d+(?:\s*[\u2013-]\s*\d+)?)*)(\s*\])?/g, function (m, open, list, close) {
+      return part.replace(/(\[\s*)?HB\s*(\d+(?:\s*[\u2013-]\s*\d+)?(?:\s*,\s*\d+(?:\s*[\u2013-]\s*\d+)?)*)(?!\.\d|\d)(\s*\])?/g, function (m, open, list, close) {
         var keep = open && close ? ['', ''] : [open || '', close || ''];
         return keep[0] + list.split(/\s*,\s*/).map(function (pg, k) {
           var first = pg.split(/\s*[\u2013-]\s*/)[0];
@@ -522,7 +533,7 @@
           (s.sub ? '<div class="st-row"><span class="st-l">' + t('exp.plug') + '</span><span class="st-m">' + s.sub + ' <span class="eq">=</span> <b class="res">' + s.res + '</b></span></div>' : '') + '</li>';
       }).join('') + '</ol>';
     }
-    if (q.solImg) h += '<div class="qimg sol"><img src="' + q.solImg + '" alt="Solution ' + q.n + '"></div>';
+    if (q.solImg) h += '<div class="qimg sol"><img src="' + q.solImg + '" alt="Solution ' + q.n + '" data-act="zoom" title="' + t('img.zoom') + '"></div><p class="zoom-tip muted small">' + t('img.zoom') + '</p>';
     if (q.keys && q.keys.length) {
       h += '<h4>' + t('exp.keys', { calc: esc(EX.calculator || 'Calculator') }) + (q.deg ? ' <span class="muted">(' + t('exp.deg') + ')</span>' : '') + '</h4><div class="keys">' +
         q.keys.map(function (k) { return '<div class="keyline"><span class="st-l">' + t('exp.step', { n: k.step }) + '</span><span class="kl">' + k.keys + ' <span class="arrow-to">&rarr;</span> <b>' + k.res + '</b></span></div>'; }).join('') + '</div>';
@@ -1041,6 +1052,11 @@
       case 'onbclose': settings.onb = 1; applySettings(); render(); break;
       case 'guide': guideModal(); break;
       case 'sync': Sync.modal(); break;
+      case 'zoom': {   // a scanned page at full size, scrollable and pinch-zoomable
+        modalRoot.innerHTML = '<div class="modal-bg zoom-bg" data-m="close"><div class="zoom-box"><img src="' + b.getAttribute('src') + '" alt="' + esc(b.alt) + '"></div><button class="btn primary zoom-x" data-m="close">' + t('guide.close') + '</button></div>';
+        modalRoot.querySelector('.zoom-x').onclick = closeModal;
+        modalRoot.querySelector('.zoom-bg').onclick = function (ev) { if (ev.target === this) closeModal(); };
+        break; }
       case 'prev': prev(); break;
       case 'next': next(); break;
       case 'navigator': A.phase = 'review'; A.filter = null; render(); break;

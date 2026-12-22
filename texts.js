@@ -2082,6 +2082,12 @@ window.APP_TEXTS = {
   "es": "incorrecta",
   "zh": "不正确"
  },
+ "img.zoom": {
+  "en": "Tap or click the picture to see it full size.",
+  "vi": "Chạm hoặc bấm vào hình để xem kích thước đầy đủ.",
+  "es": "Toque o haga clic en la imagen para verla a tamaño completo.",
+  "zh": "点按或点击图片可查看原始大小。"
+ },
  "sync.btn": {
   "en": "Sync",
   "vi": "Đồng bộ",
