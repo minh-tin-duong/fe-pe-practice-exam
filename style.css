@@ -154,7 +154,7 @@ button.clock { cursor: pointer; }
 .opt.on .mark { border-color: var(--accent); }
 .opt.on .mark::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
 .opt.multi.on .mark::after { border-radius: 2px; }
-.opt .let { font-family: var(--font); font-weight: 700; min-width: 1.2em; }
+.opt .let { font-family: var(--font); font-weight: 700; min-width: 1.2em; white-space: nowrap; flex: none; }
 .opt.right { border-color: var(--good); background: var(--good-soft); box-shadow: inset 0 0 0 1px var(--good); }
 .opt.wrong { border-color: var(--bad); background: var(--bad-soft); box-shadow: inset 0 0 0 1px var(--bad); }
 .opt.right .let::after { content: " ✓"; color: var(--good); } .opt.wrong .let::after { content: " ✗"; color: var(--bad); }
@@ -559,3 +559,5 @@ span.hb { display: inline; flex: none; min-width: 0; min-height: 0; color: var(-
 .m-chip:focus-visible, .m-h:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 700px) { .spot-wrap { max-width: none; } }
 @media (max-width: 480px) { .m-slots { grid-template-columns: 1fr 1fr; } .m-slot { padding: 8px; } }
+/* a formula that wraps: keep the fractions of one row clear of the next */
+.hint .katex-base:has(.mfrac), .explain .katex-base:has(.mfrac) { margin: 3px 0; }
