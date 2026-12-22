@@ -59,6 +59,11 @@
     };
   })();
   var hbModule = null;
+  // offline: keep the app files on this device after the first visit (see sw.js)
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});   // ask the browser not to clear the stored handbook
   function handbookModule() { return hbModule || (hbModule = import('./handbook.js?v=' + ASSET_V)); }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
 
@@ -363,6 +368,8 @@
   // ------------------------------------------------------------------ the exam screen
   var hbOpen = false, hbWidth = load('ncees.hbwidth', 48), showExp = false, showHint = false;
   function curQ() { return P.questions[A.order[A.cur]]; }
+  // practice redo after Explain: a second try that never changes the recorded first answer
+  function redoing(qi) { return A.mode === 'practice' && A.redo && A.redo[qi] && !A.redo[qi].off; }
   function secRange() { return A.bounds[A.sec]; }
   function vCbt() {
     if (A.phase === 'review') return vSectionReview();
@@ -370,8 +377,9 @@
     var q = curQ(), qi = A.order[A.cur], r = EX.rules, test = A.mode === 'test';
     var rg = secRange(), pos = A.cur - rg[0] + 1, cnt = rg[1] - rg[0];
     A.visited[qi] = 1;
-    var locked = !test && A.exp[qi];
-    var v = A.ans[qi];
+    var redo = !test && redoing(qi);
+    var locked = false;   // practice: answers stay changeable after Hint and Explain; test: until the section is submitted
+    var v = redo ? A.redo[qi].v : A.ans[qi];
     var filterInfo = A.filter ? '<span class="filter-pill">' + t('cbt.reviewing', { what: t('rk.' + A.filter.kind), a: A.filter.list.indexOf(A.cur) + 1, b: A.filter.list.length }) + '</span>' : '';
     var head = '<header class="cbt-top">' +
       '<div class="cbt-title"><b>' + esc(findForm(A.form).exam.name ? 'FE ' + findForm(A.form).exam.name : '') + '</b> &middot; ' + esc(findForm(A.form).form.label) +
@@ -391,8 +399,10 @@
       '<button class="btn tool flagbtn' + (A.flag[qi] ? ' flagged' : '') + '" data-act="flag" aria-pressed="' + (A.flag[qi] ? 'true' : 'false') + '"><span class="ico">' + I('flagf') + '</span> ' + t(A.flag[qi] ? 'cbt.flagged' : 'cbt.flag') + '</button></div>';
     var body = '<div class="qpane-inner"><div class="qhead"><span class="qno">' + t('cbt.question') + ' ' + pos + '</span>' +
       '<span class="muted small">' + t('cbt.bankno', { n: q.n }) + (A.flag[qi] ? ' &middot; <span class="flag-ink">' + I('flagf') + ' ' + t('cbt.flagged') + '</span>' : '') + '</span></div>' +
-      questionHtml(q, v, locked || false, !test && A.exp[qi]) +
-      (!test && showHint ? hintHtml(q) : '') + (!test && showExp ? explainHtml(q, v) : '') + '</div>';
+      (redo ? '<div class="redo-bar" role="status">' + I('bulb') + ' ' + t('redo.note') + '</div>' : '') +
+      questionHtml(q, v, locked || false, !test && A.exp[qi] && !redo) +
+      (redo ? redoHtml(q, qi) : '') +
+      (!test && showHint ? hbLinks(hintHtml(q)) : '') + (!test && showExp && !redo ? explainHtml(q, v) + redoBtn(q, qi) : '') + '</div>';
     var prevDis = A.filter ? A.filter.list.indexOf(A.cur) <= 0 : A.cur <= rg[0];
     var foot = '<footer class="cbt-bottom">' +
       '<button class="btn nav" data-act="navigator">' + I('grid') + ' ' + t(test ? 'cbt.reviewscreen' : 'cbt.navigator') + '</button><span class="grow"></span>' +
@@ -406,6 +416,17 @@
     startTimer();
     tickPaint();
     saveAttempt();
+  }
+  function redoHtml(q, qi) {
+    var R = A.redo[qi], res = '';
+    if (R.checked != null) res = R.checked ? '<p class="redo-res ok">&#10003; ' + t('redo.ok') + '</p>' : '<p class="redo-res bad">&#10007; ' + t('redo.bad') + '</p>';
+    return '<div class="redo-box"><button class="btn primary" data-act="redocheck">' + t('redo.check') + '</button> ' +
+      '<button class="btn" data-act="redoend">' + t('redo.end') + '</button>' + res + '</div>';
+  }
+  function redoBtn(q, qi) {
+    if (A.mode !== 'practice' || qType(q) === 'self') return '';
+    var last = A.redo && A.redo[qi] && A.redo[qi].checked != null ? ' <span class="muted small">' + t('redo.last', { r: t(A.redo[qi].checked ? 'redo.lastok' : 'redo.lastbad') }) + '</span>' : '';
+    return '<div class="redo-cta"><button class="btn" data-act="redo">' + I('flag') + ' ' + t('redo.btn') + '</button>' + last + '<p class="muted small">' + t('redo.help') + '</p></div>';
   }
   function questionHtml(q, v, locked, reveal) {
     var ty = qType(q), html = '';
@@ -434,13 +455,33 @@
     if (ty === 'num') return esc(q.ans) + ' ' + (q.unit || '');
     return q.ansText || t('exp.seesol');
   }
-  function explainHtml(q, v) {
+  // turn handbook references such as "[HB 98]", "[HB 49, 51]", "[HB 65–66]" or "HB 95–101" into buttons that open that printed page
+  function hbLinks(html) {
+    if (!EX || !EX.handbook) return html;
+    return html.split(/(<[^>]*>)/).map(function (part) {
+      if (part.charAt(0) === '<') return part;
+      return part.replace(/HB\s*(\d+(?:\s*[\u2013-]\s*\d+)?(?:\s*,\s*\d+(?:\s*[\u2013-]\s*\d+)?)*)/g, function (m, list) {
+        return list.split(/\s*,\s*/).map(function (pg, k) {
+          var first = pg.split(/\s*[\u2013-]\s*/)[0];
+          return '<button type="button" class="hbref" data-act="hbgo" data-p="' + first + '" title="' + t('hint.gopage', { p: pg }) + '">' + (k ? '' : 'HB ') + pg.replace('-', '\u2013') + '</button>';
+        }).join(', ');
+      });
+    }).join('');
+  }
+  function explainHtml(q, v, noLinks) {
+    var out = explainHtml0(q, v);
+    return noLinks ? out : hbLinks(out);
+  }
+  function explainHtml0(q, v) {
     var ty = qType(q), ans = isAnswered(q, v), ok = isCorrect(q, v, A && A.self && A.self[q.n]);
     var verdict = ty === 'self' ? '' : (!ans ? '<div class="verdict none">' + t('exp.noans') + '</div>' : ok ? '<div class="verdict ok">&#10003; ' + t('exp.right') + '</div>' : '<div class="verdict bad">&#10007; ' + t('exp.wrong', { you: letters(v) }) + '</div>');
     var h = '<div class="explain"><h3>' + t('exp.title') + '</h3>' + verdict +
       '<p class="ansline"><b>' + t('exp.answer') + '</b> ' + correctText(q) + '</p>';
+    var qi0 = A && A.order ? A.order[A.cur] : null;
+    if (A && A.mode === 'practice' && view.name === 'cbt' && A.pre && qi0 != null && (qi0 in A.pre) && JSON.stringify(A.pre[qi0]) !== JSON.stringify(v) && (ty === 'single' || ty === 'multi'))
+      h += '<p class="small muted">' + t('exp.scored', { a: isAnswered(q, A.pre[qi0]) ? letters(A.pre[qi0]) : t('res.blank') }) + '</p>';
     var area = P.areas.filter(function (a) { return a.code === q.area; })[0];
-    if (area) h += '<p class="small"><b>' + t('exp.topic') + '</b> ' + esc(area.title) + (q.hb ? ' &middot; ' + t('exp.hb') + ' ' + q.hb.replace(/^HB\s*/, '') : '') + '</p>';
+    if (area) h += '<p class="small"><b>' + t('exp.topic') + '</b> ' + esc(area.title) + (q.hb ? ' &middot; ' + q.hb : '') + '</p>';
     if (q.find) h += '<p><b>' + t('exp.find') + '</b> ' + q.find + '</p>';
     if (q.steps && q.steps.length) {
       h += '<h4>' + t('exp.solution') + '</h4><ol class="steps">' + q.steps.map(function (s) {
@@ -485,6 +526,7 @@
     handbookModule().then(function (m) {
       var v = m.pane(EX.handbook);
       host.replaceChildren(v.el);
+      if (v.attached) v.attached();
     }).catch(function (e) { host.innerHTML = '<p class="err pad">' + esc(e.message) + '</p>'; });
     var sp = document.getElementById('splitter');
     sp.addEventListener('pointerdown', function (e) {
@@ -634,7 +676,8 @@
     A.done = true;
     var per = {}, areas = {}, correct = 0, total = 0, prac = A.mode === 'practice';
     A.order.forEach(function (qi) {
-      var q = P.questions[qi], v = A.ans[qi], ok = isCorrect(q, v, A.self && A.self[q.n]);
+      // practice: once Explain was opened, the answer picked before it is the one scored
+      var q = P.questions[qi], v = prac && A.exp[qi] && A.pre && (qi in A.pre) ? A.pre[qi] : A.ans[qi], ok = isCorrect(q, v, A.self && A.self[q.n]);
       if (prac && !isAnswered(q, v) && qType(q) !== 'self') {   // practice: a skipped question is not scored
         per[q.n] = { a: null, ok: 0, t: Math.round(A.tq[qi] || 0), f: A.flag[qi] ? 1 : 0, x: A.exp[qi] ? 1 : 0, h: A.hint[qi] ? 1 : 0, skip: 1 };
         return;
@@ -875,7 +918,7 @@
       var n = rec.order[view.i], q = byN[n], pr = rec.per[n];
       var save0 = A; A = null;
       var body = '<div class="qhead"><span class="qno">' + t('cbt.question') + ' ' + (view.i + 1) + ' / ' + rec.order.length + '</span><span class="muted small">' + t('cbt.bankno', { n: n }) +
-        ' &middot; ' + t('res.time') + ' ' + fmt(pr.t) + (pr.f ? ' &middot; ' + I('flagf') + '' : '') + '</span></div>' + questionHtml(q, pr.a, true, true) + explainHtml(q, pr.a);
+        ' &middot; ' + t('res.time') + ' ' + fmt(pr.t) + (pr.f ? ' &middot; ' + I('flagf') + '' : '') + '</span></div>' + questionHtml(q, pr.a, true, true) + explainHtml(q, pr.a, true);
       if (qType(q) === 'self') body += '<div class="row"><span>' + t('res.selfgrade') + '</span><button class="btn sm" data-act="selfmark" data-v="1">' + t('res.gotit') + '</button><button class="btn sm" data-act="selfmark" data-v="0">' + t('res.missed') + '</button></div>';
       A = save0;
       app.innerHTML = '<div class="cbt">' + '<header class="cbt-top"><div class="cbt-title"><b>' + esc(ff.form.label) + '</b> &middot; ' + t('res.reviewmode') + '</div><div class="cbt-qnum">' + t('cbt.qof', { a: view.i + 1, b: rec.order.length }) + '</div><div></div></header>' +
@@ -948,10 +991,16 @@
       case 'pick': pick(+b.dataset.i); break;
       case 'flag': { var qi = A.order[A.cur]; if (A.flag[qi]) delete A.flag[qi]; else A.flag[qi] = 1; render(); break; }
       case 'hb': hbOpen = !hbOpen; rerenderKeep(); break;
-      case 'explain': { var qj = A.order[A.cur]; showExp = !showExp; if (showExp) A.exp[qj] = 1; render(); if (showExp) { var ex = document.querySelector('.explain'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); } break; }
+      case 'explain': { var qj = A.order[A.cur]; if (redoing(qj)) { A.redo[qj].off = 1; showExp = false; } showExp = !showExp;
+        if (showExp) { A.pre = A.pre || {}; if (!(qj in A.pre)) A.pre[qj] = A.ans[qj] == null ? null : JSON.parse(JSON.stringify(A.ans[qj])); A.exp[qj] = 1; } render(); if (showExp) { var ex = document.querySelector('.explain'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); } break; }
       case 'pause': pauseModal(); break;
       case 'hint': { showHint = !showHint; if (showHint) A.hint[A.order[A.cur]] = 1; render(); if (showHint) { var hn = document.querySelector('.hint'); if (hn) hn.scrollIntoView({ behavior: 'smooth', block: 'start' }); } break; }
       case 'hbsearch': hbSearch(b.dataset.q); break;
+      case 'redo': { var qr = A.order[A.cur]; A.redo = A.redo || {}; A.redo[qr] = { v: null, checked: null }; showExp = false; showHint = false; render(); var qp0 = document.getElementById('qpane'); if (qp0) qp0.scrollTop = 0; break; }
+      case 'redocheck': { var qc = A.order[A.cur], Rc = A.redo[qc], qq = curQ();
+        if (!isAnswered(qq, Rc.v)) { alertModal(t('redo.pick')); break; }
+        Rc.checked = isCorrect(qq, Rc.v) ? 1 : 0; rerenderKeep(); break; }
+      case 'redoend': { var qe = A.order[A.cur]; A.redo[qe].off = 1; showExp = true; render(); var ex2 = document.querySelector('.explain'); if (ex2) ex2.scrollIntoView({ block: 'start' }); break; }
       case 'hbgo': if (!hbOpen) { hbOpen = true; rerenderKeep(); } handbookModule().then(function (m) { m.pane(EX.handbook).goLabel(b.dataset.p); }); break;
       case 'progress': go({ name: 'progress', id: id }); break;
       case 'retry': begin(b.dataset.form, 'practice', { scope: 'list', list: b.dataset.list.split(',').map(Number) }); break;
@@ -1003,7 +1052,11 @@
   document.addEventListener('input', function (e) {
     if (!A || view.name !== 'cbt') return;
     var qi = A.order[A.cur];
-    if (e.target.hasAttribute('data-num') || e.target.hasAttribute('data-self')) { A.ans[qi] = e.target.value; saveAttempt(); }
+    if (e.target.hasAttribute('data-num') || e.target.hasAttribute('data-self')) {
+      if (redoing(qi)) { A.redo[qi].v = e.target.value; A.redo[qi].checked = null; var rr = document.querySelector('.redo-res'); if (rr) rr.remove(); }
+      else A.ans[qi] = e.target.value;
+      saveAttempt();
+    }
   });
   document.addEventListener('click', function (e) { // segmented buttons
     var b = e.target.closest('.seg button'); if (!b || b.dataset.act || b.disabled) return;
@@ -1028,7 +1081,11 @@
   });
   function pick(i) {
     var q = curQ(), qi = A.order[A.cur];
-    if (A.mode === 'practice' && A.exp[qi]) return;
+    if (redoing(qi)) {
+      var R = A.redo[qi];
+      if (qType(q) === 'multi') { var rv = (R.v || []).slice(), rk = rv.indexOf(i); if (rk >= 0) rv.splice(rk, 1); else rv.push(i); R.v = rv; } else R.v = i;
+      R.checked = null; rerenderKeep(); return;
+    }
     if (qType(q) === 'multi') {
       var v = (A.ans[qi] || []).slice(), k = v.indexOf(i);
       if (k >= 0) v.splice(k, 1); else v.push(i);
@@ -1039,6 +1096,7 @@
       var j = +o.dataset.i, on = qType(q) === 'multi' ? A.ans[qi].indexOf(j) >= 0 : A.ans[qi] === j;
       o.classList.toggle('on', on); o.setAttribute('aria-checked', on);
     });
+    if (A.mode === 'practice' && A.exp[qi]) { saveAttempt(); rerenderKeep(); return; }   // solution shown: repaint right/wrong marks
     saveAttempt();
   }
   function selfMark(ok) {

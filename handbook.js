@@ -190,13 +190,13 @@ class Viewer {
       if (i >= 0) this.goPage(i);
     });
     this.scroller.addEventListener('scroll', () => this.onScroll(), { passive: true });
-    this.ro = new ResizeObserver(() => { if (this.doc && this.base && Math.abs(this.scroller.clientWidth - (this.lastW || 0)) > 24) this.layout(true); });
+    this.ro = new ResizeObserver(() => { if (this.doc && this.base && this.el.isConnected && this.scroller.clientWidth > 0 && Math.abs(this.scroller.clientWidth - (this.lastW || 0)) > 24) this.layout(true); });
     this.ro.observe(this.scroller);
   }
   // ---------------------------------------------------------------- layout and rendering
   layout(keepPos) {
     if (!this.base) return;
-    const cur = keepPos ? this.currentPage() : 0;
+    const cur = keepPos ? (this.lastPage != null ? this.lastPage : this.currentPage()) : 0;
     this.lastW = this.scroller.clientWidth;
     const fit = Math.max(200, this.scroller.clientWidth - 24) / this.base.width;
     this.scale = fit * this.zoom;
@@ -216,6 +216,11 @@ class Viewer {
     }, { root: this.scroller, rootMargin: '800px 0px' });
     this.pages.forEach(p => this.io.observe(p.el));
     if (keepPos) this.goPage(cur, true);
+    else {   // first open on this device or after a refresh: back to the page you were reading
+      const saved = +(localStorage.getItem('ncees.hbpage.' + this.cfg.key) || 0);
+      if (saved > 0 && saved < this.pages.length) this.goPage(saved); else this.el.querySelector('.hb-page').value = this.label(0);
+    }
+    if (this.pendingLabel != null) this.applyPending();
   }
   setZoom(z) { this.zoom = Math.min(4, Math.max(0.4, z)); this.layout(true); }
   async renderPage(i) {
@@ -261,12 +266,14 @@ class Viewer {
     this.scrollRaf = requestAnimationFrame(() => {
       this.scrollRaf = 0;
       const pg = this.el.querySelector('.hb-page');
-      if (document.activeElement !== pg) pg.value = this.label(this.currentPage());
+      this.lastPage = this.currentPage(); this.savePage();
+      if (document.activeElement !== pg) pg.value = this.label(this.lastPage);
     });
   }
   goPage(i, instant) {
     const e = this.pages[i] && this.pages[i].el; if (!e) return;
     this.scroller.scrollTop = e.offsetTop - 8;
+    this.lastPage = i; this.savePage();
     this.el.querySelector('.hb-page').value = this.label(i);
   }
   // ---------------------------------------------------------------- text index for search
@@ -410,11 +417,24 @@ class Viewer {
     const q = this.el.querySelector('.hb-q'); if (q) q.value = term;
     this.search(term);
   }
-  goLabel(lbl, tries = 0) { // from a hint: open the printed page number (waits until the PDF is open)
-    if (!this.doc || !this.pages.length) { if (tries < 60 && this.built) setTimeout(() => this.goLabel(lbl, tries + 1), 250); return; }
-    let i = this.labels ? this.labels.indexOf(String(lbl)) : -1;
+  goLabel(lbl) { // from a hint or a solution: open the printed page number (kept until the PDF is open and laid out)
+    this.pendingLabel = String(lbl);
+    this.applyPending();
+  }
+  applyPending() {
+    if (this.pendingLabel == null || !this.doc || !this.pages.length) return;
+    const lbl = this.pendingLabel;
+    let i = this.labels ? this.labels.indexOf(lbl) : -1;
     if (i < 0 && /^\d+$/.test(lbl)) i = +lbl - 1;
-    if (i >= 0) this.goPage(i);
+    this.pendingLabel = null;
+    if (i >= 0) { this.goPage(i); requestAnimationFrame(() => this.goPage(i)); }   // again after the pane has its final size
+  }
+  savePage() { try { localStorage.setItem('ncees.hbpage.' + this.cfg.key, String(this.lastPage || 0)); } catch (e) {} }
+  attached() { // the pane was put back on screen: a detached element loses its scroll position
+    requestAnimationFrame(() => {
+      if (this.pendingLabel != null) this.applyPending();
+      else if (this.lastPage && this.pages.length) this.goPage(this.lastPage);
+    });
   }
   focusSearch() { const q = this.el.querySelector('.hb-q'); if (q) q.focus(); }
 }

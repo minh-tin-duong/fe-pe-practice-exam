@@ -679,10 +679,10 @@ window.APP_TEXTS = {
   "zh": "{form}：练习模式"
  },
  "setup.sub": {
-  "en": "The 5:20 exam clock (scaled to the questions you choose) never stops you: past zero it records your overtime. Each question shows a 2.9-minute countdown so you learn the pace, and your time on every question is recorded. Hint points you to the right handbook page; Explain shows the full solution and locks your answer. Pause any time and continue later.",
-  "vi": "Đồng hồ thi 5:20 (tính theo số câu bạn chọn) không bao giờ dừng bài: khi về 0 sẽ ghi lại thời gian vượt. Mỗi câu có đồng hồ đếm ngược 2,9 phút để bạn quen nhịp độ, và thời gian từng câu được ghi lại. Gợi ý chỉ đến trang sổ tay cần mở; Giải thích hiện lời giải đầy đủ và khóa câu trả lời. Có thể tạm dừng bất cứ lúc nào và làm tiếp sau.",
-  "es": "El reloj de 5:20 (ajustado a las preguntas elegidas) nunca lo detiene: pasado cero registra el tiempo extra. Cada pregunta muestra una cuenta regresiva de 2,9 minutos para aprender el ritmo, y se registra su tiempo en cada una. Pista le lleva a la página correcta del manual; Explicar muestra la solución completa y fija su respuesta. Pause cuando quiera y continúe después.",
-  "zh": "5:20 考试计时（按所选题量折算）不会中止练习：归零后记录超时。每题显示 2.9 分钟倒计时，帮助您熟悉节奏，并记录每题用时。提示指向手册中的正确页面；讲解显示完整解答并锁定答案。可随时暂停，稍后继续。"
+  "en": "The 5:20 exam clock (scaled to the questions you choose) never stops you: past zero it records your overtime. Each question shows a 2.9-minute countdown so you learn the pace, and your time on every question is recorded. Hint points you to the right handbook page; Explain shows the full solution; you can still change your answer, and the answer you had before opening Explain is the one scored. Pause any time and continue later.",
+  "vi": "Đồng hồ thi 5:20 (tính theo số câu bạn chọn) không bao giờ dừng bài: khi về 0 sẽ ghi lại thời gian vượt. Mỗi câu có đồng hồ đếm ngược 2,9 phút để bạn quen nhịp độ, và thời gian từng câu được ghi lại. Gợi ý chỉ đến trang sổ tay cần mở; Giải thích hiện lời giải đầy đủ; bạn vẫn đổi được đáp án, và đáp án trước khi mở Giải thích là đáp án được chấm. Có thể tạm dừng bất cứ lúc nào và làm tiếp sau.",
+  "es": "El reloj de 5:20 (ajustado a las preguntas elegidas) nunca lo detiene: pasado cero registra el tiempo extra. Cada pregunta muestra una cuenta regresiva de 2,9 minutos para aprender el ritmo, y se registra su tiempo en cada una. Pista le lleva a la página correcta del manual; Explicar muestra la solución completa; aún puede cambiar su respuesta, y se califica la que tenía antes de abrir Explicar. Pause cuando quiera y continúe después.",
+  "zh": "5:20 考试计时（按所选题量折算）不会中止练习：归零后记录超时。每题显示 2.9 分钟倒计时，帮助您熟悉节奏，并记录每题用时。提示指向手册中的正确页面；讲解显示完整解答；之后仍可更改答案，计分采用打开讲解前的答案。可随时暂停，稍后继续。"
  },
  "setup.which": {
   "en": "Questions",
@@ -1979,5 +1979,77 @@ window.APP_TEXTS = {
   "vi": "Không liên kết và không được NCEES xác nhận; NCEES, FE và PE là nhãn hiệu của NCEES. Các câu hỏi có sẵn là câu luyện tập tự soạn dựa trên tài liệu công khai, không phải câu hỏi thi của NCEES, và có thể có sai sót. Hãy đối chiếu mọi nội dung với tài liệu chính thức của NCEES.",
   "es": "No está afiliada ni respaldada por NCEES; NCEES, FE y PE son marcas de NCEES. Las preguntas incluidas son ejercicios originales basados en fuentes públicas, no preguntas de examen de NCEES, y pueden contener errores. Verifique todo con los materiales oficiales de NCEES.",
   "zh": "本工具与 NCEES 无关，也未获其认可；NCEES、FE 和 PE 是 NCEES 的商标。内置题目是依据公开资料编写的原创练习题，并非 NCEES 考题，可能存在错误。请以 NCEES 官方资料为准核对所有内容。"
+ },
+ "exp.scored": {
+  "en": "Scored answer (before Explain): {a}",
+  "vi": "Đáp án được chấm (trước khi mở Giải thích): {a}",
+  "es": "Respuesta calificada (antes de Explicar): {a}",
+  "zh": "计分答案（打开讲解前）：{a}"
+ },
+ "redo.btn": {
+  "en": "Redo this question",
+  "vi": "Làm lại câu này",
+  "es": "Rehacer esta pregunta",
+  "zh": "重做此题"
+ },
+ "redo.help": {
+  "en": "Hide the solution and try again from a blank answer. The answer you had before opening Explain stays in your score and progress.",
+  "vi": "Ẩn lời giải và làm lại từ đầu. Đáp án trước khi mở Giải thích vẫn được giữ trong điểm và tiến độ.",
+  "es": "Oculte la solución e inténtelo de nuevo desde cero. La respuesta que tenía antes de abrir Explicar se mantiene en la puntuación y el progreso.",
+  "zh": "隐藏解答，从空白重新作答。打开讲解前的答案仍计入得分和进度。"
+ },
+ "redo.note": {
+  "en": "Redo for practice: the answer you had before Explain stays in your score.",
+  "vi": "Làm lại để luyện tập: đáp án trước khi mở Giải thích vẫn được giữ trong điểm.",
+  "es": "Repetición de práctica: la respuesta previa a Explicar se mantiene en la puntuación.",
+  "zh": "重做仅用于练习：打开讲解前的答案仍计入得分。"
+ },
+ "redo.check": {
+  "en": "Check answer",
+  "vi": "Kiểm tra đáp án",
+  "es": "Comprobar respuesta",
+  "zh": "检查答案"
+ },
+ "redo.end": {
+  "en": "Show the solution",
+  "vi": "Xem lời giải",
+  "es": "Ver la solución",
+  "zh": "查看解答"
+ },
+ "redo.ok": {
+  "en": "Correct on the redo.",
+  "vi": "Lần làm lại: đúng.",
+  "es": "Correcta en la repetición.",
+  "zh": "重做正确。"
+ },
+ "redo.bad": {
+  "en": "Not correct yet. Try again, or show the solution.",
+  "vi": "Chưa đúng. Hãy thử lại hoặc xem lời giải.",
+  "es": "Aún no es correcta. Inténtelo de nuevo o vea la solución.",
+  "zh": "还不正确。请再试一次，或查看解答。"
+ },
+ "redo.pick": {
+  "en": "Choose an answer first.",
+  "vi": "Hãy chọn đáp án trước.",
+  "es": "Elija una respuesta primero.",
+  "zh": "请先选择答案。"
+ },
+ "redo.last": {
+  "en": "Last redo: {r}",
+  "vi": "Lần làm lại gần nhất: {r}",
+  "es": "Última repetición: {r}",
+  "zh": "上次重做：{r}"
+ },
+ "redo.lastok": {
+  "en": "correct",
+  "vi": "đúng",
+  "es": "correcta",
+  "zh": "正确"
+ },
+ "redo.lastbad": {
+  "en": "not correct",
+  "vi": "chưa đúng",
+  "es": "incorrecta",
+  "zh": "不正确"
  }
 };
