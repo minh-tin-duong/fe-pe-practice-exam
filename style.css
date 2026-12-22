@@ -408,6 +408,15 @@ svg.trend { width: 100%; height: auto; display: block; }
 .appbar .btn.ghost, .appbar .theme-btn, .appbar .guide-btn { color: #fff; font-weight: 600; }
 .appbar .btn.ghost:hover { background: rgba(255,255,255,.18); }
 .appbar .prefs-lang { color: #fff; }
+.appbar .btn:focus-visible, .appbar .brand:focus-visible, .appbar select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* same for the exam screen: a focus ring and a hover color that show on each bar */
+.cbt-tools .btn:focus-visible, .cbt-tools select:focus-visible { outline: 3px solid var(--cbt-light-ink); outline-offset: 1px; }
+.cbt-top button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.cbt-bottom .btn:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+:root[data-theme="dark"] .cbt-tools .btn:focus-visible, :root[data-theme="dark"] .cbt-tools select:focus-visible { outline-color: #fff; }
+:root[data-theme="dark"] .cbt-tools .btn.tool:hover:not(:disabled):not(.flagged), :root[data-theme="dark"] .cbt-tools .btn.ghost:hover { background: rgba(0,0,0,.25); }
+:root[data-theme="dark"] .cbt-tools .btn.tool.on:hover:not(:disabled) { background: #1b2a3c; }
+.cbt-tools .btn.tool.flagged:hover:not(:disabled) { background: #ffd91f; }
 /* contrast fixes (WCAG AA 4.5:1 for normal text) */
 .clock .lbl { opacity: 1; }
 .exam-tile.soon { opacity: 1; background: var(--soft); border-style: dashed; }
@@ -492,8 +501,9 @@ svg.trend { width: 100%; height: auto; display: block; }
 @media (max-width: 600px) { .fig svg { width: calc(100% + 28px); max-width: none; margin: 0 -14px; } }
 /* sync across devices */
 .appbar .sync-btn { position: relative; }
-.appbar .sync-btn.on::after, .appbar .sync-btn.err::after { content: ''; position: absolute; top: 5px; left: 20px; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 2px var(--bar); }
-.appbar .sync-btn.err::after { background: #ffb020; }
+.appbar .sync-btn.linked::after, .appbar .sync-btn.linked-err::after { content: ''; position: absolute; top: 4px; left: 22px; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 2px #0e64a7; }
+/* not .on / .err: those names carry the light 'selected' and red 'error text' styles, unreadable on the blue bar */
+.appbar .sync-btn.linked-err::after { background: #ffb020; }
 .appbar .sync-btn.busy .i { animation: syncpulse 1s ease-in-out infinite; }
 @keyframes syncpulse { 50% { opacity: .4; } }
 @media (prefers-reduced-motion: reduce) { .appbar .sync-btn.busy .i { animation: none; } }

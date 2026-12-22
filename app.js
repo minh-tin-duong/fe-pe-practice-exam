@@ -1468,10 +1468,9 @@
     }
     function soon(ms) { if (!on()) return; clearTimeout(soonT); soonT = setTimeout(run, ms == null ? 1500 : ms); }
     function changed() { if (!on()) return; dirty = true; if (Date.now() - lastPush > 60000) soon(3000); }
+    function cls() { return !on() ? '' : (state === 'err' ? ' linked-err' : ' linked') + (state === 'busy' ? ' busy' : ''); }
     function paint() {
-      document.querySelectorAll('.sync-btn').forEach(function (b) {
-        b.classList.toggle('on', on() && state !== 'err'); b.classList.toggle('err', on() && state === 'err'); b.classList.toggle('busy', state === 'busy');
-      });
+      document.querySelectorAll('.sync-btn').forEach(function (b) { b.className = 'btn sm ghost sync-btn' + cls(); });
     }
     function when(ts) { return ts ? new Date(ts).toLocaleString(settings.lang === 'zh' ? 'zh-CN' : settings.lang) : t('sync.never'); }
     function syncModal() {
@@ -1510,10 +1509,10 @@
       else if (Date.now() - (cfg.last || 0) > 30000) soon(300);
     });
     setInterval(function () { if (dirty && on()) run(); }, 60000);
-    return { run: run, soon: soon, changed: changed, modal: syncModal, paint: paint, on: on };
+    return { run: run, soon: soon, changed: changed, modal: syncModal, paint: paint, cls: cls, on: on };
   })();
   function syncBtn() {
-    return '<button class="btn sm ghost sync-btn" data-act="sync" title="' + t('sync.title') + '" aria-label="' + t('sync.title') + '">' + I('cloud') + '<span class="bt"> ' + t('sync.btn') + '</span></button>';
+    return '<button class="btn sm ghost sync-btn' + Sync.cls() + '" data-act="sync" title="' + t('sync.title') + '" aria-label="' + t('sync.title') + '">' + I('cloud') + '<span class="bt"> ' + t('sync.btn') + '</span></button>';
   }
 
   // start: resume a running attempt after a reload
