@@ -157,10 +157,10 @@ window.APP_TEXTS = {
   "zh": "练习模式：5:20 的考试计时归零后继续运行并记录超时，而不会中止练习；每题有 2.9 分钟倒计时，提示和讲解帮助学习，并可暂停后继续。"
  },
  "onb.5": {
-  "en": "Test mode: the same as the real CBT, with two sections, a review screen, an optional break, the exam clock and the handbook. Your results and progress are saved in this browser only.",
-  "vi": "Chế độ thi: giống bài thi CBT thật, gồm hai phần, màn hình xem lại, giờ nghỉ tùy chọn, đồng hồ thi và sổ tay. Kết quả và tiến độ chỉ được lưu trong trình duyệt này.",
-  "es": "Modo examen: igual que el CBT real, con dos secciones, pantalla de revisión, descanso opcional, reloj del examen y el manual. Sus resultados y progreso se guardan solo en este navegador.",
-  "zh": "考试模式：与真实机考相同，两个部分、复查界面、可选休息、考试计时和手册。成绩和进度只保存在此浏览器中。"
+  "en": "Test mode: the same as the real CBT, with two sections, a review screen, an optional break, the exam clock and the handbook. Your results and progress are saved in this browser, and you can sync them to your other devices (Sync at the top).",
+  "vi": "Chế độ thi: giống bài thi CBT thật, gồm hai phần, màn hình xem lại, giờ nghỉ tùy chọn, đồng hồ thi và sổ tay. Kết quả và tiến độ được lưu trong trình duyệt này, và bạn có thể đồng bộ sang thiết bị khác (nút Đồng bộ ở đầu trang).",
+  "es": "Modo examen: igual que el CBT real, con dos secciones, pantalla de revisión, descanso opcional, reloj del examen y el manual. Sus resultados y progreso se guardan en este navegador y puede sincronizarlos con sus otros dispositivos (Sincronizar, arriba).",
+  "zh": "考试模式：与真实机考相同，两个部分、复查界面、可选休息、考试计时和手册。成绩和进度保存在此浏览器中，也可以同步到你的其他设备（页面顶部的“同步”）。"
  },
  "onb.6": {
   "en": "This app has no on-screen calculator. The real CBT offers an on-screen TI-30XS, but you can bring your own NCEES-approved calculator. Keystrokes in the solutions use the TI-36X Pro as an example.",
@@ -2081,5 +2081,161 @@ window.APP_TEXTS = {
   "vi": "chưa đúng",
   "es": "incorrecta",
   "zh": "不正确"
+ },
+ "sync.btn": {
+  "en": "Sync",
+  "vi": "Đồng bộ",
+  "es": "Sincronizar",
+  "zh": "同步"
+ },
+ "sync.title": {
+  "en": "Sync progress across devices",
+  "vi": "Đồng bộ tiến độ giữa các thiết bị",
+  "es": "Sincronizar el progreso entre dispositivos",
+  "zh": "在设备之间同步进度"
+ },
+ "sync.intro": {
+  "en": "Your results, question stats and unfinished exams can sync between your computer and phone through a secret gist in your own free GitHub account. The handbook and the official NCEES exam never sync: load them once on each device, because NCEES allows personal copies only.",
+  "vi": "Kết quả, thống kê câu hỏi và bài thi đang làm dở có thể đồng bộ giữa máy tính và điện thoại qua một gist bí mật trong tài khoản GitHub miễn phí của chính bạn. Sổ tay và đề thi chính thức của NCEES không bao giờ được đồng bộ: hãy tải chúng một lần trên mỗi thiết bị, vì NCEES chỉ cho phép bản sao dùng cá nhân.",
+  "es": "Sus resultados, estadísticas por pregunta y exámenes sin terminar pueden sincronizarse entre su computadora y su teléfono mediante un gist secreto en su propia cuenta gratuita de GitHub. El manual y el examen oficial de NCEES nunca se sincronizan: cárguelos una vez en cada dispositivo, porque NCEES solo permite copias personales.",
+  "zh": "你的成绩、题目统计和未完成的考试可以通过你自己免费 GitHub 账户中的一个私密 gist，在电脑和手机之间同步。手册和 NCEES 官方考试永远不会同步：请在每台设备上各加载一次，因为 NCEES 只允许个人副本。"
+ },
+ "sync.s1": {
+  "en": "Sign in to GitHub in this browser (a free account is enough).",
+  "vi": "Đăng nhập GitHub trong trình duyệt này (tài khoản miễn phí là đủ).",
+  "es": "Inicie sesión en GitHub en este navegador (basta una cuenta gratuita).",
+  "zh": "在此浏览器中登录 GitHub（免费账户即可）。"
+ },
+ "sync.s2": {
+  "en": "Open <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">this GitHub page</a>. It is already set to make a token that can only read and write your gists. Choose an expiration that runs past your exam date, then press <b>Generate token</b> at the bottom.",
+  "vi": "Mở <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">trang GitHub này</a>. Trang đã được đặt sẵn để tạo một token chỉ có quyền đọc và ghi gist của bạn. Chọn thời hạn kéo dài qua ngày thi, rồi bấm <b>Generate token</b> ở cuối trang.",
+  "es": "Abra <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">esta página de GitHub</a>. Ya está configurada para crear un token que solo puede leer y escribir sus gists. Elija una caducidad posterior a la fecha de su examen y pulse <b>Generate token</b> al final.",
+  "zh": "打开<a href=\"{url}\" target=\"_blank\" rel=\"noopener\">这个 GitHub 页面</a>。它已设置为创建一个只能读写你的 gist 的令牌。选择一个晚于考试日期的有效期，然后点击页面底部的 <b>Generate token</b>。"
+ },
+ "sync.s3": {
+  "en": "Copy the token (it starts with ghp_) and paste it below. Save it somewhere safe, such as your password manager, and paste the same token on each of your devices.",
+  "vi": "Sao chép token (bắt đầu bằng ghp_) và dán vào ô bên dưới. Lưu nó ở nơi an toàn, ví dụ trình quản lý mật khẩu, rồi dán cùng token đó trên từng thiết bị của bạn.",
+  "es": "Copie el token (empieza por ghp_) y péguelo abajo. Guárdelo en un lugar seguro, como su gestor de contraseñas, y pegue el mismo token en cada uno de sus dispositivos.",
+  "zh": "复制令牌（以 ghp_ 开头）并粘贴到下方。把它保存在安全的地方（例如密码管理器），并在你的每台设备上粘贴同一个令牌。"
+ },
+ "sync.token": {
+  "en": "GitHub token",
+  "vi": "Token GitHub",
+  "es": "Token de GitHub",
+  "zh": "GitHub 令牌"
+ },
+ "sync.privacy": {
+  "en": "The token is kept only in this browser. The gist is secret (not listed or searchable), but anyone with its link could read your scores, so do not share the link. You can disconnect at any time.",
+  "vi": "Token chỉ được lưu trong trình duyệt này. Gist là bí mật (không hiện trong danh sách hay tìm kiếm), nhưng ai có đường link đều có thể xem điểm của bạn, vì vậy đừng chia sẻ link. Bạn có thể ngắt kết nối bất cứ lúc nào.",
+  "es": "El token se guarda solo en este navegador. El gist es secreto (no aparece en listas ni búsquedas), pero cualquiera con su enlace podría ver sus puntuaciones, así que no comparta el enlace. Puede desconectarse en cualquier momento.",
+  "zh": "令牌只保存在此浏览器中。该 gist 是私密的（不会被列出或搜索到），但任何拿到链接的人都能看到你的成绩，所以不要分享链接。你可以随时断开连接。"
+ },
+ "sync.connect": {
+  "en": "Connect and sync",
+  "vi": "Kết nối và đồng bộ",
+  "es": "Conectar y sincronizar",
+  "zh": "连接并同步"
+ },
+ "sync.busy": {
+  "en": "Syncing…",
+  "vi": "Đang đồng bộ…",
+  "es": "Sincronizando…",
+  "zh": "正在同步…"
+ },
+ "sync.errauth": {
+  "en": "GitHub did not accept the token. It may be wrong or expired, or it lacks the gist permission. Make a new one with the link above.",
+  "vi": "GitHub không chấp nhận token. Token có thể sai, đã hết hạn hoặc thiếu quyền gist. Hãy tạo token mới bằng đường link ở trên.",
+  "es": "GitHub no aceptó el token. Puede ser incorrecto, haber caducado o no tener el permiso de gist. Cree uno nuevo con el enlace de arriba.",
+  "zh": "GitHub 不接受该令牌。它可能有误、已过期或缺少 gist 权限。请用上面的链接重新创建一个。"
+ },
+ "sync.erroff": {
+  "en": "You are offline. Your progress is saved on this device and will sync when you are back online.",
+  "vi": "Bạn đang ngoại tuyến. Tiến độ được lưu trên thiết bị này và sẽ đồng bộ khi có mạng trở lại.",
+  "es": "Está sin conexión. Su progreso se guarda en este dispositivo y se sincronizará cuando vuelva a estar en línea.",
+  "zh": "你目前离线。进度已保存在此设备上，联网后会自动同步。"
+ },
+ "sync.errnet": {
+  "en": "The last sync did not reach GitHub. It will try again by itself.",
+  "vi": "Lần đồng bộ gần nhất không kết nối được GitHub. Ứng dụng sẽ tự thử lại.",
+  "es": "La última sincronización no llegó a GitHub. Lo volverá a intentar sola.",
+  "zh": "上次同步未能连接到 GitHub，将自动重试。"
+ },
+ "sync.conn": {
+  "en": "Connected to GitHub as <b>{u}</b>.",
+  "vi": "Đã kết nối GitHub với tài khoản <b>{u}</b>.",
+  "es": "Conectado a GitHub como <b>{u}</b>.",
+  "zh": "已连接到 GitHub 账户 <b>{u}</b>。"
+ },
+ "sync.last": {
+  "en": "Last sync: {t}",
+  "vi": "Đồng bộ gần nhất: {t}",
+  "es": "Última sincronización: {t}",
+  "zh": "上次同步：{t}"
+ },
+ "sync.never": {
+  "en": "not yet",
+  "vi": "chưa có",
+  "es": "todavía no",
+  "zh": "尚未同步"
+ },
+ "sync.how": {
+  "en": "Sync runs by itself when you open the app, finish or leave an exam, and every minute during an exam. To continue an unfinished exam on another device, leave it here first (Pause, then Save and exit) and open the app there. Only one unfinished exam per form is kept.",
+  "vi": "Đồng bộ tự chạy khi bạn mở ứng dụng, khi nộp hoặc rời bài thi, và mỗi phút trong lúc làm bài. Để làm tiếp bài dang dở trên thiết bị khác, hãy rời bài ở đây trước (Tạm dừng, rồi Lưu và thoát) rồi mở ứng dụng ở thiết bị kia. Mỗi đề chỉ giữ một bài đang làm dở.",
+  "es": "La sincronización se ejecuta sola al abrir la aplicación, al terminar o salir de un examen y cada minuto durante un examen. Para continuar un examen sin terminar en otro dispositivo, sálgase aquí primero (Pausa y luego Guardar y salir) y abra la aplicación allí. Se guarda un solo examen sin terminar por formulario.",
+  "zh": "打开应用、交卷或离开考试时，以及考试中每分钟，都会自动同步。要在另一台设备上继续未完成的考试，请先在这里离开（暂停，然后保存并退出），再在那台设备上打开应用。每套试卷只保留一份未完成的考试。"
+ },
+ "sync.view": {
+  "en": "View the gist on GitHub",
+  "vi": "Xem gist trên GitHub",
+  "es": "Ver el gist en GitHub",
+  "zh": "在 GitHub 上查看 gist"
+ },
+ "sync.disconnect": {
+  "en": "Disconnect this device",
+  "vi": "Ngắt kết nối thiết bị này",
+  "es": "Desconectar este dispositivo",
+  "zh": "断开此设备"
+ },
+ "sync.now": {
+  "en": "Sync now",
+  "vi": "Đồng bộ ngay",
+  "es": "Sincronizar ahora",
+  "zh": "立即同步"
+ },
+ "sync.badtok": {
+  "en": "That does not look like a GitHub token. Paste the whole token; it starts with ghp_.",
+  "vi": "Đây có vẻ không phải token GitHub. Hãy dán toàn bộ token, bắt đầu bằng ghp_.",
+  "es": "Eso no parece un token de GitHub. Pegue el token completo; empieza por ghp_.",
+  "zh": "这看起来不是 GitHub 令牌。请粘贴完整令牌，它以 ghp_ 开头。"
+ },
+ "sync.newer": {
+  "en": "Newer progress from another device",
+  "vi": "Có tiến độ mới hơn từ thiết bị khác",
+  "es": "Progreso más reciente de otro dispositivo",
+  "zh": "来自另一台设备的较新进度"
+ },
+ "sync.newerb": {
+  "en": "You went further in this exam on another device. Load that copy here? Your answers on this screen since then will be replaced.",
+  "vi": "Bạn đã làm bài này xa hơn trên thiết bị khác. Tải bản đó vào đây? Các câu trả lời trên màn hình này kể từ lúc đó sẽ bị thay thế.",
+  "es": "Avanzó más en este examen en otro dispositivo. ¿Cargar esa copia aquí? Sus respuestas en esta pantalla desde entonces se reemplazarán.",
+  "zh": "你在另一台设备上把这场考试做得更远。要在这里加载那份进度吗？此屏幕上之后的作答将被替换。"
+ },
+ "sync.load": {
+  "en": "Load it",
+  "vi": "Tải bản đó",
+  "es": "Cargarla",
+  "zh": "加载"
+ },
+ "guide.e": {
+  "en": "E. Sync your progress (optional)",
+  "vi": "E. Đồng bộ tiến độ (tùy chọn)",
+  "es": "E. Sincronice su progreso (opcional)",
+  "zh": "E. 同步进度（可选）"
+ },
+ "guide.e1": {
+  "en": "Press Sync at the top of the page and follow the three steps. Use the same GitHub token on your computer and phone. Only your results and progress sync, never the handbook or the official exam.",
+  "vi": "Bấm Đồng bộ ở đầu trang và làm theo ba bước. Dùng cùng một token GitHub trên máy tính và điện thoại. Chỉ kết quả và tiến độ được đồng bộ, không bao giờ có sổ tay hay đề thi chính thức.",
+  "es": "Pulse Sincronizar en la parte superior y siga los tres pasos. Use el mismo token de GitHub en su computadora y su teléfono. Solo se sincronizan sus resultados y su progreso, nunca el manual ni el examen oficial.",
+  "zh": "点击页面顶部的“同步”，按三个步骤操作。在电脑和手机上使用同一个 GitHub 令牌。只同步成绩和进度，绝不同步手册或官方考试。"
  }
 };

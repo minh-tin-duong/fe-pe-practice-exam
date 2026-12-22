@@ -469,7 +469,7 @@ svg.trend { width: 100%; height: auto; display: block; }
 :root { --fg-load: #d8392b; --fg-react: #0b67b0; --fg-fric: #c98500; --fg-res: #128a5a; --fg-wat: #4a97c9; }
 :root[data-theme="dark"] { --fg-load: #e0503f; --fg-react: #4a90e2; --fg-fric: #c2901a; --fg-res: #1f9a72; --fg-wat: #4d86ab; }
 .fig { margin: 6px 0 4px; }
-.fig svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; font-family: var(--font); font-size: 14px; }
+.fig svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; font-family: var(--font); font-size: 14px; }
 .fig figcaption { max-width: 560px; margin: 8px auto 0; font-size: 15px; }
 .fig .lg { display: flex; flex-wrap: wrap; gap: 4px 16px; max-width: 560px; margin: 6px auto 0; font-size: 13px; color: var(--muted); }
 .fig .lg span { display: inline-flex; align-items: center; gap: 6px; }
@@ -490,3 +490,14 @@ svg.trend { width: 100%; height: auto; display: block; }
 .fig text.m { text-anchor: middle; } .fig text.e { text-anchor: end; } .fig text.b { font-weight: 700; } .fig text.mu { fill: var(--muted); font-size: 13px; }
 .fig text .sm { font-size: 10.5px; }
 @media (max-width: 600px) { .fig svg { width: calc(100% + 28px); max-width: none; margin: 0 -14px; } }
+/* sync across devices */
+.appbar .sync-btn { position: relative; }
+.appbar .sync-btn.on::after, .appbar .sync-btn.err::after { content: ''; position: absolute; top: 5px; left: 20px; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 2px var(--bar); }
+.appbar .sync-btn.err::after { background: #ffb020; }
+.appbar .sync-btn.busy .i { animation: syncpulse 1s ease-in-out infinite; }
+@keyframes syncpulse { 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .appbar .sync-btn.busy .i { animation: none; } }
+.modal.sync { max-width: 560px; }
+.modal.sync ol { padding-left: 22px; } .modal.sync li { margin: 6px 0; }
+.sync-tok { display: block; font-weight: 600; margin: 12px 0 6px; }
+.sync-tok input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font: inherit; padding: 9px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
