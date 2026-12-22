@@ -1,6 +1,6 @@
 // Offline support: keeps every app file on this device so the app opens without internet.
-// Built by tools/build_sw.py for version 20261222h. Questions, the handbook and uploaded packs live in IndexedDB, not here.
-const CACHE = 'fepe-20261222h';
+// Built by tools/build_sw.py for version 20261222i. Questions, the handbook and uploaded packs live in IndexedDB, not here.
+const CACHE = 'fepe-20261222i';
 const FILES = [
 "./",
 "index.html",
@@ -9,15 +9,15 @@ const FILES = [
 "icon-180.png",
 "icon-192.png",
 "icon-512.png",
-"style.css?v=20261222h",
-"texts.js?v=20261222h",
-"app.js?v=20261222h",
-"handbook.js?v=20261222h",
-"exams/registry.js?v=20261222h",
-"exams/fe-civil/figs1.js?v=20261222h",
-"exams/fe-civil/figs3.js?v=20261222h",
-"exams/fe-civil/mock1.js?v=20261222h",
-"exams/fe-civil/mock3.js?v=20261222h",
+"style.css?v=20261222i",
+"texts.js?v=20261222i",
+"app.js?v=20261222i",
+"handbook.js?v=20261222i",
+"exams/registry.js?v=20261222i",
+"exams/fe-civil/figs1.js?v=20261222i",
+"exams/fe-civil/figs3.js?v=20261222i",
+"exams/fe-civil/mock1.js?v=20261222i",
+"exams/fe-civil/mock3.js?v=20261222i",
 "vendor/katex/LICENSE",
 "vendor/katex/katex.min.css",
 "vendor/katex/fonts/KaTeX_AMS-Regular.woff2",
@@ -85,7 +85,7 @@ self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   if (r.mode === 'navigate') {   // page: newest when online, saved copy when offline
-    e.respondWith(fetch(r).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return res; })
+    e.respondWith(fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return res; })
       .catch(() => caches.match('index.html').then(m => m || caches.match('./'))));
     return;
   }

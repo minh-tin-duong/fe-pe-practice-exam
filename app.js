@@ -62,6 +62,14 @@
   // offline: keep the app files on this device after the first visit (see sw.js)
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    // a newer release on the site: reload into it, but never in the middle of an exam screen
+    window.addEventListener('load', function () {
+      if (!navigator.onLine) return;
+      fetch('./?u=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (h) {
+        var m = h.match(/app\.js\?v=([^"'&]+)/);
+        if (m && m[1] !== ASSET_V && sessionStorage.getItem('ncees.reloaded') !== m[1]) { window.__newVersion = m[1]; maybeUpdate(); }
+      }).catch(function () {});
+    });
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});   // ask the browser not to clear the stored handbook
   function handbookModule() { return hbModule || (hbModule = import('./handbook.js?v=' + ASSET_V)); }
@@ -480,11 +488,13 @@
     if (!EX || !EX.handbook) return html;
     return html.split(/(<[^>]*>)/).map(function (part) {
       if (part.charAt(0) === '<') return part;
-      return part.replace(/HB\s*(\d+(?:\s*[\u2013-]\s*\d+)?(?:\s*,\s*\d+(?:\s*[\u2013-]\s*\d+)?)*)/g, function (m, list) {
-        return list.split(/\s*,\s*/).map(function (pg, k) {
+      // "[HB 64]" becomes one button (the brackets were only there to mark the ref in print)
+      return part.replace(/(\[\s*)?HB\s*(\d+(?:\s*[\u2013-]\s*\d+)?(?:\s*,\s*\d+(?:\s*[\u2013-]\s*\d+)?)*)(\s*\])?/g, function (m, open, list, close) {
+        var keep = open && close ? ['', ''] : [open || '', close || ''];
+        return keep[0] + list.split(/\s*,\s*/).map(function (pg, k) {
           var first = pg.split(/\s*[\u2013-]\s*/)[0];
           return '<button type="button" class="hbref" data-act="hbgo" data-p="' + first + '" title="' + t('hint.gopage', { p: pg }) + '">' + (k ? '' : 'HB ') + pg.replace('-', '\u2013') + '</button>';
-        }).join(', ');
+        }).join(', ') + keep[1];
       });
     }).join('');
   }
@@ -1323,5 +1333,10 @@
     render();
   })();
   if (Sync.on()) { Sync.paint(); Sync.soon(800); }
-  var _go = go; go = function (v) { save('ncees.lastview', v.name); _go(v); };
+  function maybeUpdate() {
+    if (!window.__newVersion || (typeof view !== 'undefined' && view.name === 'cbt')) return;
+    try { sessionStorage.setItem('ncees.reloaded', window.__newVersion); } catch (e) {}
+    saveAttempt(); location.reload();
+  }
+  var _go = go; go = function (v) { save('ncees.lastview', v.name); _go(v); maybeUpdate(); };
 })();
