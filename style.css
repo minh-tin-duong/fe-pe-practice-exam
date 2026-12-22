@@ -464,3 +464,29 @@ svg.trend { width: 100%; height: auto; display: block; }
 .redo-res { flex-basis: 100%; margin: 4px 0 0; font-weight: 600; }
 .redo-res.ok { color: var(--good); }
 .redo-res.bad { color: var(--bad, #b42318); }
+
+/* Explain diagrams (exams/<exam>/figs*.js, drawn by tools/figs). Mark colors checked for color-blind separation on both card surfaces. */
+:root { --fg-load: #d8392b; --fg-react: #0b67b0; --fg-fric: #c98500; --fg-res: #128a5a; --fg-wat: #4a97c9; }
+:root[data-theme="dark"] { --fg-load: #e0503f; --fg-react: #4a90e2; --fg-fric: #c2901a; --fg-res: #1f9a72; --fg-wat: #4d86ab; }
+.fig { margin: 6px 0 4px; }
+.fig svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; font-family: var(--font); font-size: 14px; }
+.fig figcaption { max-width: 560px; margin: 8px auto 0; font-size: 15px; }
+.fig .lg { display: flex; flex-wrap: wrap; gap: 4px 16px; max-width: 560px; margin: 6px auto 0; font-size: 13px; color: var(--muted); }
+.fig .lg span { display: inline-flex; align-items: center; gap: 6px; }
+.fig .lg i { width: 16px; height: 4px; border-radius: 2px; background: var(--c); }
+.fig .lg .load { --c: var(--fg-load); } .fig .lg .react { --c: var(--fg-react); } .fig .lg .fric { --c: var(--fg-fric); } .fig .lg .res { --c: var(--fg-res); }
+.fig svg * { vector-effect: non-scaling-stroke; }
+.fig line, .fig path, .fig rect, .fig circle { stroke: var(--c, var(--ink)); stroke-width: 1.6; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.fig svg .load { --c: var(--fg-load); } .fig svg .react { --c: var(--fg-react); } .fig svg .fric { --c: var(--fg-fric); } .fig svg .res { --c: var(--fg-res); }
+.fig svg .fw { stroke-width: 2.6; } .fig svg .cv { stroke-width: 2.4; }
+.fig svg .hd, .fig svg .dot { fill: var(--c, var(--ink)); stroke-width: 1; } .fig svg .dot { stroke: var(--card); stroke-width: 1.5; }
+.fig svg .body { fill: var(--soft); } .fig svg .conc { fill: var(--soft); stroke: var(--muted); } .fig svg .hole { fill: var(--card); }
+.fig svg .wash { fill: var(--c, var(--ink)); fill-opacity: .14; stroke: none; } .fig svg .bar { fill: var(--c, var(--muted)); fill-opacity: .75; stroke: none; }
+.fig svg .mut, .fig svg .ax { stroke: var(--muted); stroke-width: 1.2; } .fig svg .hd.mut { fill: var(--muted); } .fig svg .dash { stroke-dasharray: 5 4; }
+.fig svg .wat { stroke: var(--fg-wat); stroke-width: 2; } .fig svg .watf { fill: var(--fg-wat); fill-opacity: .8; stroke: none; } .fig svg .liq { fill: var(--fg-wat); fill-opacity: .2; stroke: none; }
+.fig svg .soil { fill: #a9834f; fill-opacity: .2; stroke: none; } .fig svg .clay { fill: #7d6a86; fill-opacity: .24; stroke: none; } .fig svg .rock { fill: var(--muted); fill-opacity: .35; stroke: none; }
+.fig svg .nofill { fill: none; }
+.fig text { fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3.5px; stroke-linejoin: round; }
+.fig text.m { text-anchor: middle; } .fig text.e { text-anchor: end; } .fig text.b { font-weight: 700; } .fig text.mu { fill: var(--muted); font-size: 13px; }
+.fig text .sm { font-size: 10.5px; }
+@media (max-width: 600px) { .fig svg { width: calc(100% + 28px); max-width: none; margin: 0 -14px; } }

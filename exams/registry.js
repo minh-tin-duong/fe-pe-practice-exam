@@ -7,6 +7,8 @@
 window.NCEES = {
   packs: {},
   registerPack: function (p) { this.packs[p.id] = p; },
+  figs: {},   // diagrams for the Explain panel, by form id and question number
+  registerFigs: function (id, f) { this.figs[id] = f; },
   families: [
     { id: 'FE', name: 'FE', full: 'Fundamentals of Engineering', exams: [
       { id: 'fe-civil', name: 'Civil', ready: true,
@@ -20,7 +22,7 @@ window.NCEES = {
         handbook: { key: 'fe-handbook-10.6', title: 'FE Reference Handbook 10.6', expect: 'FE Reference Handbook', version: '10.6', file: 'fe-handbook-10-6.pdf' },
         calculator: 'TI-36X Pro',
         forms: [
-          { id: 'fe-civil-m1', label: 'Mock 1', src: 'exams/fe-civil/mock1.js', ready: true, desc: 'mock1' },
+          { id: 'fe-civil-m1', label: 'Mock 1', src: 'exams/fe-civil/mock1.js', figs: 'exams/fe-civil/figs1.js', ready: true, desc: 'mock1' },
           // ids stay fixed so saved attempts and history keep pointing at the right form after a rename
           { id: 'fe-civil-m3', label: 'Mock 2', src: 'exams/fe-civil/mock3.js', ready: true, desc: 'mock3' },
           { id: 'fe-civil-m2', label: 'Official NCEES Practice Exam', local: true, ready: true, desc: 'official', guide: 'official', file: 'fe-civil-mock2.ncees-pack.json' }

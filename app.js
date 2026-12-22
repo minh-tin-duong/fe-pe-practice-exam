@@ -91,6 +91,22 @@
     return null;
   }
   var loading = {};
+  // Diagrams are an extra: if their file is missing, the exam still opens without them.
+  function loadFigs(form) {
+    if (!form.figs || R.figs[form.id]) return Promise.resolve();
+    return new Promise(function (res) {
+      var s = document.createElement('script'); s.src = form.figs + '?v=' + ASSET_V;
+      s.onload = s.onerror = function () { res(); };
+      document.head.appendChild(s);
+    });
+  }
+  function figHtml(q) {
+    var f = (R.figs[P.id] || {})[q.n];
+    if (!f) return '';
+    return '<h4>' + t('exp.diagram') + '</h4><figure class="fig">' + f.svg +
+      (f.lg.length ? '<div class="lg">' + f.lg.map(function (k) { return '<span class="' + k + '"><i></i>' + t('fig.' + k) + '</span>'; }).join('') + '</div>' : '') +
+      '<figcaption>' + f.cap + '</figcaption></figure>';
+  }
   function loadPack(form) {
     if (R.packs[form.id]) return Promise.resolve(R.packs[form.id]);
     if (loading[form.id]) return loading[form.id];
@@ -100,7 +116,11 @@
     } else {
       p = new Promise(function (res, rej) {
         var s = document.createElement('script'); s.src = form.src + '?v=' + ASSET_V;
-        s.onload = function () { R.packs[form.id] ? res(R.packs[form.id]) : rej(new Error('pack did not register')); };
+        s.onload = function () {
+          var pack = R.packs[form.id];
+          if (!pack) return rej(new Error('pack did not register'));
+          loadFigs(form).then(function () { res(pack); });
+        };
         s.onerror = function () { rej(new Error('missing')); };
         document.head.appendChild(s);
       });
@@ -483,6 +503,7 @@
     var area = P.areas.filter(function (a) { return a.code === q.area; })[0];
     if (area) h += '<p class="small"><b>' + t('exp.topic') + '</b> ' + esc(area.title) + (q.hb ? ' &middot; ' + q.hb : '') + '</p>';
     if (q.find) h += '<p><b>' + t('exp.find') + '</b> ' + q.find + '</p>';
+    h += figHtml(q);
     if (q.steps && q.steps.length) {
       h += '<h4>' + t('exp.solution') + '</h4><ol class="steps">' + q.steps.map(function (s) {
         if (s.text) return '<li><div class="st-t">' + s.text + '</div></li>';

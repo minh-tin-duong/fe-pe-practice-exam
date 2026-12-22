@@ -1260,6 +1260,36 @@ window.APP_TEXTS = {
   "es": "Hallar:",
   "zh": "求："
  },
+ "exp.diagram": {
+  "en": "Diagram",
+  "vi": "Hình minh họa",
+  "es": "Diagrama",
+  "zh": "图解"
+ },
+ "fig.load": {
+  "en": "Load",
+  "vi": "Tải trọng",
+  "es": "Carga",
+  "zh": "荷载"
+ },
+ "fig.react": {
+  "en": "Reaction or internal force",
+  "vi": "Phản lực hoặc nội lực",
+  "es": "Reacción o fuerza interna",
+  "zh": "反力或内力"
+ },
+ "fig.fric": {
+  "en": "Friction or resistance",
+  "vi": "Ma sát hoặc sức kháng",
+  "es": "Fricción o resistencia",
+  "zh": "摩擦力或抗力"
+ },
+ "fig.res": {
+  "en": "Answer",
+  "vi": "Đáp án",
+  "es": "Respuesta",
+  "zh": "答案"
+ },
  "exp.solution": {
   "en": "Step-by-step solution",
   "vi": "Lời giải từng bước",

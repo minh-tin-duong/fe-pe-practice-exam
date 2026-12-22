@@ -1,6 +1,6 @@
 // Offline support: keeps every app file on this device so the app opens without internet.
-// Built by tools/build_sw.py for version 20261222a. Questions, the handbook and uploaded packs live in IndexedDB, not here.
-const CACHE = 'fepe-20261222a';
+// Built by tools/build_sw.py for version 20261222b. Questions, the handbook and uploaded packs live in IndexedDB, not here.
+const CACHE = 'fepe-20261222b';
 const FILES = [
 "./",
 "index.html",
@@ -9,13 +9,14 @@ const FILES = [
 "icon-180.png",
 "icon-192.png",
 "icon-512.png",
-"style.css?v=20261222a",
-"texts.js?v=20261222a",
-"app.js?v=20261222a",
-"handbook.js?v=20261222a",
-"exams/registry.js?v=20261222a",
-"exams/fe-civil/mock1.js?v=20261222a",
-"exams/fe-civil/mock3.js?v=20261222a",
+"style.css?v=20261222b",
+"texts.js?v=20261222b",
+"app.js?v=20261222b",
+"handbook.js?v=20261222b",
+"exams/registry.js?v=20261222b",
+"exams/fe-civil/figs1.js?v=20261222b",
+"exams/fe-civil/mock1.js?v=20261222b",
+"exams/fe-civil/mock3.js?v=20261222b",
 "vendor/katex/LICENSE",
 "vendor/katex/katex.min.css",
 "vendor/katex/fonts/KaTeX_AMS-Regular.woff2",
