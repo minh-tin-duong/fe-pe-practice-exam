@@ -515,3 +515,17 @@ span.hb { display: inline; flex: none; min-width: 0; min-height: 0; color: var(-
   .st-m { flex: none; }
   .keyline { grid-template-columns: 1fr; gap: 2px; }
 }
+.kglue { white-space: nowrap; }
+/* scanned question and solution pages (official exam pack): readable on phones, full size on tap */
+.qimg img[data-act=zoom] { cursor: zoom-in; }
+.zoom-tip { display: none; margin: -10px 0 14px; }
+@media (max-width: 700px) {
+  .qimg { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .qimg img { width: 680px; max-width: none; }
+  .zoom-tip { display: block; }
+}
+.zoom-bg { display: block; overflow: auto; padding: 12px; background: rgba(10, 15, 25, .85); }
+.zoom-box { width: max-content; max-width: none; margin: 0 auto; }
+.zoom-box img { display: block; max-width: none; width: min(1035px, max(100vw - 24px, 760px)); height: auto; background: #fff; border-radius: 4px; }
+:root[data-theme="dark"] .zoom-box img { filter: invert(.9) hue-rotate(180deg); }
+.zoom-x { position: fixed; top: 12px; right: 12px; z-index: 2; }
