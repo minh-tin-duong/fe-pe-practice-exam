@@ -336,6 +336,66 @@ window.APP_TEXTS = {
   "es": "Cargó la versión {v}. Las preguntas citan páginas de la versión {want}, así que los números de página pueden variar.",
   "zh": "您加载的是 {v} 版。此处题目引用的是 {want} 版的页码，页码可能不同。"
  },
+ "imp.verifiedall": {
+  "en": "Checked: {n} questions, answer key complete, all scored automatically",
+  "vi": "Đã kiểm tra: {n} câu, đủ đáp án, tất cả được chấm tự động",
+  "es": "Revisado: {n} preguntas, clave completa, todas se califican automáticamente",
+  "zh": "已检查：{n} 道题，答案完整，全部自动评分"
+ },
+ "spot.help": {
+  "en": "Click or tap the picture to place your mark. The arrows move it step by step.",
+  "vi": "Bấm hoặc chạm vào hình để đặt dấu. Các mũi tên di chuyển dấu từng bước.",
+  "es": "Haga clic o toque la imagen para colocar su marca. Las flechas la mueven paso a paso.",
+  "zh": "点击或轻触图片放置标记。用箭头可逐步移动。"
+ },
+ "spot.mark": {
+  "en": "Your mark: {a}",
+  "vi": "Dấu của bạn: {a}",
+  "es": "Su marca: {a}",
+  "zh": "您的标记：{a}"
+ },
+ "spot.none": {
+  "en": "No mark yet",
+  "vi": "Chưa đặt dấu",
+  "es": "Sin marca todavía",
+  "zh": "尚未标记"
+ },
+ "spot.prev": {
+  "en": "Previous position",
+  "vi": "Vị trí trước",
+  "es": "Posición anterior",
+  "zh": "上一个位置"
+ },
+ "spot.next": {
+  "en": "Next position",
+  "vi": "Vị trí sau",
+  "es": "Posición siguiente",
+  "zh": "下一个位置"
+ },
+ "match.help": {
+  "en": "Drag each item to its box, or tap an item and then a box.",
+  "vi": "Kéo từng mục vào ô của nó, hoặc chạm vào một mục rồi chạm vào ô.",
+  "es": "Arrastre cada elemento a su casilla, o toque un elemento y luego una casilla.",
+  "zh": "将每一项拖到对应的框中，或先轻触一项再轻触一个框。"
+ },
+ "match.help1": {
+  "en": "Drag one item to each box, or tap an item and then a box. Some items may not be used.",
+  "vi": "Kéo một mục vào mỗi ô, hoặc chạm vào một mục rồi chạm vào ô. Có thể có mục không dùng đến.",
+  "es": "Arrastre un elemento a cada casilla, o toque un elemento y luego una casilla. Puede que sobren elementos.",
+  "zh": "将一项拖到每个框中，或先轻触一项再轻触一个框。有些项可能用不到。"
+ },
+ "match.empty": {
+  "en": "All items are placed.",
+  "vi": "Đã xếp hết các mục.",
+  "es": "Todos los elementos están colocados.",
+  "zh": "所有项均已放置。"
+ },
+ "match.count": {
+  "en": "{a} of {b} placed",
+  "vi": "Đã xếp {a} / {b}",
+  "es": "{a} de {b} colocados",
+  "zh": "已放置 {a} / {b}"
+ },
  "imp.verified": {
   "en": "Checked: {n} questions, answer key complete ({a} scored automatically, {s} you grade yourself)",
   "vi": "Đã kiểm tra: {n} câu, đủ đáp án ({a} câu chấm tự động, {s} câu tự chấm)",

@@ -159,6 +159,8 @@
       if (ok && ty === 'single') ok = Array.isArray(q.ch) && q.ans >= 0 && q.ans < q.ch.length;
       if (ok && ty === 'multi') ok = Array.isArray(q.ch) && Array.isArray(q.ans) && q.ans.length > 0 && q.ans.every(function (a) { return a >= 0 && a < q.ch.length; });
       if (ok && ty === 'num') ok = q.ans != null;
+      if (ok && ty === 'spot') ok = !!q.spots && Array.isArray(q.spots.items) && q.ans >= 0 && q.ans < q.spots.items.length;
+      if (ok && ty === 'match') ok = !!q.match && Array.isArray(q.ans) && q.ans.length === q.match.items.length && q.ans.every(function (a) { return a == null || (a >= 0 && a < q.match.slots.length); });
       if (!ok) bad.push('#' + (i + 1)); else if (ty === 'self') self++; else auto++;
     });
     var secs = pack.rules && pack.rules.sections;
@@ -185,6 +187,7 @@
     var ty = qType(q);
     if (v == null) return false;
     if (ty === 'multi') return v.length > 0;
+    if (ty === 'match') return Array.isArray(v) && v.some(function (x) { return x != null; });
     if (ty === 'num' || ty === 'self') return String(v).trim() !== '';
     return typeof v === 'number';
   }
@@ -193,10 +196,23 @@
     if (ty === 'self') return selfMark === true;
     if (!isAnswered(q, v)) return false;
     if (ty === 'multi') { var a = q.ans.slice().sort().join(','), b = v.slice().sort().join(','); return a === b; }
+    if (ty === 'match') return q.ans.every(function (a, i) { return (a == null ? null : a) === (v[i] == null ? null : v[i]); });
     if (ty === 'num') { var x = parseFloat(String(v).replace(/,/g, '')); return isFinite(x) && Math.abs(x - q.ans) <= (q.tol != null ? q.tol : Math.abs(q.ans) * 0.01); }
     return v === q.ans;
   }
   function letters(v) { return Array.isArray(v) ? v.map(function (i) { return 'ABCDEFGH'[i]; }).join(', ') : (typeof v === 'number' ? 'ABCDEFGH'[v] : esc(v || '')); }
+  // an answer as words: letters for choices, the place that was marked (spot), or every pair (match; short = "3 / 4" for tables)
+  function ansLabel(q, v, short) {
+    var ty = qType(q);
+    if (ty === 'spot' && typeof v === 'number') return (q.spots.items[v] || {}).label || '';
+    if (ty === 'match' && Array.isArray(v)) {
+      if (short) return matchCount(q, v.map(function (x, i) { return x != null && x === q.ans[i] ? x : null; })) + ' / ' + matchTotal(q);
+      return q.match.slots.map(function (sl, k) { return sl + ': ' + (q.match.items.filter(function (it, i) { return v[i] === k; }).join(', ') || '\u2013'); }).join('; ');
+    }
+    return letters(v);
+  }
+  function matchCount(q, v) { return (v || []).filter(function (x) { return x != null; }).length; }
+  function matchTotal(q) { return q.match.one ? q.match.slots.length : q.match.items.length; }
   function fmt(sec, withH) {
     sec = Math.max(0, Math.round(sec));
     var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
@@ -216,7 +232,7 @@
   function lastOk(qs, n) { var l = qs[n]; return l && l.length ? l[l.length - 1].ok : null; }
 
   // ------------------------------------------------------------------ top-level rendering
-  function go(v) { view = v; stopTimer(); render(); window.scrollTo(0, 0); }
+  function go(v) { mSel = null; view = v; stopTimer(); render(); window.scrollTo(0, 0); }
   function render() {
     if (!paused) closeModal();
     var fn = { progress: vProgress, home: vHome, exam: vExam, setup: vSetup, intro: vIntro, cbt: vCbt, results: vResults, review: vReview, history: vHistory }[view.name] || vHome;
@@ -314,7 +330,7 @@
         var card = el.closest('.form-card');
         card.querySelectorAll('[data-act=intro],[data-act=setup]').forEach(function (b) { b.disabled = !rec; });
         el.innerHTML = rec
-          ? '<span class="ok-ink">&#10003; ' + (rec.check ? t('imp.verified', { n: rec.check.n, a: rec.check.auto, s: rec.check.self }) : t('imp.ready', { name: esc(rec.name), n: rec.pack.questions.length })) + '</span> <label class="btn sm ghost">' + t('imp.replace') + '<input type="file" accept=".json,application/json" hidden data-packfile="' + f.id + '"></label>'
+          ? '<span class="ok-ink">&#10003; ' + (rec.check ? t(rec.check.self ? 'imp.verified' : 'imp.verifiedall', { n: rec.check.n, a: rec.check.auto, s: rec.check.self }) : t('imp.ready', { name: esc(rec.name), n: rec.pack.questions.length })) + '</span> <label class="btn sm ghost">' + t('imp.replace') + '<input type="file" accept=".json,application/json" hidden data-packfile="' + f.id + '"></label>'
           : '<span>' + t('imp.need', { file: '<code>' + esc(f.file) + '</code>' }) + '</span> <label class="btn sm primary">' + t('imp.choose') + '<input type="file" accept=".json,application/json" hidden data-packfile="' + f.id + '"></label>';
       });
     });
@@ -486,6 +502,7 @@
   }
   function questionHtml(q, v, locked, reveal) {
     var ty = qType(q), html = '';
+    if (ty === 'spot') return spotHtml(q, v, locked, reveal);
     if (q.img) html += '<div class="qimg"><img src="' + q.img + '" alt="Question ' + q.n + '" data-act="zoom" title="' + t('img.zoom') + '"></div><p class="zoom-tip muted small">' + t('img.zoom') + '</p>';
     if (q.q) html += '<div class="qtext">' + q.q + '</div>';
     if (ty === 'single' || ty === 'multi') {
@@ -497,6 +514,8 @@
         return '<button class="' + cls + '" data-act="pick" data-i="' + i + '"' + (locked ? ' disabled' : '') + ' role="' + (ty === 'multi' ? 'checkbox' : 'radio') + '" aria-checked="' + on + '">' +
           '<span class="mark"></span><span class="let">' + 'ABCDEFGH'[i] + '.</span><span class="otext">' + (c || '') + '</span></button>';
       }).join('') + '</div>';
+    } else if (ty === 'match') {
+      html += matchHtml(q, v, locked, reveal);
     } else if (ty === 'num') {
       html += '<div class="numans"><label>' + t('cbt.youranswer') + ' <input type="text" inputmode="decimal" data-num value="' + esc(v || '') + '"' + (locked ? ' disabled' : '') + '> ' + (q.unit || '') + '</label></div>';
     } else {
@@ -504,8 +523,124 @@
     }
     return html;
   }
+  // text typed under the old "grade it yourself" form of a question stays visible
+  function oldNote(v) { return typeof v === 'string' && v.trim() ? '<p class="muted small">&ldquo;' + esc(v) + '&rdquo;</p>' : ''; }
+
+  // point and click: the mark goes to the nearest allowed point of the picture, or to the area that was tapped
+  function spotOverlay(q, v, reveal) {
+    var S = q.spots, out = '', cls = function (i) { return (v === i ? ' on' : '') + (reveal && q.ans === i ? ' right' : reveal && v === i ? ' wrong' : ''); };
+    S.items.forEach(function (it, i) {
+      var c = cls(i);
+      if (it.poly) out += '<polygon class="sp-area' + c + '" points="' + it.poly.map(function (p) { return p.join(','); }).join(' ') + '"/>';
+      else if (c) out += '<g class="sp-pt' + c + '"><circle cx="' + it.x + '" cy="' + it.y + '" r="13"/><path d="M' + (it.x - 20) + ' ' + it.y + 'h40M' + it.x + ' ' + (it.y - 20) + 'v40"/></g>';
+    });
+    return out;
+  }
+  function spotRead(q, v) { return typeof v === 'number' ? t('spot.mark', { a: ansLabel(q, v) }) : t('spot.none'); }
+  function spotHtml(q, v, locked, reveal) {
+    var S = q.spots, dis = locked ? ' disabled' : '';
+    return (q.q ? '<div class="qtext">' + q.q + '</div>' : '') + '<div class="spot' + (locked ? ' locked' : '') + '"><div class="qimg"><div class="spot-wrap"><img src="' + q.img + '" alt="Question ' + q.n + '">' +
+      '<svg class="spot-ov" viewBox="0 0 ' + S.w + ' ' + S.h + '" preserveAspectRatio="none" aria-hidden="true"' + (locked ? '' : ' data-act="spot"') + '>' + spotOverlay(q, v, reveal) + '</svg></div></div>' +
+      (locked ? '' : '<p class="muted small">' + t('spot.help') + '</p>') +
+      '<div class="spot-bar"><button class="btn" data-act="spotstep" data-d="-1" aria-label="' + t('spot.prev') + '" title="' + t('spot.prev') + '"' + dis + '>&#9664;</button>' +
+      '<span class="spot-read" aria-live="polite">' + spotRead(q, v) + '</span>' +
+      '<button class="btn" data-act="spotstep" data-d="1" aria-label="' + t('spot.next') + '" title="' + t('spot.next') + '"' + dis + '>&#9654;</button></div>' + oldNote(v) + '</div>';
+  }
+  function inPoly(p, x, y) {
+    for (var i = 0, j = p.length - 1, c = false; i < p.length; j = i++)
+      if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c;
+    return c;
+  }
+  function spotAt(q, svg, cx, cy) {
+    var S = q.spots, r = svg.getBoundingClientRect(), x = (cx - r.left) / r.width * S.w, y = (cy - r.top) / r.height * S.h, best = null, bd = S.reach || 70;
+    S.items.forEach(function (it, i) {
+      if (it.poly) { if (inPoly(it.poly, x, y)) best = i; return; }
+      var d = Math.sqrt((it.x - x) * (it.x - x) + (it.y - y) * (it.y - y)); if (d < bd) { bd = d; best = i; }
+    });
+    return best;
+  }
+
+  // drag and drop: v[i] is the box that holds item i (null = still in the list)
+  var mSel = null;   // item picked up with a tap or the keyboard
+  function matchHtml(q, v, locked, reveal) {
+    var M = q.match, w = Array.isArray(v) ? v : [], dis = locked ? ' disabled' : '';
+    var chip = function (i) {
+      var c = 'm-chip' + (mSel === i && !locked ? ' sel' : '') + (reveal && w[i] != null ? (w[i] === q.ans[i] ? ' right' : ' wrong') : '');
+      return '<button class="' + c + '" data-act="mitem" data-i="' + i + '" aria-pressed="' + (mSel === i) + '"' + dis + '>' + M.items[i] + '</button>';
+    };
+    var chips = function (k) { return M.items.map(function (x, i) { return (w[i] == null ? null : w[i]) === k ? chip(i) : ''; }).join(''); };
+    return '<div class="match' + (locked ? ' locked' : '') + (mSel != null && !locked ? ' picking' : '') + '">' + (locked ? '' : '<p class="muted small">' + t(M.one ? 'match.help1' : 'match.help') + '</p>') +
+      '<div class="m-pool" data-act="mslot" data-i="-1">' + (M.title ? '<span class="m-t">' + M.title + '</span>' : '') + (chips(null) || '<span class="muted small">' + t('match.empty') + '</span>') + '</div>' +
+      '<div class="m-slots">' + M.slots.map(function (s, k) {
+        return '<div class="m-slot" data-act="mslot" data-i="' + k + '"><button class="m-h" data-act="mslot" data-i="' + k + '"' + dis + '>' + s + '</button><div class="m-in">' + chips(k) + '</div></div>';
+      }).join('') + '</div><p class="muted small" aria-live="polite">' + t('match.count', { a: matchCount(q, w), b: matchTotal(q) }) + '</p>' + oldNote(v) + '</div>';
+  }
+  function placeItem(i, k) {
+    var q = curQ(), v = curAns(), w = q.match.items.map(function (x, j) { return Array.isArray(v) && v[j] != null ? v[j] : null; });
+    if (k >= 0 && q.match.one) w = w.map(function (x) { return x === k ? null : x; });   // one item per box: the old one goes back to the list
+    w[i] = k >= 0 ? k : null; mSel = null;
+    setAnswer(w.some(function (x) { return x != null; }) ? w : null);
+  }
+  function tapItem(it) {
+    var v = curAns(), at = Array.isArray(v) && v[it] != null ? v[it] : null;
+    if (mSel != null && mSel !== it && at != null) placeItem(mSel, at);   // tapped an item that sits in a box: use that box
+    else { mSel = mSel === it ? null : it; paintAnswer(curQ(), v); }
+    var c = document.querySelector('.m-chip[data-i="' + it + '"]'); if (c) c.focus();
+  }
+  function curAns() { var qi = A.order[A.cur]; return redoing(qi) ? A.redo[qi].v : A.ans[qi]; }
+  function setAnswer(v) {   // spot and match questions
+    var q = curQ(), qi = A.order[A.cur];
+    if (redoing(qi)) { A.redo[qi].v = v; A.redo[qi].checked = null; var rr = document.querySelector('.redo-res'); if (rr) rr.remove(); }
+    else A.ans[qi] = v;
+    saveAttempt();
+    if (A.mode === 'practice' && A.exp[qi] && !redoing(qi)) {   // solution shown: repaint right/wrong marks
+      var im = document.querySelector('.spot .qimg'), sx = im ? im.scrollLeft : 0; rerenderKeep(); im = document.querySelector('.spot .qimg'); if (im) im.scrollLeft = sx; return;
+    }
+    paintAnswer(q, v);
+  }
+  function paintAnswer(q, v) {   // only the answer area, so the page does not jump
+    if (qType(q) === 'spot') { document.querySelector('.spot-ov').innerHTML = spotOverlay(q, v, false); document.querySelector('.spot-read').innerHTML = spotRead(q, v); return; }
+    var m = document.querySelector('.match'), qi = A.order[A.cur]; if (m) m.outerHTML = matchHtml(q, v, false, A.mode === 'practice' && A.exp[qi] && !redoing(qi));
+  }
+  // dragging with a mouse or a finger; a press without movement stays a tap
+  (function () {
+    var d = null, done = 0, tapped = 0;
+    document.addEventListener('pointerdown', function (e) {
+      var c = e.target.closest && e.target.closest('.m-chip'); if (!c || c.disabled || e.button > 0 || !A || view.name !== 'cbt') return;
+      d = { c: c, i: +c.dataset.i, x: e.clientX, y: e.clientY, id: e.pointerId, g: null };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!d || e.pointerId !== d.id) return;
+      if (!d.g) {
+        if (Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) < 7) return;
+        var r = d.c.getBoundingClientRect();
+        d.g = d.c.cloneNode(true); d.g.className = 'm-chip ghost'; d.g.removeAttribute('data-act'); d.g.style.width = r.width + 'px'; d.dx = d.x - r.left; d.dy = d.y - r.top;
+        document.body.appendChild(d.g); d.c.classList.add('away');
+      }
+      d.g.style.left = e.clientX - d.dx + 'px'; d.g.style.top = e.clientY - d.dy + 'px';
+      var o = over(e), old = document.querySelector('.m-over'); if (old && old !== o) old.classList.remove('m-over'); if (o) o.classList.add('m-over');
+      var pane = document.getElementById('qpane');   // near the edge of the page: scroll it
+      if (pane) { var pr = pane.getBoundingClientRect(); if (e.clientY > pr.bottom - 40) pane.scrollTop += 12; else if (e.clientY < pr.top + 40) pane.scrollTop -= 12; }
+      e.preventDefault();
+    });
+    function over(e) { var el = document.elementFromPoint(e.clientX, e.clientY); return el && el.closest ? el.closest('.m-slot, .m-pool') : null; }
+    function end(e, drop) {
+      if (!d || e.pointerId !== d.id) return;
+      var x = d; d = null;
+      if (!x.g) {   // a finger tap: phones can leave out the click right after a fast drag, so do not wait for it
+        if (drop && e.pointerType === 'touch') { tapped = Date.now(); setTimeout(function () { if (A && view.name === 'cbt' && document.contains(x.c)) tapItem(x.i); }, 30); }
+        return;
+      }
+      x.g.remove(); x.c.classList.remove('away'); var o = drop ? over(e) : null, old = document.querySelector('.m-over'); if (old) old.classList.remove('m-over');
+      done = 1; setTimeout(function () { done = 0; if (o && A && view.name === 'cbt') placeItem(x.i, +o.dataset.i); }, 30);   // after touchend: replacing the touched button earlier makes the browser drop the next tap
+    }
+    document.addEventListener('pointerup', function (e) { end(e, true); });
+    document.addEventListener('pointercancel', function (e) { end(e, false); });
+    document.addEventListener('click', function (e) { if (done || (e.detail && Date.now() - tapped < 700 && e.target.closest('.m-chip'))) { done = 0; e.stopPropagation(); e.preventDefault(); } }, true);   // the click that ends a drag is not a tap
+  })();
   function correctText(q) {
     var ty = qType(q);
+    if (ty === 'spot' || ty === 'match') return ansLabel(q, q.ans);
     if (ty === 'single') return '(' + 'ABCD'[q.ans] + ') ' + q.ch[q.ans];
     if (ty === 'multi') return q.ans.map(function (i) { return '(' + 'ABCDEFGH'[i] + ')'; }).join(', ');
     if (ty === 'num') return esc(q.ans) + ' ' + (q.unit || '');
@@ -526,18 +661,19 @@
       });
     }).join('');
   }
+  var selfGraded = false;   // review of an older result whose question was graded by the user
   function explainHtml(q, v, noLinks) {
     var out = explainHtml0(q, v);
     return noLinks ? out : hbLinks(out);
   }
   function explainHtml0(q, v) {
     var ty = qType(q), ans = isAnswered(q, v), ok = isCorrect(q, v, A && A.self && A.self[q.n]);
-    var verdict = ty === 'self' ? '' : (!ans ? '<div class="verdict none">' + t('exp.noans') + '</div>' : ok ? '<div class="verdict ok">&#10003; ' + t('exp.right') + '</div>' : '<div class="verdict bad">&#10007; ' + t('exp.wrong', { you: letters(v) }) + '</div>');
+    var verdict = ty === 'self' || selfGraded ? '' : (!ans ? '<div class="verdict none">' + t('exp.noans') + '</div>' : ok ? '<div class="verdict ok">&#10003; ' + t('exp.right') + '</div>' : '<div class="verdict bad">&#10007; ' + t('exp.wrong', { you: ansLabel(q, v) }) + '</div>');
     var h = '<div class="explain"><h3>' + t('exp.title') + '</h3>' + verdict +
       '<p class="ansline"><b>' + t('exp.answer') + '</b> ' + correctText(q) + '</p>';
     var qi0 = A && A.order ? A.order[A.cur] : null;
-    if (A && A.mode === 'practice' && view.name === 'cbt' && A.pre && qi0 != null && (qi0 in A.pre) && JSON.stringify(A.pre[qi0]) !== JSON.stringify(v) && (ty === 'single' || ty === 'multi'))
-      h += '<p class="small muted">' + t('exp.scored', { a: isAnswered(q, A.pre[qi0]) ? letters(A.pre[qi0]) : t('res.blank') }) + '</p>';
+    if (A && A.mode === 'practice' && view.name === 'cbt' && A.pre && qi0 != null && (qi0 in A.pre) && JSON.stringify(A.pre[qi0]) !== JSON.stringify(v) && ty !== 'num' && ty !== 'self')
+      h += '<p class="small muted">' + t('exp.scored', { a: isAnswered(q, A.pre[qi0]) ? ansLabel(q, A.pre[qi0]) : t('res.blank') }) + '</p>';
     var area = P.areas.filter(function (a) { return a.code === q.area; })[0];
     if (area) h += '<p class="small"><b>' + t('exp.topic') + '</b> ' + esc(area.title) + (q.hb ? ' &middot; ' + q.hb : '') + '</p>';
     if (q.find) h += '<p><b>' + t('exp.find') + '</b> ' + q.find + '</p>';
@@ -758,7 +894,7 @@
     });
     if (A.mode === 'test') var secs = A.bounds.map(function (b) {
       var c = 0; for (var i = b[0]; i < b[1]; i++) if (per[P.questions[A.order[i]].n].ok) c++; return [c, b[1] - b[0]]; });
-    var rec = { id: A.id, secs: secs || null, form: A.form, exam: A.exam, mode: A.mode, date: Date.now(), started: A.started, correct: correct, total: total,
+    var rec = { id: A.id, secs: secs || null, form: A.form, exam: A.exam, mode: A.mode, date: Date.now(), started: A.started, correct: correct, total: total, auto: 1,
       used: Math.round(A.mode === 'test' ? EX.rules.examMinutes * 60 - A.examLeft : A.elapsed), budget: A.budget || null, size: A.order.length, breakOver: Math.round(A.breakOver || 0), timeUp: !!timeUp,
       order: A.order.map(function (qi) { return P.questions[qi].n; }), per: per, areas: areas };
     var h = history(); h.unshift(rec); if (h.length > 60) h.length = 60; save('ncees.history', h);
@@ -802,8 +938,8 @@
         if (flt === 'wrong' && (pr.ok || pr.skip)) return '';
         if (flt === 'flagged' && !pr.f) return '';
         if (flt === 'slow' && pr.t <= r.paceSeconds) return '';
-        var you = isAnswered(q, pr.a) ? letters(pr.a) : '<span class="muted">' + t(pr.skip ? 'res.skipped' : 'res.blank') + '</span>';
-        var right = qType(q) === 'single' ? 'ABCD'[q.ans] : qType(q) === 'multi' ? letters(q.ans) : qType(q) === 'num' ? esc(q.ans) : '–';
+        var you = isAnswered(q, pr.a) ? ansLabel(q, pr.a, true) : '<span class="muted">' + t(pr.skip ? 'res.skipped' : 'res.blank') + '</span>';
+        var right = qType(q) === 'single' ? 'ABCD'[q.ans] : qType(q) === 'multi' ? letters(q.ans) : qType(q) === 'num' ? esc(q.ans) : qType(q) === 'self' ? '–' : ansLabel(q, q.ans, true);
         return '<tr class="' + (pr.ok ? 'r-ok' : 'r-bad') + '"><td class="num">' + (i + 1) + '</td><td class="num muted">' + n + '</td><td>' + esc(areaName(pack, q.area)) + '</td>' +
           '<td class="num">' + you + '</td><td class="num">' + right + '</td><td class="num">' + (pr.skip ? '' : pr.ok ? '<span class="ok-ink">&#10003;</span>' : '<span class="bad-ink">&#10007;</span>') + '</td>' +
           '<td class="num' + (pr.t > r.paceSeconds ? ' bad-ink' : '') + '">' + fmt(pr.t) + '</td><td class="num">' + (pr.f ? '' + I('flagf') + '' : '') + (pr.h ? ' ' + I('compass') + '' : '') + (pr.x ? ' ' + I('bulb') + '' : '') + '</td>' +
@@ -988,9 +1124,12 @@
       var n = rec.order[view.i], q = byN[n], pr = rec.per[n];
       var save0 = A; A = null;
       var body = '<div class="qhead"><span class="qno">' + t('cbt.question') + ' ' + (view.i + 1) + ' / ' + rec.order.length + '</span><span class="muted small">' + t('cbt.bankno', { n: n }) +
-        ' &middot; ' + t('res.time') + ' ' + fmt(pr.t) + (pr.f ? ' &middot; ' + I('flagf') + '' : '') + '</span></div>' + questionHtml(q, pr.a, true, true) + explainHtml(q, pr.a, true);
-      if (qType(q) === 'self') body += '<div class="row"><span>' + t('res.selfgrade') + '</span><button class="btn sm" data-act="selfmark" data-v="1">' + t('res.gotit') + '</button><button class="btn sm" data-act="selfmark" data-v="0">' + t('res.missed') + '</button></div>';
-      A = save0;
+        ' &middot; ' + t('res.time') + ' ' + fmt(pr.t) + (pr.f ? ' &middot; ' + I('flagf') + '' : '') + '</span></div>' + questionHtml(q, pr.a, true, true);
+      // results saved before these questions were scored by the app keep the user's own grade
+      selfGraded = !rec.auto && (qType(q) === 'spot' || qType(q) === 'match');
+      body += explainHtml(q, pr.a, true);
+      if (qType(q) === 'self' || selfGraded) body += '<div class="row"><span>' + t('res.selfgrade') + '</span><button class="btn sm" data-act="selfmark" data-v="1">' + t('res.gotit') + '</button><button class="btn sm" data-act="selfmark" data-v="0">' + t('res.missed') + '</button></div>';
+      A = save0; selfGraded = false;
       app.innerHTML = '<div class="cbt">' + '<header class="cbt-top"><div class="cbt-title"><b>' + esc(ff.form.label) + '</b> &middot; ' + t('res.reviewmode') + '</div><div class="cbt-qnum">' + t('cbt.qof', { a: view.i + 1, b: rec.order.length }) + '</div><div></div></header>' +
         '<div class="cbt-tools"><button class="btn tool' + (hbOpen ? ' on' : '') + '" data-act="hb">' + I('book') + ' ' + t('cbt.handbook') + '</button><span class="grow"></span>' + prefsHtml() + '</div>' +
         '<div class="cbt-body' + (hbOpen ? ' with-hb' : '') + '" style="--hbw:' + hbWidth + '%">' + (hbOpen ? '<section class="hbpane" id="hbpane"></section><div class="splitter" id="splitter"></div>' : '') +
@@ -1106,6 +1245,10 @@
       case 'revprev': view.i--; render(); break;
       case 'revnext': view.i++; render(); break;
       case 'revback': hbOpen = false; go({ name: 'results', id: view.id, filter: view.back }); break;
+      case 'spot': { var sp = spotAt(curQ(), b, e.clientX, e.clientY); if (sp != null) setAnswer(sp); break; }
+      case 'spotstep': { var n0 = curQ().spots.items.length, v0 = curAns(), d0 = +b.dataset.d; setAnswer(typeof v0 === 'number' ? (v0 + d0 + n0) % n0 : d0 > 0 ? 0 : n0 - 1); break; }
+      case 'mitem': tapItem(+b.dataset.i); break;
+      case 'mslot': if (mSel != null && !b.closest('.locked')) placeItem(mSel, +b.dataset.i); break;
       case 'selfmark': selfMark(b.dataset.v === '1'); break;
     }
   });
@@ -1179,6 +1322,7 @@
     var h = history(), rec = h.filter(function (x) { return x.id === view.id; })[0];
     var n = rec.order[view.i], was = rec.per[n].ok;
     var q = P.questions.filter(function (x) { return x.n === n; })[0];
+    rec.per[n].self = 1;
     if (rec.per[n].skip) {   // left blank in practice, graded now: it starts to count
       delete rec.per[n].skip; rec.total++;
       if (q) (rec.areas[q.area] || (rec.areas[q.area] = [0, 0]))[1]++;
