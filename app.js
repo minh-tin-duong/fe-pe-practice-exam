@@ -108,9 +108,23 @@
       document.head.appendChild(s);
     });
   }
+  // Diagrams inside an imported pack come from a file, so only plain drawing tags and attributes are kept.
+  function packFig(f) {
+    function clean(html) {
+      var d = document.createElement('template'); d.innerHTML = String(html || '');
+      d.content.querySelectorAll('*').forEach(function (e) {
+        if (!/^(svg|g|line|path|rect|circle|text|tspan|sub|sup|b|i)$/i.test(e.tagName)) { e.remove(); return; }
+        Array.prototype.slice.call(e.attributes).forEach(function (a) {
+          if (!/^(class|d|x|y|x1|y1|x2|y2|cx|cy|r|dy|width|height|viewBox|role|aria-label)$/.test(a.name)) e.removeAttribute(a.name);
+        });
+      });
+      return d.innerHTML;
+    }
+    return { svg: clean(f.svg), cap: clean(f.cap), lg: (f.lg || []).filter(function (k) { return /^(load|react|fric|res)$/.test(k); }) };
+  }
   function figHtml(q) {
-    var f = (R.figs[P.id] || {})[q.n];
-    if (!f) return '';
+    var own = P.figs && P.figs[q.n], f = own ? packFig(own) : (R.figs[P.id] || {})[q.n];
+    if (!f || !f.svg) return '';
     return '<h4>' + t('exp.diagram') + '</h4><figure class="fig">' + f.svg +
       (f.lg.length ? '<div class="lg">' + f.lg.map(function (k) { return '<span class="' + k + '"><i></i>' + t('fig.' + k) + '</span>'; }).join('') + '</div>' : '') +
       '<figcaption>' + f.cap + '</figcaption></figure>';
