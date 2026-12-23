@@ -230,7 +230,22 @@
     if (!A) return;
     var n = Object.keys(A.ans).length;
     if (A.atE !== A.elapsed || A.atN !== n) { A.at = Date.now(); A.atE = A.elapsed; A.atN = n; }
-    save(attemptKey(A.form), A); if (window.__sync) window.__sync.changed();
+    var real = noteAction();
+    save(attemptKey(A.form), A); if (window.__sync) window.__sync.changed(real);
+  }
+  // Sync follows the last real action (an answer, a flag, Hint, Explain, moving to another question), never a running clock or an opened page.
+  // A.act = time of the last action in the session, A.qt[question] = time of the last change to that question.
+  var QF = ['ans', 'exp', 'hint', 'flag', 'pre', 'redo'], seenAct = 0, snap = { a: null };
+  function qSig(qi) { return JSON.stringify(QF.map(function (f) { return A[f] && qi in A[f] ? A[f][qi] : 0; })); }
+  function actNow() { return seenAct = Math.max(Date.now(), seenAct + 1); }   // always later than every action seen so far, even when a device's clock is wrong
+  function noteAction() {
+    var qi = A.order[A.cur], nav = [A.cur, A.sec, A.phase].join(), real = false, now;
+    if (snap.a !== A) { snap = { a: A, nav: nav, q: {} }; A.order.forEach(function (i) { snap.q[i] = qSig(i); }); if (!A.act) { A.act = A.started; real = true; } return real; }
+    var g = qSig(qi);
+    if (g !== snap.q[qi]) { now = actNow(); snap.q[qi] = g; (A.qt = A.qt || {})[qi] = now; real = true; }
+    if (nav !== snap.nav) { snap.nav = nav; now = now || actNow(); real = true; }
+    if (real) A.act = now;
+    return real;
   }
   function history() { return load('ncees.history', []); }
   function qstats(formId) { return load('ncees.qstats.' + formId, {}); }
@@ -292,7 +307,7 @@
     return Sync.others(formId).map(function (o) {
       var ids = ' data-id="' + formId + '" data-o="' + esc(o.id) + '">';
       return '<div class="resume other"><span><b>' + t('sync.other') + '</b> ' + t(o.mode === 'test' ? 'mode.test' : 'mode.practice') + ' ' +
-        t('exam.inprogD', { a: Object.keys(o.ans).length, b: o.order.length, t: fmt(o.elapsed, true) }) + '<br><span class="muted">' + t('sync.lastused', { t: when(o.at || o.started) }) + '</span></span>' +
+        t('exam.inprogD', { a: Object.keys(o.ans).length, b: o.order.length, t: fmt(o.elapsed, true) }) + '<br><span class="muted">' + t('sync.lastused', { t: when(Sync.acted(o)) }) + '</span></span>' +
         '<button class="btn sm primary" data-act="useother"' + ids + t('exam.resume') + '</button>' +
         (canDrop ? '<button class="btn sm ghost" data-act="dropother"' + ids + t('exam.discard') + '</button>' : '') + '</div>';
     }).join('');
@@ -1374,7 +1389,7 @@
   var Sync = window.__sync = (function () {
     var API = 'https://api.github.com', FN = 'fe-pe-practice-progress.json';
     var TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=FE%20PE%20Practice%20Exam%20sync';
-    var cfg = load('ncees.sync', {}), busy = null, again = false, soonT = null, lastPush = 0, dirty = false, looked = false, tried = 0, fresh = false, news = false, state = cfg.err ? 'err' : '';
+    var cfg = load('ncees.sync', {}), busy = null, again = false, soonT = null, lastPush = -1e9, dirty = false, looked = false, tried = -1e9, fresh = false, news = false, state = cfg.err ? 'err' : '';
     function on() { return !!cfg.token; }
     function saveCfg() { save('ncees.sync', cfg); }
     function req(method, path, body) {
@@ -1390,9 +1405,33 @@
     }
     function sortKeys(o) { var r = {}; Object.keys(o).sort().forEach(function (k) { r[k] = o[k]; }); return r; }
     function used(a) { return (a && a.elapsed) || 0; }
-    function stamp(a) { return a.at || (a.started || 0) + used(a) * 1000; }
+    function acted(a) { return a.act || a.started || 0; }
     function blank(a) { return !['ans', 'exp', 'hint', 'flag'].some(function (k) { return a[k] && Object.keys(a[k]).length; }); }   // opened, nothing done yet
-    // 'attempts' holds one unfinished session per exam; 'more' holds the others (id -> session), so that a session started on one device never hides one from another
+    function canon(o) {   // the same content always gives the same text
+      return JSON.stringify(o, function (k, v) { return v && typeof v === 'object' && !Array.isArray(v) ? sortKeys(v) : v; });
+    }
+    function clockless(d) { return canon(JSON.parse(JSON.stringify(d, function (k, v) { return /^(elapsed|tq|at|atE|atN|examLeft|breakLeft|breakOver|visited)$/.test(k) ? undefined : v; }))); }
+    function step(a) { return a.mode === 'test' ? a.sec * 3 + (a.phase === 'breakAsk' ? 0 : a.phase === 'break' ? 1 : 2) : 0; }   // a submitted section stays submitted
+    function newer(a, b) { return (step(a) - step(b)) || (acted(a) - acted(b)) || (used(a) - used(b)); }
+    // two copies of one session: the device used last gives the place and the clock, and every question keeps its latest change, so no answer is lost
+    function join(a, b) {
+      var w = newer(b, a) > 0 ? b : a, o = w === a ? b : a, r = Object.assign({}, w), qs = {};
+      function at(x, qi) { return (x.qt && x.qt[qi]) || 0; }
+      function has(x, qi) { return QF.some(function (f) { return x[f] && qi in x[f]; }); }
+      QF.forEach(function (f) { if (w[f] || o[f]) r[f] = Object.assign({}, w[f]); for (var qi in o[f] || {}) qs[qi] = 1; });
+      for (var k in o.qt || {}) qs[k] = 1;
+      if (w.qt || o.qt) r.qt = Object.assign({}, w.qt);
+      Object.keys(qs).forEach(function (qi) {
+        var tw = at(w, qi), to = at(o, qi);
+        if (to < tw || (to === tw && has(w, qi))) return;
+        QF.forEach(function (f) { if (o[f] && qi in o[f]) r[f][qi] = o[f][qi]; else if (r[f]) delete r[f][qi]; });
+        if (to) r.qt[qi] = to;
+      });
+      r.tq = Object.assign({}, o.tq, w.tq); r.visited = Object.assign({}, o.visited, w.visited); r.act = Math.max(acted(a), acted(b));
+      if (r.mode === 'test') { r.elapsed = Math.max(used(a), used(b)); r.examLeft = Math.min(a.examLeft, b.examLeft); }
+      return r;
+    }
+    // 'attempts' holds the unfinished session used last, one per exam; 'more' holds the others (id -> session), so that a session started on one device never hides one from another
     function sessions(d) {
       var l = []; for (var f in d.attempts || {}) l.push(d.attempts[f]);
       for (var id in d.more || {}) l.push(d.more[id]);
@@ -1427,11 +1466,11 @@
       var byId = {}, forms = {}, attempts = {}, more = {};
       sessions(x).concat(sessions(y)).forEach(function (a) {
         if (gone[a.id] || done[a.id] || blank(a)) return;
-        var o = byId[a.id]; if (!o || used(a) > used(o) || (used(a) === used(o) && stamp(a) > stamp(o))) byId[a.id] = a;
+        byId[a.id] = byId[a.id] ? join(byId[a.id], a) : a;
       });
       Object.keys(byId).sort().forEach(function (id) { var a = byId[id]; (forms[a.form] = forms[a.form] || []).push(a); });
       for (var g in forms) {
-        var l2 = forms[g].sort(function (a, b) { return stamp(b) - stamp(a); }).slice(0, 4);
+        var l2 = forms[g].sort(function (a, b) { return acted(b) - acted(a); }).slice(0, 4);
         attempts[g] = l2[0]; l2.slice(1).forEach(function (a) { more[a.id] = a; });
       }
       return { app: 'fe-pe-practice', v: 1, history: history, qstats: sortKeys(qstats), attempts: sortKeys(attempts), more: sortKeys(more), gone: sortKeys(gone) };
@@ -1441,9 +1480,9 @@
       var q = {}, u = [];
       Object.keys(localStorage).sort().forEach(function (k) {
         if (k.indexOf('ncees.qstats.') === 0) { var o = load(k, {}), n = 0; for (var i in o) n += o[i].length; q[k] = n; }
-        if (k.indexOf('ncees.attempt.') === 0) { var a = load(k, null); if (a && !a.done) u.push([a.id, Math.round(used(a)), Object.keys(a.ans).length]); }
+        if (k.indexOf('ncees.attempt.') === 0) { var a = load(k, null); if (a && !a.done) u.push([k, a.id, acted(a), Object.keys(a.ans).length]); }
       });
-      var m = load('ncees.more', {}); Object.keys(m).sort().forEach(function (id) { u.push([id, Math.round(used(m[id])), Object.keys(m[id].ans).length]); });
+      var m = load('ncees.more', {}); Object.keys(m).sort().forEach(function (id) { u.push([id, acted(m[id]), Object.keys(m[id].ans).length]); });
       return JSON.stringify([load('ncees.history', []).map(function (r) { return r.id + (r.edited || r.date); }).sort(), q, u]);
     }
     function applyLocal(m) {
@@ -1457,25 +1496,24 @@
         if (A && A.form === k.slice(14)) return;   // the open exam on this screen is handled in run()
         if (!a || a.done || m.gone[a.id] || done[a.id]) localStorage.removeItem(k);
       });
-      all.sort(function (a, b) { return stamp(b) - stamp(a); }).forEach(function (ra) {
-        if (A && A.form === ra.form) { if (A.id !== ra.id) more[ra.id] = ra; return; }
-        var cur = load(attemptKey(ra.form), null);
-        if (!cur || blank(cur)) save(attemptKey(ra.form), ra);             // an empty session never hides real work
-        else if (cur.id !== ra.id) more[ra.id] = ra;                       // both stay: the exam page lists the other one
-        else save(attemptKey(ra.form), ra);                                // same session: merge() already picked the further copy
+      all.forEach(function (ra) {
+        seenAct = Math.max(seenAct, acted(ra));
+        if (A && A.form === ra.form) { if (A.id !== ra.id) more[ra.id] = ra; }
+        else if (m.attempts[ra.form].id === ra.id) save(attemptKey(ra.form), ra);   // the session used last is the one shown
+        else more[ra.id] = ra;                                                      // an older one stays in the list on the exam page
       });
       save('ncees.more', more);
       return before !== digest();
     }
     function others(form) {
       var m = load('ncees.more', {});
-      return Object.keys(m).map(function (id) { return m[id]; }).filter(function (a) { return a.form === form; }).sort(function (a, b) { return stamp(b) - stamp(a); });
+      return Object.keys(m).map(function (id) { return m[id]; }).filter(function (a) { return a.form === form; }).sort(function (a, b) { return acted(b) - acted(a); });
     }
     // continue the session from the other device; this device's own session takes its place in the list, nothing is lost
     function use(form, id) {
       var m = load('ncees.more', {}), a = m[id], cur = load(attemptKey(form), null); if (!a) return;
       delete m[id]; if (cur && !cur.done && !blank(cur)) m[cur.id] = cur;
-      save('ncees.more', m); save(attemptKey(form), a); soon(300);
+      save('ncees.more', m); save(attemptKey(form), Object.assign({}, a, { act: actNow() })); soon(300);   // choosing it makes it the one used last
     }
     // a new session is about to replace this device's unfinished one: with sync on, that one stays available in the list
     function keep(form) {
@@ -1515,7 +1553,7 @@
       if (!on()) return Promise.resolve();
       if (!navigator.onLine) { state = 'err'; cfg.err = 'off'; saveCfg(); paint(); return Promise.resolve(); }
       if (busy) { again = true; return busy; }
-      tried = Date.now();
+      tried = performance.now();
       state = 'busy'; paint();
       var wasDirty = dirty; dirty = false;
       busy = (cfg.gist && looked ? Promise.resolve(cfg.gist) : findGist().then(function (id) { looked = true; cfg.gist = id; saveCfg(); return id; }))
@@ -1525,30 +1563,42 @@
           return ids.reduce(function (p, id) { return p.then(function (d) { return readGist(id).then(function (e) { return merge(d, e); }, function () { return d; }); }); }, Promise.resolve(remote)).then(function (d) { return [remote, d]; });
         })
         .then(function (two) {
-          var remote = two[0], m = merge(localDoc(), two[1]), changed = applyLocal(m);
-          var rs = JSON.stringify(merge(remote, {})), ms = JSON.stringify(m);
-          var push = rs !== ms ? req('PATCH', '/gists/' + cfg.gist, { files: (function () { var o = {}; o[FN] = { content: JSON.stringify(Object.assign({ updated: Date.now() }, m)) }; return o; })() }) : Promise.resolve();
-          return push.then(function () {
-            cfg.last = Date.now(); cfg.err = ''; saveCfg(); state = 'ok'; lastPush = Date.now();
+          var remote = merge(two[0], {}), m = merge(localDoc(), two[1]), changed = applyLocal(m), out = JSON.stringify(Object.assign({ updated: Date.now() }, m));
+          var still = !A || paused || document.hidden || performance.now() - lastPush > 60000;   // while a question is open its clock alone is sent once a minute
+          var push = clockless(remote) !== clockless(m) || (still && canon(remote) !== canon(m));
+          openExam(m, changed);
+          if (changed) { fresh = true; news = true; shown(); }
+          return (push ? req('PATCH', '/gists/' + cfg.gist, { files: (function () { var o = {}; o[FN] = { content: out }; return o; })() }) : Promise.resolve()).then(function () {
+            if (push) lastPush = performance.now();
+            cfg.last = Date.now(); cfg.err = ''; saveCfg(); state = 'ok';
             save('ncees.syncwho', cfg.login || '');
-            openExam(m, changed);
-            if (changed) { fresh = true; news = true; shown(); }
           });
         })
         .catch(function (e) { if (wasDirty) dirty = true; cfg.err = e.auth ? 'auth' : (navigator.onLine ? 'net' : 'off'); saveCfg(); state = 'err'; console.warn('sync', e); })
         .then(function () { busy = null; paint(); var m = document.querySelector('.modal.sync'); if (m) syncModal(); if (again) { again = false; return run(); } });
       return busy;
     }
-    // the exam open on this screen, when the same session moved on elsewhere
+    // the exam open on this screen: follow the device used last, without asking
     function openExam(m, changed) {
-      if (!A || A.done || view.name !== 'cbt') return;
-      var ra = sessions(m).filter(function (a) { return a.id === A.id; })[0], over = m.gone[A.id] || m.history.some(function (r) { return r.id === A.id; });
-      if (paused) {   // nobody is working here: follow the other device
-        if (over) { var ex = A.exam; localStorage.removeItem(attemptKey(A.form)); paused = false; A = null; hbOpen = false; closeModal(); go({ name: 'exam', id: ex }); toast(); }
-        else if (ra && (used(ra) > used(A) + 1 || (used(ra) >= used(A) && stamp(ra) > stamp(A)))) { A = ra; saveAttempt(); render(); pauseModal(reopened); toast(); }
-        else if (reopened && blank(A) && others(A.form).length) { var fm = A.form; A = null; paused = false; closeModal(); use(fm, others(fm)[0].id); resume(fm); toast(); }   // opened the page on an empty session: go to the real work
-        else if (changed) pauseModal(reopened);
-      } else if (ra && used(ra) > used(A) + 30 && !modalRoot.innerHTML) offerNewer(ra);
+      if (!A || A.done || view.name !== 'cbt' || (modalRoot.innerHTML && !paused)) return;   // an open window is never closed: the next check comes in a few seconds
+      var ra = sessions(m).filter(function (a) { return a.id === A.id; })[0], top = m.attempts[A.form], mine = acted(A), form = A.form;
+      if (m.gone[A.id] || m.history.some(function (r) { return r.id === A.id; })) { var ex = A.exam; localStorage.removeItem(attemptKey(form)); paused = false; A = null; hbOpen = false; closeModal(); go({ name: 'exam', id: ex }); toast(); return; }
+      if (top && top.id !== A.id && A.mode === 'practice' && (acted(top) > mine || (reopened && blank(A)))) {   // another session of this exam was used later; this one stays in the list
+        var more = load('ncees.more', {}), cur = ra || A;
+        delete more[top.id]; if (!blank(cur)) more[cur.id] = cur;
+        save('ncees.more', more); A = null; paused = false; closeModal(); save(attemptKey(form), top); resume(form); toast(); return;
+      }
+      if (ra && ra !== A) {
+        var ahead = acted(ra) > mine || step(ra) > step(A), was = paused, qi = A.order[A.cur], old = qSig(qi);
+        if (ahead) { A = ra; saveAttempt(); showExp = showHint = false; stopTimer(); render(); if (A.mode === 'practice') pauseModal(was ? reopened : true); toast(); return; }
+        if (paused ? canon(ra) !== canon(A) : clockless(ra) !== clockless(A)) {   // used last here: only take in what the other device added
+          if (!paused) { ra.elapsed = A.elapsed; ra.tq = A.tq; if ('examLeft' in A) ra.examLeft = A.examLeft; }
+          A = ra; saveAttempt();
+          if (paused) pauseModal(reopened); else if (qSig(qi) !== old) rerenderKeep();
+          return;
+        }
+      }
+      if (paused && changed) pauseModal(reopened);
     }
     // show what arrived: at once on the lists, or as soon as an open window is closed
     function shown() {
@@ -1563,20 +1613,16 @@
       e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t('sync.toast');
       document.body.appendChild(e); setTimeout(function () { e.remove(); }, 5000);
     }
-    function offerNewer(ra) {
-      confirmModal(t('sync.newer'), '<p>' + t('sync.newerb') + '</p>', t('sync.load'), function () {
-        A = ra; saveAttempt(); render();
-      });
-    }
-    function soon(ms) { if (!on()) return; clearTimeout(soonT); soonT = setTimeout(run, ms == null ? 400 : ms); }
-    function changed() { if (!on()) return; dirty = true; if (Date.now() - lastPush > 30000 && !busy) soon(2000); }
+    function soon(ms) { if (!on()) return; clearTimeout(soonT); soonT = setTimeout(function () { soonT = null; run(); }, ms == null ? 400 : ms); }
+    // called at every save; a real action goes out within a few seconds
+    function changed(real) { if (!on()) return; dirty = true; if (real && !soonT) soon(Math.max(2000, 8000 - (performance.now() - lastPush))); }
     function cls() { return !on() ? '' : (state === 'err' ? ' linked-err' : ' linked') + (state === 'busy' ? ' busy' : ''); }
     function paint() {
       document.querySelectorAll('.sync-btn').forEach(function (b) { b.className = 'btn sm ghost sync-btn' + cls(); });
     }
     function summary() {
       var l = sessions(localDoc()).filter(function (a) { return !blank(a); }), seen = {};
-      l = l.filter(function (a) { if (seen[a.id]) return false; seen[a.id] = 1; return true; }).sort(function (a, b) { return stamp(b) - stamp(a); });
+      l = l.filter(function (a) { if (seen[a.id]) return false; seen[a.id] = 1; return true; }).sort(function (a, b) { return acted(b) - acted(a); });
       return '<div class="sync-have"><b>' + t('sync.have') + '</b><ul><li>' + t('sync.haver', { n: load('ncees.history', []).length }) + '</li><li>' + t('sync.haveu', { n: l.length }) +
         (l.length ? '<ul>' + l.map(function (a) { var ff = findForm(a.form); return '<li>' + esc(ff ? ff.form.label : a.form) + ', ' + t(a.mode === 'test' ? 'mode.test' : 'mode.practice') + ' ' + t('exam.inprogD', { a: Object.keys(a.ans).length, b: a.order.length, t: fmt(a.elapsed, true) }) + '</li>'; }).join('') + '</ul>' : '') + '</li></ul></div>';
     }
@@ -1624,15 +1670,15 @@
       if (q('[data-tok]')) q('[data-tok]').focus({ preventScroll: true });
     }
     window.addEventListener('online', function () { soon(500); });
-    function back() { if (on() && !document.hidden && Date.now() - (cfg.last || 0) > 5000) soon(300); }
+    function back() { if (on() && !document.hidden && performance.now() - tried > 2000) soon(50); }
     window.addEventListener('focus', back); window.addEventListener('pageshow', back);
     document.addEventListener('visibilitychange', function () {
       if (!on()) return;
       if (document.hidden) { if (dirty || (A && !A.done)) run(); } else back();
     });
     // while the page is on screen: look for news from the other devices, and send what changed here
-    setInterval(function () { if (on() && !busy && cfg.err !== 'auth' && (!document.hidden || dirty) && Date.now() - Math.max(lastPush, tried) > 25000) run(); }, 5000);
-    return { run: run, soon: soon, changed: changed, modal: syncModal, paint: paint, cls: cls, on: on, others: others, use: use, keep: keep, drop: drop, shown: shown };
+    setInterval(function () { if (on() && !busy && cfg.err !== 'auth' && (!document.hidden || dirty) && performance.now() - tried > 12000) run(); }, 3000);
+    return { run: run, soon: soon, changed: changed, modal: syncModal, paint: paint, cls: cls, on: on, others: others, use: use, keep: keep, drop: drop, shown: shown, acted: acted };
   })();
   function syncBtn() {
     return '<button class="btn sm ghost sync-btn' + Sync.cls() + '" data-act="sync" title="' + t('sync.title') + '" aria-label="' + t('sync.title') + '">' + I('cloud') + '<span class="bt"> ' + t('sync.btn') + '</span></button>';
@@ -1645,7 +1691,7 @@
     if (running.length === 1 && load('ncees.lastview', '') === 'cbt') return resume(running[0].form);
     render();
   })();
-  if (Sync.on()) { Sync.paint(); Sync.soon(800); }
+  if (Sync.on()) { Sync.paint(); Sync.soon(50); }
   function maybeUpdate() {
     if (!window.__newVersion || (typeof view !== 'undefined' && view.name === 'cbt')) return;
     try { sessionStorage.setItem('ncees.reloaded', window.__newVersion); } catch (e) {}

@@ -2275,10 +2275,10 @@ window.APP_TEXTS = {
   "zh": "尚未同步"
  },
  "sync.how": {
-  "en": "Sync runs by itself about every 30 seconds while the app is open, and when you pause, leave or finish an exam. Use the same token on each of your own devices. If you have unfinished sessions of the same exam on two devices, the exam page lists both and you choose which one to continue. Each GitHub account has its own progress: other people never see yours.",
-  "vi": "Đồng bộ tự chạy khoảng mỗi 30 giây khi ứng dụng đang mở, và khi bạn tạm dừng, rời hoặc kết thúc bài thi. Dùng cùng một token trên từng thiết bị của chính bạn. Nếu bạn có bài làm dở của cùng một đề trên hai thiết bị, trang bài thi sẽ hiện cả hai để bạn chọn làm tiếp bài nào. Mỗi tài khoản GitHub có tiến độ riêng: người khác không bao giờ thấy tiến độ của bạn.",
-  "es": "La sincronización se ejecuta sola cada 30 segundos aproximadamente mientras la aplicación está abierta, y al pausar, salir o terminar un examen. Use el mismo token en cada uno de sus propios dispositivos. Si tiene sesiones sin terminar del mismo examen en dos dispositivos, la página del examen muestra ambas y usted elige cuál continuar. Cada cuenta de GitHub tiene su propio progreso: las demás personas nunca ven el suyo.",
-  "zh": "应用打开时大约每 30 秒自动同步一次，暂停、离开或结束考试时也会同步。请在你自己的每台设备上使用同一个令牌。如果同一套试卷在两台设备上都有未完成的练习，考试页面会同时列出，由你选择继续哪一个。每个 GitHub 账户的进度各自独立：其他人永远看不到你的进度。"
+  "en": "Sync is automatic: no button to press. While the app is open and online, what you do is sent within a few seconds, and your other open devices show it a few seconds later. The device you used last always wins, and every answer from the other one is kept. If you started the same exam twice, the older session stays in a list on the exam page. Use the same token on each of your own devices. Each GitHub account has its own progress: other people never see yours.",
+  "vi": "Đồng bộ là tự động: không cần bấm nút nào. Khi ứng dụng đang mở và có mạng, những gì bạn làm được gửi đi trong vài giây, và các thiết bị khác đang mở của bạn sẽ hiện chúng vài giây sau đó. Thiết bị bạn dùng sau cùng luôn được ưu tiên, và mọi câu trả lời từ thiết bị kia vẫn được giữ. Nếu bạn đã bắt đầu cùng một đề hai lần, bài làm cũ hơn vẫn nằm trong danh sách ở trang bài thi. Dùng cùng một token trên từng thiết bị của chính bạn. Mỗi tài khoản GitHub có tiến độ riêng: người khác không bao giờ thấy tiến độ của bạn.",
+  "es": "La sincronización es automática: no hay que pulsar ningún botón. Con la aplicación abierta y con conexión, lo que hace se envía en unos segundos, y sus otros dispositivos abiertos lo muestran unos segundos después. Siempre prevalece el último dispositivo que usó, y se conservan todas las respuestas del otro. Si empezó el mismo examen dos veces, la sesión más antigua queda en una lista en la página del examen. Use el mismo token en cada uno de sus dispositivos. Cada cuenta de GitHub tiene su propio progreso: otras personas nunca ven el suyo.",
+  "zh": "同步是自动的，无需点击任何按钮。应用打开且联网时，你的操作会在几秒内上传，再过几秒就会显示在你其他已打开的设备上。始终以你最后使用的设备为准，另一台设备上的所有作答也会保留。如果同一场考试你开始了两次，较早的那次会保留在考试页面的列表中。请在你自己的每台设备上使用同一个令牌。每个 GitHub 账户的进度各自独立：其他人看不到你的进度。"
  },
  "sync.view": {
   "en": "View the gist on GitHub",
@@ -2303,24 +2303,6 @@ window.APP_TEXTS = {
   "vi": "Đây có vẻ không phải token GitHub. Hãy dán toàn bộ token, bắt đầu bằng ghp_.",
   "es": "Eso no parece un token de GitHub. Pegue el token completo; empieza por ghp_.",
   "zh": "这看起来不是 GitHub 令牌。请粘贴完整令牌，它以 ghp_ 开头。"
- },
- "sync.newer": {
-  "en": "Newer progress from another device",
-  "vi": "Có tiến độ mới hơn từ thiết bị khác",
-  "es": "Progreso más reciente de otro dispositivo",
-  "zh": "来自另一台设备的较新进度"
- },
- "sync.newerb": {
-  "en": "You went further in this exam on another device. Load that copy here? Your answers on this screen since then will be replaced.",
-  "vi": "Bạn đã làm bài này xa hơn trên thiết bị khác. Tải bản đó vào đây? Các câu trả lời trên màn hình này kể từ lúc đó sẽ bị thay thế.",
-  "es": "Avanzó más en este examen en otro dispositivo. ¿Cargar esa copia aquí? Sus respuestas en esta pantalla desde entonces se reemplazarán.",
-  "zh": "你在另一台设备上把这场考试做得更远。要在这里加载那份进度吗？此屏幕上之后的作答将被替换。"
- },
- "sync.load": {
-  "en": "Load it",
-  "vi": "Tải bản đó",
-  "es": "Cargarla",
-  "zh": "加载"
  },
  "sync.other": {
   "en": "Also unfinished, from another device:",
