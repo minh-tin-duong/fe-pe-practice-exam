@@ -588,3 +588,4 @@ span.hb { display: inline; flex: none; min-width: 0; min-height: 0; color: var(-
 .modal.sync .sync-have li { margin: 2px 0; }
 .toast { position: fixed; left: 50%; top: 58px; transform: translateX(-50%); z-index: 70; max-width: calc(100vw - 32px); width: max-content; box-sizing: border-box; padding: 10px 16px; border-radius: 8px; background: #14304d; color: #fff; font-size: 15px; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); pointer-events: none; }
 body:has(.modal-bg) .toast { display: none; }
+.modal.center .resume.other { justify-content: center; margin: 12px 0; }

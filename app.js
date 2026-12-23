@@ -287,6 +287,17 @@
     if (!settings.guide) setTimeout(guideModal, 50);
   }
 
+  // unfinished sessions of the same exam from other devices
+  function otherSessions(formId, canDrop) {
+    return Sync.others(formId).map(function (o) {
+      var ids = ' data-id="' + formId + '" data-o="' + esc(o.id) + '">';
+      return '<div class="resume other"><span><b>' + t('sync.other') + '</b> ' + t(o.mode === 'test' ? 'mode.test' : 'mode.practice') + ' ' +
+        t('exam.inprogD', { a: Object.keys(o.ans).length, b: o.order.length, t: fmt(o.elapsed, true) }) + '<br><span class="muted">' + t('sync.lastused', { t: when(o.at || o.started) }) + '</span></span>' +
+        '<button class="btn sm primary" data-act="useother"' + ids + t('exam.resume') + '</button>' +
+        (canDrop ? '<button class="btn sm ghost" data-act="dropother"' + ids + t('exam.discard') + '</button>' : '') + '</div>';
+    }).join('');
+  }
+
   // ------------------------------------------------------------------ one exam: forms, modes, handbook, history
   function vExam() {
     var fx = findExam(view.id), ex = fx.exam, r = ex.rules;
@@ -297,12 +308,7 @@
         t('exam.inprogD', { a: Object.keys(a.ans).length, b: a.order.length, t: fmt(a.elapsed, true) }) + '</span>' +
         '<button class="btn sm primary" data-act="resume" data-id="' + f.id + '">' + t('exam.resume') + '</button>' +
         '<button class="btn sm ghost" data-act="discard" data-id="' + f.id + '">' + t('exam.discard') + '</button></div>' : '';
-      Sync.others(f.id).forEach(function (o) {
-        resume += '<div class="resume other"><span><b>' + t('sync.other') + '</b> ' + t(o.mode === 'test' ? 'mode.test' : 'mode.practice') + ' ' +
-          t('exam.inprogD', { a: Object.keys(o.ans).length, b: o.order.length, t: fmt(o.elapsed, true) }) + '<br><span class="muted">' + t('sync.lastused', { t: when(o.at || o.started) }) + '</span></span>' +
-          '<button class="btn sm primary" data-act="useother" data-id="' + f.id + '" data-o="' + esc(o.id) + '">' + t('exam.resume') + '</button>' +
-          '<button class="btn sm ghost" data-act="dropother" data-id="' + f.id + '" data-o="' + esc(o.id) + '">' + t('exam.discard') + '</button></div>';
-      });
+      resume += otherSessions(f.id, true);
       var local = '';
       if (f.local) local = '<div class="localpack" data-local="' + f.id + '"><span class="muted">' + t('exam.checking') + '</span></div>';
       var btns = f.ready
@@ -801,7 +807,7 @@
   }
 
   // ------------------------------------------------------------------ clock
-  var timer = null, last = 0, paused = false;
+  var timer = null, last = 0, paused = false, reopened = false;   // reopened: the pause window came from opening the page, not from working here
   function startTimer() { if (timer) return; last = performance.now(); timer = setInterval(tick, 250); }
   function stopTimer() { if (timer) clearInterval(timer); timer = null; }
   function tick() {
@@ -1179,10 +1185,10 @@
   }
   function pauseModal(reloaded) {
     if (!A || A.mode !== 'practice') return;
-    paused = true; saveAttempt(); Sync.soon(300);
+    paused = true; reopened = !!reloaded; saveAttempt(); Sync.soon(300);
     var n = A.order.length, done = A.order.filter(function (qi) { return isAnswered(P.questions[qi], A.ans[qi]); }).length;
     modalRoot.innerHTML = '<div class="modal-bg solid"><div class="modal center"><div class="pause-ico">' + I('pause') + '</div><h3>' + t(reloaded ? 'cbt.continue' : 'cbt.paused') + '</h3>' +
-      '<p>' + t('cbt.pprog', { a: done, b: n, q: A.cur + 1, t: fmt(A.elapsed, true) }) + '</p><p class="muted small">' + t('cbt.pausedsub') + '</p><div class="row center"><button class="btn lg" data-m="exit">' + t('cbt.saveexit') + '</button><button class="btn primary lg" data-m="ok">' + t('cbt.resume') + '</button></div></div></div>';
+      '<p>' + t('cbt.pprog', { a: done, b: n, q: A.cur + 1, t: fmt(A.elapsed, true) }) + '</p><p class="muted small">' + t('cbt.pausedsub') + '</p>' + otherSessions(A.form) + '<div class="row center"><button class="btn lg" data-m="exit">' + t('cbt.saveexit') + '</button><button class="btn primary lg" data-m="ok">' + t('cbt.resume') + '</button></div></div></div>';
     modalRoot.querySelector('[data-m=ok]').onclick = function () { paused = false; last = performance.now(); closeModal(); };
     modalRoot.querySelector('[data-m=exit]').onclick = function () { saveAttempt(); var ex = A.exam; paused = false; A = null; hbOpen = false; closeModal(); go({ name: 'exam', id: ex }); };
     modalRoot.querySelector('[data-m=ok]').focus();
@@ -1200,7 +1206,7 @@
       case 'setup': go({ name: 'setup', id: id }); break;
       case 'intro': go({ name: 'intro', id: id }); break;
       case 'resume': resume(id); break;
-      case 'useother': Sync.use(id, b.dataset.o); resume(id); break;
+      case 'useother': if (A) { saveAttempt(); A = null; paused = false; closeModal(); } Sync.use(id, b.dataset.o); resume(id); break;
       case 'dropother': { var oid = b.dataset.o; confirmModal(t('exam.discardq'), '<p>' + t('exam.discardb') + '</p>', t('exam.discard'), function () { Sync.drop(id, oid); render(); }); break; }
       case 'discard': confirmModal(t('exam.discardq'), '<p>' + t('exam.discardb') + '</p>', t('exam.discard'), function () { var da = load(attemptKey(id), null), gn = load('ncees.gone', {}); if (da) { gn[da.id] = Date.now(); save('ncees.gone', gn); } localStorage.removeItem(attemptKey(id)); Sync.soon(); render(); }); break;
       case 'starttest': countEvent('start-test-' + id); begin(id, 'test', {}); break;
@@ -1525,7 +1531,7 @@
           return push.then(function () {
             cfg.last = Date.now(); cfg.err = ''; saveCfg(); state = 'ok'; lastPush = Date.now();
             save('ncees.syncwho', cfg.login || '');
-            openExam(m);
+            openExam(m, changed);
             if (changed) { fresh = true; news = true; shown(); }
           });
         })
@@ -1534,12 +1540,14 @@
       return busy;
     }
     // the exam open on this screen, when the same session moved on elsewhere
-    function openExam(m) {
+    function openExam(m, changed) {
       if (!A || A.done || view.name !== 'cbt') return;
       var ra = sessions(m).filter(function (a) { return a.id === A.id; })[0], over = m.gone[A.id] || m.history.some(function (r) { return r.id === A.id; });
       if (paused) {   // nobody is working here: follow the other device
         if (over) { var ex = A.exam; localStorage.removeItem(attemptKey(A.form)); paused = false; A = null; hbOpen = false; closeModal(); go({ name: 'exam', id: ex }); toast(); }
-        else if (ra && (used(ra) > used(A) + 1 || (used(ra) >= used(A) && stamp(ra) > stamp(A)))) { A = ra; saveAttempt(); render(); pauseModal(true); toast(); }
+        else if (ra && (used(ra) > used(A) + 1 || (used(ra) >= used(A) && stamp(ra) > stamp(A)))) { A = ra; saveAttempt(); render(); pauseModal(reopened); toast(); }
+        else if (reopened && blank(A) && others(A.form).length) { var fm = A.form; A = null; paused = false; closeModal(); use(fm, others(fm)[0].id); resume(fm); toast(); }   // opened the page on an empty session: go to the real work
+        else if (changed) pauseModal(reopened);
       } else if (ra && used(ra) > used(A) + 30 && !modalRoot.innerHTML) offerNewer(ra);
     }
     // show what arrived: at once on the lists, or as soon as an open window is closed
