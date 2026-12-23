@@ -62,14 +62,16 @@
   // offline: keep the app files on this device after the first visit (see sw.js)
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
-    // a newer release on the site: reload into it, but never in the middle of an exam screen
-    window.addEventListener('load', function () {
-      if (!navigator.onLine) return;
+    // a newer release on the site: reload into it, but never while a question is being worked on (a paused practice comes back paused at the same place)
+    var asked = 0, look = function () {
+      if (!navigator.onLine || document.hidden || Date.now() - asked < 6e4) return;
+      asked = Date.now();
       fetch('./?u=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (h) {
         var m = h.match(/app\.js\?v=([^"'&]+)/);
         if (m && m[1] !== ASSET_V && sessionStorage.getItem('ncees.reloaded') !== m[1]) { window.__newVersion = m[1]; maybeUpdate(); }
       }).catch(function () {});
-    });
+    };
+    window.addEventListener('load', look); document.addEventListener('visibilitychange', look); setInterval(look, 6e5);
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});   // ask the browser not to clear the stored handbook
   function handbookModule() { return hbModule || (hbModule = import('./handbook.js?v=' + ASSET_V)); }
@@ -230,7 +232,11 @@
     if (!A) return;
     var n = Object.keys(A.ans).length;
     if (A.atE !== A.elapsed || A.atN !== n) { A.at = Date.now(); A.atE = A.elapsed; A.atN = n; }
-    var real = noteAction();
+    var real = noteAction(), other = load(attemptKey(A.form), null);
+    if (other && other.id !== A.id && !other.done && window.__sync && !Sync.blank(other)) {   // another tab of this browser works on another session: never overwrite it
+      if (Sync.blank(A)) return;
+      Sync.keep(A.form);
+    }
     save(attemptKey(A.form), A); if (window.__sync) window.__sync.changed(real);
   }
   // Sync follows the last real action (an answer, a flag, Hint, Explain, moving to another question), never a running clock or an opened page.
@@ -457,7 +463,7 @@
         if (opts.order === 'rand') for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = idx[i]; idx[i] = idx[j]; idx[j] = x; }
         if (!idx.length) return;
       }
-      Sync.keep(formId);
+      Sync.keep(formId); localStorage.removeItem(attemptKey(formId));
       EX = findForm(ff.form.id).exam; A = newAttempt(ff.form, EX, pack, mode, idx); P = pack;
       saveAttempt();
       go({ name: 'cbt' });
@@ -1207,6 +1213,7 @@
     modalRoot.querySelector('[data-m=ok]').onclick = function () { paused = false; last = performance.now(); closeModal(); };
     modalRoot.querySelector('[data-m=exit]').onclick = function () { saveAttempt(); var ex = A.exam; paused = false; A = null; hbOpen = false; closeModal(); go({ name: 'exam', id: ex }); };
     modalRoot.querySelector('[data-m=ok]').focus();
+    if (!reloaded) maybeUpdate();
   }
 
   // ------------------------------------------------------------------ events
@@ -1678,7 +1685,7 @@
     });
     // while the page is on screen: look for news from the other devices, and send what changed here
     setInterval(function () { if (on() && !busy && cfg.err !== 'auth' && (!document.hidden || dirty) && performance.now() - tried > 12000) run(); }, 3000);
-    return { run: run, soon: soon, changed: changed, modal: syncModal, paint: paint, cls: cls, on: on, others: others, use: use, keep: keep, drop: drop, shown: shown, acted: acted };
+    return { run: run, soon: soon, changed: changed, modal: syncModal, paint: paint, cls: cls, on: on, others: others, use: use, keep: keep, drop: drop, shown: shown, acted: acted, blank: blank };
   })();
   function syncBtn() {
     return '<button class="btn sm ghost sync-btn' + Sync.cls() + '" data-act="sync" title="' + t('sync.title') + '" aria-label="' + t('sync.title') + '">' + I('cloud') + '<span class="bt"> ' + t('sync.btn') + '</span></button>';
@@ -1688,14 +1695,15 @@
   (function boot() {
     var keys = Object.keys(localStorage).filter(function (k) { return k.indexOf('ncees.attempt.') === 0; });
     var running = keys.map(function (k) { return load(k, null); }).filter(function (a) { return a && !a.done; });
-    if (running.length === 1 && load('ncees.lastview', '') === 'cbt') return resume(running[0].form);
+    var lastA = running.filter(function (a) { return a.form === load('ncees.lastform', ''); })[0] || (running.length === 1 ? running[0] : null);
+    if (lastA && load('ncees.lastview', '') === 'cbt') return resume(lastA.form);
     render();
   })();
   if (Sync.on()) { Sync.paint(); Sync.soon(50); }
   function maybeUpdate() {
-    if (!window.__newVersion || (typeof view !== 'undefined' && view.name === 'cbt')) return;
+    if (!window.__newVersion || (typeof view !== 'undefined' && view.name === 'cbt' && !(A && A.mode === 'practice' && paused))) return;
     try { sessionStorage.setItem('ncees.reloaded', window.__newVersion); } catch (e) {}
     saveAttempt(); location.reload();
   }
-  var _go = go; go = function (v) { save('ncees.lastview', v.name); _go(v); maybeUpdate(); };
+  var _go = go; go = function (v) { save('ncees.lastview', v.name); if (v.name === 'cbt' && A) save('ncees.lastform', A.form); _go(v); maybeUpdate(); };
 })();
