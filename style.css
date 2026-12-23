@@ -249,6 +249,16 @@ svg.trend { width: 100%; height: auto; display: block; }
 .modal-bg.solid { background: var(--bg); }
 .modal { background: var(--card); border-radius: 12px; padding: 22px 24px; max-width: 480px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.3); border: 1px solid var(--line); }
 .modal.center { text-align: center; }
+/* a window taller than the screen scrolls inside itself, and its buttons stay in view at the bottom */
+.modal { box-sizing: border-box; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.modal > .row:last-child { position: sticky; bottom: -22px; margin: 0 -24px -22px; padding: 12px 24px 22px; background: var(--card); }
+@media (max-width: 600px), (max-height: 700px) {
+  .modal-bg:not(.zoom-bg) { padding: 12px; }
+  .modal { padding: 18px 18px 14px; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .modal > .row:last-child { bottom: -14px; margin: 0 -18px -14px; padding: 10px 18px 14px; }
+  .modal.sync > .row:last-child, .modal.guide > .row:last-child { border-top: 1px solid var(--line); }
+}
+@media (pointer: coarse) { html:has(.modal-bg) { overflow: hidden; } }   /* a swipe moves the window, not the page behind it */
 
 /* ------------------------------------------------------------------ handbook pane */
 .hb { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; color: var(--ink); font-size: 14px; }
@@ -317,7 +327,7 @@ svg.trend { width: 100%; height: auto; display: block; }
 .notice { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; line-height: 1.5; }
 .chip { position: relative; z-index: 2; }   /* tall KaTeX boxes in the next row must not cover the chips */
 .warn-ink { color: var(--flag); }
-.modal.guide { max-width: 640px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.modal.guide { max-width: 640px; }
 .modal.guide h4 { margin: 16px 0 6px; font-size: 1.02rem; }
 .modal.guide ol { margin: 0 0 4px; padding-left: 22px; line-height: 1.5; }
 .modal.guide li { margin: 3px 0; }

@@ -1494,13 +1494,13 @@
       if (q('[data-m=off]')) q('[data-m=off]').onclick = function () { cfg = {}; saveCfg(); state = ''; paint(); syncModal(); };
       if (q('[data-m=connect]')) q('[data-m=connect]').onclick = function () {
         var tok = q('[data-tok]').value.trim(), msg = q('[data-msg]');
-        if (!/^(ghp_|github_pat_|gho_)[A-Za-z0-9_]{20,}$/.test(tok)) { msg.hidden = false; msg.textContent = t('sync.badtok'); return; }
+        if (!/^(ghp_|github_pat_|gho_)[A-Za-z0-9_]{20,}$/.test(tok)) { msg.hidden = false; msg.textContent = t('sync.badtok'); msg.scrollIntoView({ block: 'center' }); return; }
         cfg = { token: tok }; saveCfg(); this.disabled = true; msg.hidden = false; msg.className = 'muted'; msg.textContent = t('sync.busy');
         run().then(function () {
-          if (cfg.err === 'auth') { cfg = {}; saveCfg(); state = ''; paint(); syncModal(); var m2 = q('[data-msg]'); m2.hidden = false; m2.textContent = t('sync.errauth'); }
+          if (cfg.err === 'auth') { cfg = {}; saveCfg(); state = ''; paint(); syncModal(); var m2 = q('[data-msg]'); m2.hidden = false; m2.textContent = t('sync.errauth'); m2.scrollIntoView({ block: 'center' }); }
         });
       };
-      if (q('[data-tok]')) q('[data-tok]').focus();
+      if (q('[data-tok]')) q('[data-tok]').focus({ preventScroll: true });
     }
     window.addEventListener('online', function () { soon(500); });
     document.addEventListener('visibilitychange', function () {
