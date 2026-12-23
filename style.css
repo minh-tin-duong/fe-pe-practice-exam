@@ -581,3 +581,10 @@ span.hb { display: inline; flex: none; min-width: 0; min-height: 0; color: var(-
 @media (max-width: 480px) { .m-slots { grid-template-columns: 1fr 1fr; } .m-slot { padding: 8px; } }
 /* a formula that wraps: keep the fractions of one row clear of the next */
 .hint .katex-base:has(.mfrac), .explain .katex-base:has(.mfrac) { margin: 3px 0; }
+/* sync: the unfinished session from another device, what is synced, and the short notice when progress arrives */
+.resume.other { background: var(--accent-soft); }
+.sync-have { background: var(--soft); border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 15px; }
+.sync-have ul { margin: 4px 0 0; padding-left: 20px; }
+.modal.sync .sync-have li { margin: 2px 0; }
+.toast { position: fixed; left: 50%; top: 58px; transform: translateX(-50%); z-index: 70; max-width: calc(100vw - 32px); width: max-content; box-sizing: border-box; padding: 10px 16px; border-radius: 8px; background: #14304d; color: #fff; font-size: 15px; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); pointer-events: none; }
+body:has(.modal-bg) .toast { display: none; }

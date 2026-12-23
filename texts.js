@@ -2275,10 +2275,10 @@ window.APP_TEXTS = {
   "zh": "尚未同步"
  },
  "sync.how": {
-  "en": "Sync runs by itself when you open the app, finish or leave an exam, and every minute during an exam. To continue an unfinished exam on another device, leave it here first (Pause, then Save and exit) and open the app there. Only one unfinished exam per form is kept.",
-  "vi": "Đồng bộ tự chạy khi bạn mở ứng dụng, khi nộp hoặc rời bài thi, và mỗi phút trong lúc làm bài. Để làm tiếp bài dang dở trên thiết bị khác, hãy rời bài ở đây trước (Tạm dừng, rồi Lưu và thoát) rồi mở ứng dụng ở thiết bị kia. Mỗi đề chỉ giữ một bài đang làm dở.",
-  "es": "La sincronización se ejecuta sola al abrir la aplicación, al terminar o salir de un examen y cada minuto durante un examen. Para continuar un examen sin terminar en otro dispositivo, sálgase aquí primero (Pausa y luego Guardar y salir) y abra la aplicación allí. Se guarda un solo examen sin terminar por formulario.",
-  "zh": "打开应用、交卷或离开考试时，以及考试中每分钟，都会自动同步。要在另一台设备上继续未完成的考试，请先在这里离开（暂停，然后保存并退出），再在那台设备上打开应用。每套试卷只保留一份未完成的考试。"
+  "en": "Sync runs by itself about every 30 seconds while the app is open, and when you pause, leave or finish an exam. Use the same token on each of your own devices. If you have unfinished sessions of the same exam on two devices, the exam page lists both and you choose which one to continue. Each GitHub account has its own progress: other people never see yours.",
+  "vi": "Đồng bộ tự chạy khoảng mỗi 30 giây khi ứng dụng đang mở, và khi bạn tạm dừng, rời hoặc kết thúc bài thi. Dùng cùng một token trên từng thiết bị của chính bạn. Nếu bạn có bài làm dở của cùng một đề trên hai thiết bị, trang bài thi sẽ hiện cả hai để bạn chọn làm tiếp bài nào. Mỗi tài khoản GitHub có tiến độ riêng: người khác không bao giờ thấy tiến độ của bạn.",
+  "es": "La sincronización se ejecuta sola cada 30 segundos aproximadamente mientras la aplicación está abierta, y al pausar, salir o terminar un examen. Use el mismo token en cada uno de sus propios dispositivos. Si tiene sesiones sin terminar del mismo examen en dos dispositivos, la página del examen muestra ambas y usted elige cuál continuar. Cada cuenta de GitHub tiene su propio progreso: las demás personas nunca ven el suyo.",
+  "zh": "应用打开时大约每 30 秒自动同步一次，暂停、离开或结束考试时也会同步。请在你自己的每台设备上使用同一个令牌。如果同一套试卷在两台设备上都有未完成的练习，考试页面会同时列出，由你选择继续哪一个。每个 GitHub 账户的进度各自独立：其他人永远看不到你的进度。"
  },
  "sync.view": {
   "en": "View the gist on GitHub",
@@ -2321,6 +2321,60 @@ window.APP_TEXTS = {
   "vi": "Tải bản đó",
   "es": "Cargarla",
   "zh": "加载"
+ },
+ "sync.other": {
+  "en": "Also unfinished, from another device:",
+  "vi": "Bài làm dở khác, từ thiết bị khác:",
+  "es": "También sin terminar, de otro dispositivo:",
+  "zh": "另一台设备上还有未完成的："
+ },
+ "sync.lastused": {
+  "en": "Last used {t}",
+  "vi": "Dùng lần cuối {t}",
+  "es": "Último uso: {t}",
+  "zh": "上次使用：{t}"
+ },
+ "sync.toast": {
+  "en": "Updated with progress from another device",
+  "vi": "Đã cập nhật tiến độ từ thiết bị khác",
+  "es": "Actualizado con el progreso de otro dispositivo",
+  "zh": "已更新来自另一台设备的进度"
+ },
+ "sync.have": {
+  "en": "Synced progress",
+  "vi": "Tiến độ đã đồng bộ",
+  "es": "Progreso sincronizado",
+  "zh": "已同步的进度"
+ },
+ "sync.haver": {
+  "en": "Finished sessions: {n}",
+  "vi": "Bài đã hoàn thành: {n}",
+  "es": "Sesiones terminadas: {n}",
+  "zh": "已完成：{n}"
+ },
+ "sync.haveu": {
+  "en": "Unfinished sessions: {n}",
+  "vi": "Bài đang làm dở: {n}",
+  "es": "Sesiones sin terminar: {n}",
+  "zh": "未完成：{n}"
+ },
+ "sync.switch": {
+  "en": "Use this browser as {u}?",
+  "vi": "Dùng trình duyệt này với tài khoản {u}?",
+  "es": "¿Usar este navegador como {u}?",
+  "zh": "在此浏览器中使用 {u} 的账户？"
+ },
+ "sync.switchb": {
+  "en": "This browser has progress from another GitHub account, <b>{a}</b>. Two people's progress is never mixed, so it will be removed from this browser before <b>{b}</b> connects. What <b>{a}</b> already synced stays in that account.",
+  "vi": "Trình duyệt này đang có tiến độ của một tài khoản GitHub khác, <b>{a}</b>. Tiến độ của hai người không bao giờ được trộn lẫn, nên nó sẽ được xóa khỏi trình duyệt này trước khi <b>{b}</b> kết nối. Những gì <b>{a}</b> đã đồng bộ vẫn còn trong tài khoản đó.",
+  "es": "Este navegador tiene progreso de otra cuenta de GitHub, <b>{a}</b>. El progreso de dos personas nunca se mezcla, así que se quitará de este navegador antes de que <b>{b}</b> se conecte. Lo que <b>{a}</b> ya sincronizó permanece en esa cuenta.",
+  "zh": "此浏览器中有另一个 GitHub 账户 <b>{a}</b> 的进度。两个人的进度绝不会混在一起，因此在 <b>{b}</b> 连接之前，会先从此浏览器中移除这些进度。<b>{a}</b> 已同步的内容仍保留在其账户中。"
+ },
+ "sync.switchok": {
+  "en": "Remove and connect",
+  "vi": "Xóa và kết nối",
+  "es": "Quitar y conectar",
+  "zh": "移除并连接"
  },
  "guide.e": {
   "en": "E. Sync your progress (optional)",
