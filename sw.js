@@ -1,6 +1,6 @@
 // Offline support: keeps every app file on this device so the app opens without internet.
-// Built by tools/build_sw.py for version 20261224c. Questions, the handbook and uploaded packs live in IndexedDB, not here.
-const CACHE = 'fepe-20261224c';
+// Built by tools/build_sw.py for version 20261224d. Questions, the handbook and uploaded packs live in IndexedDB, not here.
+const CACHE = 'fepe-20261224d';
 const FILES = [
 "./",
 "index.html",
@@ -9,15 +9,15 @@ const FILES = [
 "icon-180.png",
 "icon-192.png",
 "icon-512.png",
-"style.css?v=20261224c",
-"texts.js?v=20261224c",
-"app.js?v=20261224c",
-"handbook.js?v=20261224c",
-"exams/registry.js?v=20261224c",
-"exams/fe-civil/figs1.js?v=20261224c",
-"exams/fe-civil/figs3.js?v=20261224c",
-"exams/fe-civil/mock1.js?v=20261224c",
-"exams/fe-civil/mock3.js?v=20261224c",
+"style.css?v=20261224d",
+"texts.js?v=20261224d",
+"app.js?v=20261224d",
+"handbook.js?v=20261224d",
+"exams/registry.js?v=20261224d",
+"exams/fe-civil/figs1.js?v=20261224d",
+"exams/fe-civil/figs3.js?v=20261224d",
+"exams/fe-civil/mock1.js?v=20261224d",
+"exams/fe-civil/mock3.js?v=20261224d",
 "vendor/katex/LICENSE",
 "vendor/katex/katex.min.css",
 "vendor/katex/fonts/KaTeX_AMS-Regular.woff2",
@@ -75,6 +75,7 @@ const FILES = [
 "vendor/pdfjs/standard_fonts/LiberationSans-Italic.ttf",
 "vendor/pdfjs/standard_fonts/LiberationSans-Regular.ttf"
 ];
+const PAGES = ['./', 'index.html'].map(f => new URL(f, self.location).pathname);   // only these may replace the saved start page
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => null)))).then(() => self.skipWaiting()));
 });
@@ -84,8 +85,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
-  if (r.mode === 'navigate') {   // page: newest when online, saved copy when offline
-    e.respondWith(fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return res; })
+  if (r.mode === 'navigate' && PAGES.includes(u.pathname)) {   // start page: newest when online, saved copy when offline
+    e.respondWith(fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); } return res; })
       .catch(() => caches.match('index.html').then(m => m || caches.match('./'))));
     return;
   }
