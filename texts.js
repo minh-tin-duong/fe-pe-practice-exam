@@ -1380,6 +1380,30 @@ window.APP_TEXTS = {
   "es": "Forma {n}",
   "zh": "方法 {n}"
  },
+ "more.title": {
+  "en": "Optional: a harder version",
+  "vi": "Tùy chọn: phiên bản khó hơn",
+  "es": "Opcional: una versión más difícil",
+  "zh": "选做：更难的版本"
+ },
+ "more.sub": {
+  "en": "Extra practice. It does not change your score or your answers.",
+  "vi": "Luyện thêm. Không ảnh hưởng đến điểm hay câu trả lời của bạn.",
+  "es": "Práctica adicional. No cambia su puntuación ni sus respuestas.",
+  "zh": "额外练习，不影响您的分数和答案。"
+ },
+ "more.show": {
+  "en": "Show the solution",
+  "vi": "Xem lời giải",
+  "es": "Ver la solución",
+  "zh": "查看解答"
+ },
+ "more.again": {
+  "en": "Try again",
+  "vi": "Làm lại",
+  "es": "Intentar de nuevo",
+  "zh": "再试一次"
+ },
  "exp.nohb": {
   "en": "not in the handbook: memorize or derive",
   "vi": "không có trong sổ tay: cần nhớ hoặc tự suy ra",

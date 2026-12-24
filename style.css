@@ -552,6 +552,18 @@ span.hb { display: inline; flex: none; min-width: 0; min-height: 0; color: var(-
 /* more ways to solve: way 1 follows the handbook; later ways are separated, and formulas not printed in the handbook are tagged */
 .way { margin-top: 18px; padding-top: 4px; border-top: 2px solid var(--line); }
 .way-note { margin: 4px 0 6px; }
+.rules { list-style: none; margin: 10px 0; padding: 4px 16px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; }
+.rules > li { padding: 10px 0; }
+.rules > li + li { border-top: 1px solid var(--line); }
+.rules .nohb { white-space: normal; margin-left: 0; }
+.rules .st-m { margin: 2px -3px -4px; }
+.more-q { font-family: var(--qfont); font-size: 17px; margin: 8px 0; }
+.mopts { display: grid; gap: 6px; margin: 8px 0 12px; }
+.mopt { display: flex; gap: 10px; text-align: left; font: inherit; font-family: var(--qfont); font-size: 17px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+.mopt:hover { border-color: var(--accent); }
+.mopt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mopt.right { border-color: var(--good); background: var(--good-soft); } .mopt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.mopt.right b::after { content: " ✓"; color: var(--good); } .mopt.wrong b::after { content: " ✗"; color: var(--bad); }
 .nohb { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px; font-size: 12px; font-weight: 600; line-height: 1.6; color: var(--warn); background: var(--warn-soft); border: 1px solid currentColor; white-space: nowrap; vertical-align: 1px; }
 
 /* point-and-click and drag-and-drop questions */

@@ -124,8 +124,8 @@
     }
     return { svg: clean(f.svg), cap: clean(f.cap), lg: (f.lg || []).filter(function (k) { return /^(load|react|fric|res)$/.test(k); }) };
   }
-  function figHtml(q) {
-    var own = P.figs && P.figs[q.n], f = own ? packFig(own) : (R.figs[P.id] || {})[q.n];
+  function figHtml(q, key) {   // key: a second diagram of the question (its harder case)
+    var k = key || q.n, own = P.figs && P.figs[k], f = own ? packFig(own) : (R.figs[P.id] || {})[k];
     if (!f || !f.svg) return '';
     return '<h4>' + t('exp.diagram') + '</h4><figure class="fig">' + f.svg +
       (f.lg.length ? '<div class="lg">' + f.lg.map(function (k) { return '<span class="' + k + '"><i></i>' + t('fig.' + k) + '</span>'; }).join('') + '</div>' : '') +
@@ -709,6 +709,17 @@
   function unitsHtml(u) {   // the US unit changes this solution needs (÷27, ÷12, mph in the formula...)
     return u && u.conv.length ? '<div class="units"><h4>' + t('unit.title') + '</h4><ul>' + u.conv.map(function (x) { return '<li>' + x.replace(/\((HB[ \u00A0]\d+)\)([.,:]?)/g, '<span class="eq">($1)$2</span>') + '</li>'; }).join('') + '</ul></div>' : '';
   }
+  var morePick = {};   // choice in the optional harder question ('pack:question:i' -> choice, -1 = only the solution was opened); kept until the page closes
+  function pickMore(b) {
+    var n = +b.dataset.n, q = P.questions.filter(function (x) { return x.n === n; })[0], old = b.closest('.more'), key = old.dataset.k, c = b.dataset.c;
+    if (c == null) delete morePick[key]; else morePick[key] = +c;
+    var d = document.createElement('div'); d.innerHTML = explainHtml(q, null, view.name === 'review');   // only this block is replaced, so the page does not jump
+    var nu = [].filter.call(d.querySelectorAll('.more'), function (x) { return x.dataset.k === key; })[0]; var pane = old.closest('.qpane'), y = pane ? pane.scrollTop : 0;
+    if (pane) pane.style.overflowAnchor = 'none';   // the longer block must not push the choices out of view
+    old.replaceWith(nu);
+    if (pane) { pane.scrollTop = y; requestAnimationFrame(function () { pane.style.overflowAnchor = ''; }); }
+    var f = nu.querySelector(c >= 0 ? '.mopt[data-c="' + c + '"]' : '.mopt'); if (f) f.focus({ preventScroll: c >= 0 });
+  }
   function explainHtml0(q, v) {
     var ty = qType(q), ans = isAnswered(q, v), ok = isCorrect(q, v, A && A.self && A.self[q.n]);
     var verdict = ty === 'self' || selfGraded ? '' : (!ans ? '<div class="verdict none">' + t('exp.noans') + '</div>' : ok ? '<div class="verdict ok">&#10003; ' + t('exp.right') + '</div>' : '<div class="verdict bad">&#10007; ' + t('exp.wrong', { you: ansLabel(q, v) }) + '</div>');
@@ -744,8 +755,20 @@
     if (ways) q.ways.forEach(function (w, i) {
       h += '<div class="way"><h4>' + t('exp.wayn', { n: i + 2 }) + ': ' + w.title + '</h4>' + (w.note ? '<p class="way-note">' + w.note + '</p>' : '') + stepsHtml(w.steps) + keysHtml(w.keys, w.deg) + '</div>';
     });
+    var whyHtml = function (list) { return '<h4>' + t('exp.why') + '</h4><ul class="why">' + list.map(function (w) { return '<li><b>(' + w[0] + ')</b> ' + w[1] + ': ' + w[2] + '.</li>'; }).join('') + '</ul>'; };
+    (q.more || []).forEach(function (m, i) {   // formulas to remember, then an optional harder question; nothing here is scored or saved
+      var key = P.id + ':' + q.n + ':' + i, sel = morePick[key], done = sel != null;
+      h += '<div class="way more" data-k="' + key + '"><h4>' + m.title + '</h4><p class="way-note">' + m.note + '</p><ul class="rules">' +
+        m.rules.map(function (s) { return '<li><div class="st-t"><b>' + s.title + '</b>' + s.hb + '</div><div class="st-m">' + s.f + '</div></li>'; }).join('') + '</ul><p class="way-note">' + m.tip + '</p>' +
+        '<h4>' + t('more.title') + '</h4><p class="small muted">' + t('more.sub') + '</p><p class="more-q">' + m.ask + '</p><div class="mopts">' + m.ch.map(function (c, k) {
+          return '<button type="button" class="mopt' + (done && k === m.ans ? ' right' : done && k === sel ? ' wrong' : '') + '" data-act="morepick" data-n="' + q.n + '" data-i="' + i + '" data-c="' + k + '" aria-pressed="' + (k === sel) + '"><b>' + 'ABCD'[k] + '.</b><span>' + c + '</span></button>'; }).join('') + '</div>' +
+        (!done ? '<button type="button" class="btn sm" data-act="morepick" data-n="' + q.n + '" data-i="' + i + '" data-c="-1">' + t('more.show') + '</button>'
+          : (sel < 0 ? '' : sel === m.ans ? '<div class="verdict ok">&#10003; ' + t('exp.right') + '</div>' : '<div class="verdict bad">&#10007; ' + t('exp.wrong', { you: 'ABCD'[sel] }) + '</div>') +
+            '<p class="ansline"><b>' + t('exp.answer') + '</b> ' + 'ABCD'[m.ans] + '. ' + m.ch[m.ans] + '</p>' + figHtml(q, m.fig) + '<h4>' + t('exp.solution') + '</h4>' + stepsHtml(m.steps) + keysHtml(m.keys, m.deg) + whyHtml(m.why) +
+            '<button type="button" class="btn sm" data-act="morepick" data-n="' + q.n + '" data-i="' + i + '">' + t('more.again') + '</button>') + '</div>';
+    });
     if (q.tip) h += '<div class="tip"><b>' + t('exp.shortcut', { calc: esc(EX.calculator || '') }) + '</b> ' + q.tip + '</div>';
-    if (q.why && q.why.length) h += '<h4>' + t('exp.why') + '</h4><ul class="why">' + q.why.map(function (w) { return '<li><b>(' + w[0] + ')</b> ' + w[1] + ': ' + w[2] + '.</li>'; }).join('') + '</ul>';
+    if (q.why && q.why.length) h += whyHtml(q.why);
     return h.replace(/<span class="nohb"><\/span>/g, '<span class="nohb">' + t('exp.nohb') + '</span>') + '</div>';
   }
 
@@ -1243,6 +1266,7 @@
         countEvent('start-practice-' + id); begin(id, 'practice', { scope: scope, order: order, areas: areas }); break;
       }
       case 'areasall': case 'areasnone': document.querySelectorAll('[data-area]').forEach(function (x) { x.checked = act === 'areasall'; }); break;
+      case 'morepick': pickMore(b); break;
       case 'pick': pick(+b.dataset.i); break;
       case 'flag': { var qi = A.order[A.cur]; if (A.flag[qi]) delete A.flag[qi]; else A.flag[qi] = 1; render(); break; }
       case 'hb': hbOpen = !hbOpen; rerenderKeep(); break;
