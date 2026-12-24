@@ -705,6 +705,13 @@
     var out = explainHtml0(q, v);
     return noLinks ? out : hbLinks(out);
   }
+  // US units for readers who know SI: how the units change, the same numbers in SI, and a check in SI
+  function unitsHtml(u) {
+    if (!u) return '';
+    return '<div class="units"><h4>' + t('unit.title') + '</h4><h5>' + t('unit.conv') + '</h5><ol>' + u.conv.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
+      '<h5>' + t('unit.si') + '</h5><table class="utab"><tbody>' + u.si.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>=\u00A0' + r[2] + '</td></tr>'; }).join('') + '</tbody></table>' +
+      (u.check.length ? '<h5>' + t('unit.check') + '</h5><ul>' + u.check.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+  }
   function explainHtml0(q, v) {
     var ty = qType(q), ans = isAnswered(q, v), ok = isCorrect(q, v, A && A.self && A.self[q.n]);
     var verdict = ty === 'self' || selfGraded ? '' : (!ans ? '<div class="verdict none">' + t('exp.noans') + '</div>' : ok ? '<div class="verdict ok">&#10003; ' + t('exp.right') + '</div>' : '<div class="verdict bad">&#10007; ' + t('exp.wrong', { you: ansLabel(q, v) }) + '</div>');
@@ -733,7 +740,7 @@
     var hasSteps = q.steps && q.steps.length;
     var fromHb = hasSteps && q.steps.some(function (s) { return /HB/.test(s.hb || s.text || ''); });   // no printed formula at all: plain "Way 1"
     if (hasSteps) h += '<h4>' + (!ways ? t('exp.solution') : fromHb ? t('exp.way1') : t('exp.wayn', { n: 1 })) + '</h4>' + stepsHtml(q.steps);
-    h += keysHtml(q.keys, q.deg);
+    h += keysHtml(q.keys, q.deg) + unitsHtml(q.units);
     // uploaded official pack: the scanned NCEES solution is Way 1 unless the pack gives handbook steps first
     if (q.solImg) h += (ways || hasSteps ? '<h4>' + (hasSteps ? t('exp.official') : t('exp.way1off')) + '</h4>' : '') +
       '<div class="qimg sol"><img src="' + q.solImg + '" alt="Solution ' + q.n + '" data-act="zoom" title="' + t('img.zoom') + '"></div><p class="zoom-tip muted small">' + t('img.zoom') + '</p>';

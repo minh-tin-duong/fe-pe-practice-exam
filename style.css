@@ -589,3 +589,15 @@ span.hb { display: inline; flex: none; min-width: 0; min-height: 0; color: var(-
 .toast { position: fixed; left: 50%; top: 58px; transform: translateX(-50%); z-index: 70; max-width: calc(100vw - 32px); width: max-content; box-sizing: border-box; padding: 10px 16px; border-radius: 8px; background: #14304d; color: #fff; font-size: 15px; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); pointer-events: none; }
 body:has(.modal-bg) .toast { display: none; }
 .modal.center .resume.other { justify-content: center; margin: 12px 0; }
+
+/* US units for SI readers (Explain) */
+.units { margin-top: 16px; padding: 12px 16px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; }
+.units h4 { margin: 0 0 4px; }
+.units h5 { margin: 12px 0 4px; font-size: 15px; }
+.units ol, .units ul { margin: 0; padding-left: 22px; }
+.units li { margin: 6px 0; line-height: 1.7; }
+.utab { border-collapse: collapse; font-size: 15px; }
+.utab th { font-weight: 400; text-align: left; color: var(--muted); }
+.utab th::first-letter { text-transform: uppercase; }
+.utab th, .utab td { padding: 4px 18px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+@media (max-width: 640px) { .units { padding: 10px 10px 12px; } .utab { font-size: 14px; } .utab th, .utab td { padding-right: 8px; } .units ol, .units ul { padding-left: 18px; } .units .katex { font-size: 1.08em; } }
