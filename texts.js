@@ -2280,6 +2280,12 @@ window.APP_TEXTS = {
   "es": "La última sincronización no llegó a GitHub. Lo volverá a intentar sola.",
   "zh": "上次同步未能连接到 GitHub，将自动重试。"
  },
+ "sync.wait": {
+  "en": "GitHub allows 100 saves an hour, and they are used up. Your progress is safe on this device and will be sent by itself at about {t}.",
+  "vi": "GitHub chỉ cho lưu 100 lần mỗi giờ và số lần đó đã hết. Tiến độ của bạn vẫn an toàn trên thiết bị này và sẽ tự gửi vào khoảng {t}.",
+  "es": "GitHub permite 100 guardados por hora y ya se han usado. Su progreso está a salvo en este dispositivo y se enviará solo hacia las {t}.",
+  "zh": "GitHub 每小时最多允许保存 100 次，现已用完。你的进度安全保存在此设备上，将在 {t} 左右自动发送。"
+ },
  "sync.conn": {
   "en": "Connected to GitHub as <b>{u}</b>.",
   "vi": "Đã kết nối GitHub với tài khoản <b>{u}</b>.",
@@ -2299,10 +2305,10 @@ window.APP_TEXTS = {
   "zh": "尚未同步"
  },
  "sync.how": {
-  "en": "Sync is automatic: no button to press. While the app is open and online, what you do is sent within a few seconds, and your other open devices show it a few seconds later. The device you used last always wins, and every answer from the other one is kept. If you started the same exam twice, the older session stays in a list on the exam page. Use the same token on each of your own devices. Each GitHub account has its own progress: other people never see yours.",
-  "vi": "Đồng bộ là tự động: không cần bấm nút nào. Khi ứng dụng đang mở và có mạng, những gì bạn làm được gửi đi trong vài giây, và các thiết bị khác đang mở của bạn sẽ hiện chúng vài giây sau đó. Thiết bị bạn dùng sau cùng luôn được ưu tiên, và mọi câu trả lời từ thiết bị kia vẫn được giữ. Nếu bạn đã bắt đầu cùng một đề hai lần, bài làm cũ hơn vẫn nằm trong danh sách ở trang bài thi. Dùng cùng một token trên từng thiết bị của chính bạn. Mỗi tài khoản GitHub có tiến độ riêng: người khác không bao giờ thấy tiến độ của bạn.",
-  "es": "La sincronización es automática: no hay que pulsar ningún botón. Con la aplicación abierta y con conexión, lo que hace se envía en unos segundos, y sus otros dispositivos abiertos lo muestran unos segundos después. Siempre prevalece el último dispositivo que usó, y se conservan todas las respuestas del otro. Si empezó el mismo examen dos veces, la sesión más antigua queda en una lista en la página del examen. Use el mismo token en cada uno de sus dispositivos. Cada cuenta de GitHub tiene su propio progreso: otras personas nunca ven el suyo.",
-  "zh": "同步是自动的，无需点击任何按钮。应用打开且联网时，你的操作会在几秒内上传，再过几秒就会显示在你其他已打开的设备上。始终以你最后使用的设备为准，另一台设备上的所有作答也会保留。如果同一场考试你开始了两次，较早的那次会保留在考试页面的列表中。请在你自己的每台设备上使用同一个令牌。每个 GitHub 账户的进度各自独立：其他人看不到你的进度。"
+  "en": "Sync is automatic: no button to press. While the app is open and online, what you do is sent within a few seconds (in a long, fast session about once a minute, because GitHub limits saves per hour), and at once when you pause or leave. Your other open devices show it a few seconds later. The device you used last always wins, and every answer from the other one is kept. If you started the same exam twice, the older session stays in a list on the exam page. Use the same token on each of your own devices. Each GitHub account has its own progress: other people never see yours.",
+  "vi": "Đồng bộ là tự động: không cần bấm nút nào. Khi ứng dụng đang mở và có mạng, những gì bạn làm được gửi đi trong vài giây (khi làm lâu và nhanh thì khoảng mỗi phút một lần, vì GitHub giới hạn số lần lưu mỗi giờ), và được gửi ngay khi bạn tạm dừng hoặc rời trang. Các thiết bị khác đang mở của bạn sẽ hiện chúng vài giây sau đó. Thiết bị bạn dùng sau cùng luôn được ưu tiên, và mọi câu trả lời từ thiết bị kia vẫn được giữ. Nếu bạn đã bắt đầu cùng một đề hai lần, bài làm cũ hơn vẫn nằm trong danh sách ở trang bài thi. Dùng cùng một token trên từng thiết bị của chính bạn. Mỗi tài khoản GitHub có tiến độ riêng: người khác không bao giờ thấy tiến độ của bạn.",
+  "es": "La sincronización es automática: no hay que pulsar ningún botón. Con la aplicación abierta y con conexión, lo que hace se envía en unos segundos (en una sesión larga y rápida, más o menos una vez por minuto, porque GitHub limita los guardados por hora) y de inmediato al pausar o salir. Sus otros dispositivos abiertos lo muestran unos segundos después. Siempre prevalece el último dispositivo que usó, y se conservan todas las respuestas del otro. Si empezó el mismo examen dos veces, la sesión más antigua queda en una lista en la página del examen. Use el mismo token en cada uno de sus dispositivos. Cada cuenta de GitHub tiene su propio progreso: otras personas nunca ven el suyo.",
+  "zh": "同步是自动的，无需点击任何按钮。应用打开且联网时，你的操作会在几秒内上传（长时间快速作答时约每分钟一次，因为 GitHub 限制每小时的保存次数），暂停或离开页面时会立即上传。再过几秒就会显示在你其他已打开的设备上。始终以你最后使用的设备为准，另一台设备上的所有作答也会保留。如果同一场考试你开始了两次，较早的那次会保留在考试页面的列表中。请在你自己的每台设备上使用同一个令牌。每个 GitHub 账户的进度各自独立：其他人看不到你的进度。"
  },
  "sync.view": {
   "en": "View the gist on GitHub",

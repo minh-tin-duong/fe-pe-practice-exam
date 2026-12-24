@@ -1403,7 +1403,7 @@
   var Sync = window.__sync = (function () {
     var API = 'https://api.github.com', FN = 'fe-pe-practice-progress.json';
     var TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=FE%20PE%20Practice%20Exam%20sync';
-    var cfg = load('ncees.sync', {}), busy = null, again = false, soonT = null, lastPush = -1e9, dirty = false, looked = false, tried = -1e9, fresh = false, news = false, state = cfg.err ? 'err' : '';
+    var cfg = load('ncees.sync', {}), busy = null, again = false, soonT = null, lastPush = -1e9, dirty = false, looked = false, tried = -1e9, fresh = false, news = false, state = cfg.err && cfg.err !== 'wait' ? 'err' : '', urgent = false, noSave = -1e9, noRead = -1e9;
     function on() { return !!cfg.token; }
     function saveCfg() { save('ncees.sync', cfg); }
     function req(method, path, body) {
@@ -1411,11 +1411,27 @@
       return fetch(API + path, { method: method, cache: 'no-store', signal: ac ? ac.signal : undefined,
         headers: { 'Authorization': 'Bearer ' + cfg.token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
         body: body ? JSON.stringify(body) : undefined }).then(function (r) {
-        var limited = r.status === 429 || (r.status === 403 && (r.headers.get('retry-after') || r.headers.get('x-ratelimit-remaining') === '0'));
-        if (!limited && (r.status === 401 || r.status === 403)) { var e = new Error('auth'); e.auth = 1; e.status = r.status; throw e; }
+        var left = r.headers.get('x-ratelimit-remaining'), reset = r.headers.get('x-ratelimit-reset') * 1000, after = r.headers.get('retry-after');
+        if (method === 'PATCH' && left != null) { save('ncees.saves', { left: +left, reset: reset }); if (r.ok && left === '0') hold(method, reset); }
+        if (r.status === 429 || (r.status === 403 && (after || left === '0'))) return limited(method, after ? Date.now() + after * 1000 : reset);
+        if (r.status === 403) return r.text().then(function (x) { if (/rate limit/i.test(x)) return limited(method, 0); var e = new Error('auth'); e.auth = 1; e.status = 403; throw e; });
+        if (r.status === 401) { var e = new Error('auth'); e.auth = 1; e.status = 401; throw e; }
         if (!r.ok) { var e2 = new Error('http ' + r.status); e2.status = r.status; throw e2; }
         return r.status === 204 ? null : r.json();
       }).finally(function () { clearTimeout(to); });
+    }
+    // GitHub takes 100 saves of a gist an hour from one account, all devices together. 'ncees.saves' = what GitHub said is left, and when the hour ends.
+    // The first saves go out at once; after that they are spread over the rest of the hour, and the last ones are kept for leaving the page or finishing.
+    function hold(method, until) {   // no more now: wait for the new hour, but look again every 5 minutes in case the clock of this device is wrong
+      var now = Date.now(), ms = until > now ? Math.min(3e5, until - now + 2000) : 6e4;
+      if (method === 'PATCH') noSave = performance.now() + ms; else noRead = performance.now() + ms;
+      cfg.until = until > now ? until : now + ms;
+    }
+    function limited(method, until) { hold(method, until); var e = new Error('limit'); e.limit = 1; throw e; }
+    function gap() {   // the shortest time between two saves now
+      var s = load('ncees.saves', {}), rest = s.reset - Date.now();
+      if (!(rest > 0) || s.left > 60) return 8000;
+      return Math.min(3e5, Math.max(8000, Math.min(rest, 36e5) / Math.max(1, s.left - 12)));
     }
     function sortKeys(o) { var r = {}; Object.keys(o).sort().forEach(function (k) { r[k] = o[k]; }); return r; }
     function used(a) { return (a && a.elapsed) || 0; }
@@ -1527,7 +1543,7 @@
     function use(form, id) {
       var m = load('ncees.more', {}), a = m[id], cur = load(attemptKey(form), null); if (!a) return;
       delete m[id]; if (cur && !cur.done && !blank(cur)) m[cur.id] = cur;
-      save('ncees.more', m); save(attemptKey(form), Object.assign({}, a, { act: actNow() })); soon(300);   // choosing it makes it the one used last
+      save('ncees.more', m); save(attemptKey(form), Object.assign({}, a, { act: actNow() })); send(300);   // choosing it makes it the one used last
     }
     // a new session is about to replace this device's unfinished one: with sync on, that one stays available in the list
     function keep(form) {
@@ -1536,7 +1552,7 @@
     }
     function drop(form, id) {
       var m = load('ncees.more', {}), gone = load('ncees.gone', {});
-      delete m[id]; gone[id] = Date.now(); save('ncees.more', m); save('ncees.gone', gone); soon(300);
+      delete m[id]; gone[id] = Date.now(); save('ncees.more', m); save('ncees.gone', gone); send(300);
     }
     var extra = [];   // other progress files of the same account (two devices connected at the same moment): read once, the oldest file is used from then on
     function findGist() {
@@ -1567,6 +1583,8 @@
       if (!on()) return Promise.resolve();
       if (!navigator.onLine) { state = 'err'; cfg.err = 'off'; saveCfg(); paint(); return Promise.resolve(); }
       if (busy) { again = true; return busy; }
+      if (performance.now() < noRead) return Promise.resolve();
+      var now = urgent; urgent = false;
       tried = performance.now();
       state = 'busy'; paint();
       var wasDirty = dirty; dirty = false;
@@ -1578,17 +1596,19 @@
         })
         .then(function (two) {
           var remote = merge(two[0], {}), m = merge(localDoc(), two[1]), changed = applyLocal(m), out = JSON.stringify(Object.assign({ updated: Date.now() }, m));
-          var still = !A || paused || document.hidden || performance.now() - lastPush > 60000;   // while a question is open its clock alone is sent once a minute
-          var push = clockless(remote) !== clockless(m) || (still && canon(remote) !== canon(m));
+          var since = performance.now() - lastPush, still = !A || paused || since > (document.hidden ? 18e4 : 6e5);   // the clock alone is sent when the exam is paused, else rarely
+          var want = clockless(remote) !== clockless(m) || (still && canon(remote) !== canon(m));
+          var wait = performance.now() < noSave, push = want && !wait && (now || since >= gap() - 500);
           openExam(m, changed);
           if (changed) { fresh = true; news = true; shown(); }
-          return (push ? req('PATCH', '/gists/' + cfg.gist, { files: (function () { var o = {}; o[FN] = { content: out }; return o; })() }) : Promise.resolve()).then(function () {
+          return (push ? req('PATCH', '/gists/' + cfg.gist, { files: (function () { var o = {}; o[FN] = { content: out }; return o; })() }).catch(function (e) { if (!e.limit) throw e; push = false; wait = true; }) : Promise.resolve()).then(function () {
             if (push) lastPush = performance.now();
-            cfg.last = Date.now(); cfg.err = ''; saveCfg(); state = 'ok';
+            if (want && !push) dirty = true; else cfg.last = Date.now();   // not sent yet: it goes out with one of the next checks
+            cfg.err = want && wait ? 'wait' : ''; saveCfg(); state = 'ok';
             save('ncees.syncwho', cfg.login || '');
           });
         })
-        .catch(function (e) { if (wasDirty) dirty = true; cfg.err = e.auth ? 'auth' : (navigator.onLine ? 'net' : 'off'); saveCfg(); state = 'err'; console.warn('sync', e); })
+        .catch(function (e) { if (wasDirty) dirty = true; if (e.limit) { cfg.err = 'wait'; saveCfg(); state = 'ok'; return; } cfg.err = e.auth ? 'auth' : (navigator.onLine ? 'net' : 'off'); saveCfg(); state = 'err'; console.warn('sync', e); })
         .then(function () { busy = null; paint(); var m = document.querySelector('.modal.sync'); if (m) syncModal(); if (again) { again = false; return run(); } });
       return busy;
     }
@@ -1627,9 +1647,10 @@
       e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t('sync.toast');
       document.body.appendChild(e); setTimeout(function () { e.remove(); }, 5000);
     }
+    function send(ms) { urgent = true; soon(ms); }   // paused, finished, left: do not wait for the next turn
     function soon(ms) { if (!on()) return; clearTimeout(soonT); soonT = setTimeout(function () { soonT = null; run(); }, ms == null ? 400 : ms); }
     // called at every save; a real action goes out within a few seconds
-    function changed(real) { if (!on()) return; dirty = true; if (real && !soonT) soon(Math.max(2000, 8000 - (performance.now() - lastPush))); }
+    function changed(real) { if (!on()) return; dirty = true; if (real && !soonT) soon(Math.max(3000, gap() - (performance.now() - lastPush))); }
     function cls() { return !on() ? '' : (state === 'err' ? ' linked-err' : ' linked') + (state === 'busy' ? ' busy' : ''); }
     function paint() {
       document.querySelectorAll('.sync-btn').forEach(function (b) { b.className = 'btn sm ghost sync-btn' + cls(); });
@@ -1655,7 +1676,7 @@
           '<p class="err" data-msg hidden></p><p class="muted small">' + t('sync.privacy') + '</p>' +
           '<div class="row end"><button class="btn" data-m="close">' + t('guide.close') + '</button><button class="btn primary" data-m="connect">' + t('sync.connect') + '</button></div>';
       } else {
-        var st = state === 'busy' ? t('sync.busy') : cfg.err === 'auth' ? '<span class="err">' + t('sync.errauth') + '</span>' : cfg.err ? '<span class="err">' + t(cfg.err === 'off' ? 'sync.erroff' : 'sync.errnet') + '</span>' : '';
+        var st = state === 'busy' ? t('sync.busy') : cfg.err === 'auth' ? '<span class="err">' + t('sync.errauth') + '</span>' : cfg.err === 'wait' ? t('sync.wait', { t: new Date(cfg.until).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }) : cfg.err ? '<span class="err">' + t(cfg.err === 'off' ? 'sync.erroff' : 'sync.errnet') + '</span>' : '';
         body = '<p>' + t('sync.conn', { u: esc(cfg.login || 'GitHub') }) + '</p><p>' + t('sync.last', { t: when(cfg.last) }) + '</p>' + (st ? '<p>' + st + '</p>' : '') + summary() +
           '<p class="muted small">' + t('sync.how') + '</p>' +
           (cfg.gist ? '<p class="small"><a href="https://gist.github.com/' + esc(cfg.login || '') + '/' + esc(cfg.gist) + '" target="_blank" rel="noopener">' + t('sync.view') + '</a></p>' : '') +
@@ -1664,7 +1685,7 @@
       modalRoot.innerHTML = '<div class="modal-bg"><div class="modal sync" role="dialog" aria-label="' + t('sync.title') + '"><h3>' + t('sync.title') + '</h3>' + body + '</div></div>';
       var q = function (s) { return modalRoot.querySelector(s); };
       q('[data-m=close]').onclick = closeModal;
-      if (q('[data-m=now]')) q('[data-m=now]').onclick = function () { run(); syncModal(); };
+      if (q('[data-m=now]')) q('[data-m=now]').onclick = function () { urgent = true; run(); syncModal(); };
       if (q('[data-m=off]')) q('[data-m=off]').onclick = function () { cfg = {}; saveCfg(); state = ''; paint(); syncModal(); };
       if (q('[data-m=connect]')) q('[data-m=connect]').onclick = function () {
         var tok = q('[data-tok]').value.trim(), msg = q('[data-msg]');
@@ -1688,11 +1709,11 @@
     window.addEventListener('focus', back); window.addEventListener('pageshow', back);
     document.addEventListener('visibilitychange', function () {
       if (!on()) return;
-      if (document.hidden) { if (dirty || (A && !A.done)) run(); } else back();
+      if (document.hidden) { if (dirty || (A && !A.done)) { urgent = true; run(); } } else back();
     });
     // while the page is on screen: look for news from the other devices, and send what changed here
     setInterval(function () { if (on() && !busy && cfg.err !== 'auth' && (!document.hidden || dirty) && performance.now() - tried > 12000) run(); }, 3000);
-    return { run: run, soon: soon, changed: changed, modal: syncModal, paint: paint, cls: cls, on: on, others: others, use: use, keep: keep, drop: drop, shown: shown, acted: acted, blank: blank };
+    return { run: run, soon: send, changed: changed, modal: syncModal, paint: paint, cls: cls, on: on, others: others, use: use, keep: keep, drop: drop, shown: shown, acted: acted, blank: blank };
   })();
   function syncBtn() {
     return '<button class="btn sm ghost sync-btn' + Sync.cls() + '" data-act="sync" title="' + t('sync.title') + '" aria-label="' + t('sync.title') + '">' + I('cloud') + '<span class="bt"> ' + t('sync.btn') + '</span></button>';
