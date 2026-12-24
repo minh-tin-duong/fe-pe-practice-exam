@@ -706,11 +706,8 @@
     return noLinks ? out : hbLinks(out);
   }
   // US units for readers who know SI: how the units change, the same numbers in SI, and a check in SI
-  function unitsHtml(u) {
-    if (!u) return '';
-    return '<div class="units"><h4>' + t('unit.title') + '</h4><h5>' + t('unit.conv') + '</h5><ol>' + u.conv.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
-      '<h5>' + t('unit.si') + '</h5><table class="utab"><tbody>' + u.si.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>=\u00A0' + r[2] + '</td></tr>'; }).join('') + '</tbody></table>' +
-      (u.check.length ? '<h5>' + t('unit.check') + '</h5><ul>' + u.check.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+  function unitsHtml(u) {   // the US unit changes this solution needs (÷27, ÷12, mph in the formula...)
+    return u && u.conv.length ? '<div class="units"><h4>' + t('unit.title') + '</h4><ul>' + u.conv.map(function (x) { return '<li>' + x.replace(/\((HB[ \u00A0]\d+)\)([.,:]?)/g, '<span class="eq">($1)$2</span>') + '</li>'; }).join('') + '</ul></div>' : '';
   }
   function explainHtml0(q, v) {
     var ty = qType(q), ans = isAnswered(q, v), ok = isCorrect(q, v, A && A.self && A.self[q.n]);

@@ -1351,28 +1351,10 @@ window.APP_TEXTS = {
   "zh": "答案"
  },
  "unit.title": {
-  "en": "US units, if you are used to SI",
-  "vi": "Đơn vị Mỹ, nếu bạn quen dùng SI",
-  "es": "Unidades de EE. UU., si está acostumbrado al SI",
-  "zh": "美制单位说明（适合习惯国际单位制的考生）"
- },
- "unit.conv": {
-  "en": "How the units change",
-  "vi": "Cách đổi đơn vị",
-  "es": "Cómo cambian las unidades",
-  "zh": "单位如何换算"
- },
- "unit.si": {
-  "en": "The numbers in SI",
-  "vi": "Các số liệu theo SI",
-  "es": "Los números en SI",
-  "zh": "用国际单位表示的数值"
- },
- "unit.check": {
-  "en": "Check in SI",
-  "vi": "Kiểm tra lại bằng SI",
-  "es": "Comprobación en SI",
-  "zh": "用国际单位验算"
+  "en": "Use the right US units",
+  "vi": "Dùng đúng đơn vị Mỹ",
+  "es": "Usa bien las unidades de EE. UU.",
+  "zh": "正确使用美制单位"
  },
  "exp.way1": {
   "en": "Way 1: the handbook method",
