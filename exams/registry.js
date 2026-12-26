@@ -16,6 +16,7 @@ window.NCEES = {
           sections: [55, 55],        // questions per section; a submitted section cannot be reopened
           examMinutes: 320,          // 5 h 20 min of exam time, shared by both sections
           breakMinutes: 25,          // optional scheduled break after section 1; extra break time comes off the exam clock
+          day: { nda: 2, tutorial: 8, total: 355 },   // minutes, NCEES Examinee Guide (May 2026)
           paceSeconds: 174,          // advisory 2.9 min per question (320 min / 110 questions = 2.91)
           target: 70                 // personal study target in percent (NCEES does not publish a cut score)
         },

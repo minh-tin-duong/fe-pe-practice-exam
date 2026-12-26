@@ -97,16 +97,16 @@ window.APP_TEXTS = {
   "zh": "无法加载此题库包。如果是您自行导入的题库包，请在考试页面重新导入。"
  },
  "home.title": {
-  "en": "Practice for the NCEES computer-based exams",
-  "vi": "Luyện thi các kỳ thi trên máy tính của NCEES",
-  "es": "Prepárese para los exámenes por computadora de NCEES",
-  "zh": "备考 NCEES 机考"
+  "en": "FE and PE practice exams",
+  "vi": "Luyện thi FE và PE",
+  "es": "Exámenes de práctica FE y PE",
+  "zh": "FE 与 PE 模拟考试"
  },
  "home.sub": {
-  "en": "Full mock exams in the NCEES CBT format, a practice mode that explains every question, and a searchable handbook pane.",
-  "vi": "Đề thi thử đầy đủ theo định dạng CBT của NCEES, chế độ luyện tập giải thích từng câu, và khung sổ tay có ô tìm kiếm.",
-  "es": "Simulacros completos con el formato CBT de NCEES, un modo de práctica que explica cada pregunta y un manual con buscador.",
-  "zh": "完整的 NCEES 机考格式模拟考试、逐题讲解的练习模式，以及可搜索的手册窗格。"
+  "en": "Full-length mock exams in the format of the NCEES computer-based test, with worked solutions and a searchable reference handbook.",
+  "vi": "Đề thi thử đủ độ dài theo định dạng bài thi trên máy tính của NCEES, có lời giải chi tiết và sổ tay tham khảo tìm kiếm được.",
+  "es": "Simulacros completos con el formato del examen por computadora de NCEES, con soluciones detalladas y un manual de referencia con buscador.",
+  "zh": "按 NCEES 机考形式设计的全长模拟考试，附详细解答和可搜索的参考手册。"
  },
  "home.available": {
   "en": "Available",
@@ -133,10 +133,10 @@ window.APP_TEXTS = {
   "zh": "知道了"
  },
  "onb.1": {
-  "en": "Choose your exam below (FE Civil is ready now; more FE and PE exams are coming).",
-  "vi": "Chọn kỳ thi bên dưới (FE Civil đã sẵn sàng; các kỳ thi FE và PE khác sắp có).",
-  "es": "Elija su examen abajo (FE Civil ya está listo; vendrán más exámenes FE y PE).",
-  "zh": "在下方选择考试（FE Civil 已可用，更多 FE 和 PE 考试即将推出）。"
+  "en": "Open FE Civil. It is the exam that is ready now.",
+  "vi": "Mở FE Civil. Đây là kỳ thi đã sẵn sàng.",
+  "es": "Abra FE Civil. Es el examen que ya está listo.",
+  "zh": "打开 FE Civil，这是目前可用的考试。"
  },
  "onb.2": {
   "en": "Download the official reference handbook as a PDF. NCEES gives it free in your MyNCEES account (<a href=\"https://account.ncees.org/\" target=\"_blank\" rel=\"noopener\">account.ncees.org</a>).",
@@ -151,16 +151,10 @@ window.APP_TEXTS = {
   "zh": "在考试页面加载该 PDF 一次。它只保存在本机的浏览器中，绝不会上传。"
  },
  "onb.4": {
-  "en": "Practice mode: the 5:20 exam clock keeps running past zero and records your overtime instead of stopping you, each question has a 2.9-minute countdown, Hint and Explain help you learn, and you can pause and continue later.",
-  "vi": "Chế độ luyện tập: đồng hồ 5:20 vẫn chạy khi về 0 và ghi lại thời gian vượt thay vì dừng bài, mỗi câu có đồng hồ đếm ngược 2,9 phút, có Gợi ý và Giải thích để học, và bạn có thể tạm dừng rồi làm tiếp sau.",
-  "es": "Modo práctica: el reloj de 5:20 sigue corriendo después de cero y registra el tiempo extra en lugar de detenerlo, cada pregunta tiene una cuenta regresiva de 2,9 minutos, Pista y Explicar le ayudan a aprender, y puede pausar y continuar más tarde.",
-  "zh": "练习模式：5:20 的考试计时归零后继续运行并记录超时，而不会中止练习；每题有 2.9 分钟倒计时，提示和讲解帮助学习，并可暂停后继续。"
- },
- "onb.5": {
-  "en": "Test mode: the same as the real CBT, with two sections, a review screen, an optional break, the exam clock and the handbook. Your results and progress are saved in this browser, and you can sync them to your other devices (Sync at the top).",
-  "vi": "Chế độ thi: giống bài thi CBT thật, gồm hai phần, màn hình xem lại, giờ nghỉ tùy chọn, đồng hồ thi và sổ tay. Kết quả và tiến độ được lưu trong trình duyệt này, và bạn có thể đồng bộ sang thiết bị khác (nút Đồng bộ ở đầu trang).",
-  "es": "Modo examen: igual que el CBT real, con dos secciones, pantalla de revisión, descanso opcional, reloj del examen y el manual. Sus resultados y progreso se guardan en este navegador y puede sincronizarlos con sus otros dispositivos (Sincronizar, arriba).",
-  "zh": "考试模式：与真实机考相同，两个部分、复查界面、可选休息、考试计时和手册。成绩和进度保存在此浏览器中，也可以同步到你的其他设备（页面顶部的“同步”）。"
+  "en": "Learn in Practice mode, then rehearse exam day in Test mode. Your results stay in this browser, and Sync at the top copies them to your other devices.",
+  "vi": "Học ở Chế độ luyện tập, rồi tập dượt ngày thi ở Chế độ thi. Kết quả được lưu trong trình duyệt này, và nút Đồng bộ ở đầu trang chép sang các thiết bị khác của bạn.",
+  "es": "Aprenda en Modo práctica y luego ensaye el día del examen en Modo examen. Sus resultados quedan en este navegador y Sincronizar, arriba, los copia a sus otros dispositivos.",
+  "zh": "先用练习模式学习，再用考试模式演练考试当天。成绩保存在此浏览器中，页面顶部的“同步”可将其复制到你的其他设备。"
  },
  "onb.6": {
   "en": "This app has no on-screen calculator. The real CBT offers an on-screen TI-30XS, but you can bring your own NCEES-approved calculator. Keystrokes in the solutions use the TI-36X Pro as an example.",
@@ -409,10 +403,10 @@ window.APP_TEXTS = {
   "zh": "此题库有问题：{list}。未导入任何内容。"
  },
  "form.official": {
-  "en": "Your own copy of the official NCEES FE Civil Practice Exam, loaded from a pack file (.json). NCEES sells it, so the app cannot include it; the pack stays in this browser and is never uploaded.",
-  "vi": "Bản đề luyện tập chính thức FE Civil của NCEES do bạn sở hữu, tải từ tệp gói (.json). NCEES bán đề này nên ứng dụng không thể kèm sẵn; gói chỉ nằm trong trình duyệt này và không bao giờ được tải lên.",
-  "es": "Su propia copia del examen de práctica oficial FE Civil de NCEES, cargada desde un archivo de paquete (.json). NCEES lo vende, por eso la aplicación no puede incluirlo; el paquete queda en este navegador y nunca se sube.",
-  "zh": "您自己的 NCEES FE Civil 官方练习题副本，从题库文件（.json）载入。NCEES 出售该练习题，因此本应用无法内置；题库只保存在此浏览器中，绝不会上传。"
+  "en": "Your own copy of the NCEES practice exam. NCEES sells it, so the app cannot include it. It stays in this browser and is never uploaded.",
+  "vi": "Bản đề luyện tập NCEES của riêng bạn. NCEES bán đề này nên ứng dụng không thể kèm sẵn. Đề chỉ nằm trong trình duyệt này và không bao giờ được tải lên.",
+  "es": "Su propia copia del examen de práctica de NCEES. NCEES lo vende, así que la aplicación no puede incluirlo. Queda en este navegador y nunca se sube.",
+  "zh": "你自己的 NCEES 练习考试。该考试由 NCEES 出售，本应用无法附带。题库只保存在此浏览器中，不会上传。"
  },
  "foot.disc": {
   "en": "A free, personal, non-commercial tool made to help candidates test themselves. Not affiliated with or endorsed by NCEES; NCEES, FE and PE are trademarks of NCEES. The built-in questions are original practice items written from publicly available references, not NCEES exam questions, and they may contain errors. You use this tool at your own responsibility: check everything against official NCEES materials.",
@@ -493,10 +487,10 @@ window.APP_TEXTS = {
   "zh": "检查中…"
  },
  "form.mock1": {
-  "en": "110 original questions in the NCEES specification proportions, each with a hint, a step-by-step solution, calculator keystrokes and why each wrong option is wrong.",
-  "vi": "110 câu hỏi tự soạn theo tỉ lệ đề cương NCEES, mỗi câu có gợi ý, lời giải từng bước, phím bấm máy tính và lý do vì sao các đáp án khác sai.",
-  "es": "110 preguntas originales en las proporciones de la especificación NCEES, cada una con pista, solución paso a paso, teclas de calculadora y por qué cada opción incorrecta es incorrecta.",
-  "zh": "110 道原创题，按 NCEES 考纲比例分布，每题附提示、分步解答、计算器按键，以及每个错误选项为何错误。"
+  "en": "110 original questions in the proportions of the NCEES specification, each with a hint and a worked solution.",
+  "vi": "110 câu hỏi tự soạn theo tỉ lệ đề cương NCEES, mỗi câu có gợi ý và lời giải chi tiết.",
+  "es": "110 preguntas originales en las proporciones de la especificación de NCEES, cada una con pista y solución detallada.",
+  "zh": "110 道原创题，按 NCEES 考纲比例编排，每题附提示和详细解答。"
  },
  "form.mock2": {
   "en": "Your own exam pack. Import a private pack file (.json) from your computer; it stays in this browser and is never uploaded.",
@@ -505,16 +499,16 @@ window.APP_TEXTS = {
   "zh": "您自己的题库包。从电脑导入私有题库文件（.json），它只保存在此浏览器中，绝不会上传。"
  },
  "form.mock3": {
-  "en": "110 new original questions in the NCEES specification proportions, each with a hint, a step-by-step solution, calculator keystrokes where there is a calculation, and why each wrong option is wrong.",
-  "vi": "110 câu hỏi tự soạn mới theo tỉ lệ đề cương NCEES, mỗi câu có gợi ý, lời giải từng bước, phím bấm máy tính cho các bước tính, và lý do vì sao các đáp án khác sai.",
-  "es": "110 nuevas preguntas originales en las proporciones de la especificación NCEES, cada una con pista, solución paso a paso, teclas de calculadora cuando hay cálculo y por qué cada opción incorrecta es incorrecta.",
-  "zh": "110 道全新原创题，按 NCEES 考纲比例分布，每题附提示、分步解答、需计算时的计算器按键，以及每个错误选项为何错误。"
+  "en": "110 different original questions in the same proportions, each with a hint and a worked solution.",
+  "vi": "110 câu hỏi tự soạn khác theo cùng tỉ lệ, mỗi câu có gợi ý và lời giải chi tiết.",
+  "es": "Otras 110 preguntas originales en las mismas proporciones, cada una con pista y solución detallada.",
+  "zh": "另外 110 道原创题，比例相同，每题附提示和详细解答。"
  },
  "imp.need": {
-  "en": "Import the pack file ({file}) once.",
-  "vi": "Nhập tệp gói ({file}) một lần.",
-  "es": "Importe el archivo del paquete ({file}) una vez.",
-  "zh": "导入题库文件（{file}）一次即可。"
+  "en": "Import your pack file (.ncees-pack.json) once.",
+  "vi": "Nhập tệp gói của bạn (.ncees-pack.json) một lần.",
+  "es": "Importe su archivo de paquete (.ncees-pack.json) una vez.",
+  "zh": "导入你的题库文件（.ncees-pack.json）一次即可。"
  },
  "imp.choose": {
   "en": "Import pack…",
@@ -737,12 +731,6 @@ window.APP_TEXTS = {
   "vi": "{form}: chế độ luyện tập",
   "es": "{form}: modo práctica",
   "zh": "{form}：练习模式"
- },
- "setup.sub": {
-  "en": "The 5:20 exam clock (scaled to the questions you choose) never stops you: past zero it records your overtime. Each question shows a 2.9-minute countdown so you learn the pace, and your time on every question is recorded. Hint points you to the right handbook page; Explain shows the full solution; you can still change your answer, and the answer you had before opening Explain is the one scored. Pause any time and continue later.",
-  "vi": "Đồng hồ thi 5:20 (tính theo số câu bạn chọn) không bao giờ dừng bài: khi về 0 sẽ ghi lại thời gian vượt. Mỗi câu có đồng hồ đếm ngược 2,9 phút để bạn quen nhịp độ, và thời gian từng câu được ghi lại. Gợi ý chỉ đến trang sổ tay cần mở; Giải thích hiện lời giải đầy đủ; bạn vẫn đổi được đáp án, và đáp án trước khi mở Giải thích là đáp án được chấm. Có thể tạm dừng bất cứ lúc nào và làm tiếp sau.",
-  "es": "El reloj de 5:20 (ajustado a las preguntas elegidas) nunca lo detiene: pasado cero registra el tiempo extra. Cada pregunta muestra una cuenta regresiva de 2,9 minutos para aprender el ritmo, y se registra su tiempo en cada una. Pista le lleva a la página correcta del manual; Explicar muestra la solución completa; aún puede cambiar su respuesta, y se califica la que tenía antes de abrir Explicar. Pause cuando quiera y continúe después.",
-  "zh": "5:20 考试计时（按所选题量折算）不会中止练习：归零后记录超时。每题显示 2.9 分钟倒计时，帮助您熟悉节奏，并记录每题用时。提示指向手册中的正确页面；讲解显示完整解答；之后仍可更改答案，计分采用打开讲解前的答案。可随时暂停，稍后继续。"
  },
  "setup.which": {
   "en": "Questions",
@@ -1753,10 +1741,10 @@ window.APP_TEXTS = {
   "zh": "暂无记录。这里将显示准备度、薄弱领域和下一步建议。"
  },
  "prog.line": {
-  "en": "{n} attempts so far · latest test {last}",
-  "vi": "Đã làm {n} lần · bài thi gần nhất {last}",
-  "es": "{n} intentos · último examen {last}",
-  "zh": "已作答 {n} 次 · 最近考试 {last}"
+  "en": "Finished sessions: {n} · Latest test: {last}",
+  "vi": "Số buổi đã hoàn thành: {n} · Bài thi gần nhất: {last}",
+  "es": "Sesiones terminadas: {n} · Último examen: {last}",
+  "zh": "已完成：{n} 次 · 最近考试：{last}"
  },
  "prog.ready": {
   "en": "Estimated readiness",
@@ -2341,10 +2329,10 @@ window.APP_TEXTS = {
   "zh": "这看起来不是 GitHub 令牌。请粘贴完整令牌，它以 ghp_ 开头。"
  },
  "sync.other": {
-  "en": "Also unfinished, from another device:",
-  "vi": "Bài làm dở khác, từ thiết bị khác:",
-  "es": "También sin terminar, de otro dispositivo:",
-  "zh": "另一台设备上还有未完成的："
+  "en": "Also unfinished:",
+  "vi": "Bài làm dở khác:",
+  "es": "También sin terminar:",
+  "zh": "另有未完成："
  },
  "sync.lastused": {
   "en": "Last used {t}",
@@ -2405,5 +2393,257 @@ window.APP_TEXTS = {
   "vi": "Bấm Đồng bộ ở đầu trang và làm theo ba bước. Dùng cùng một token GitHub trên máy tính và điện thoại. Chỉ kết quả và tiến độ được đồng bộ, không bao giờ có sổ tay hay đề thi chính thức.",
   "es": "Pulse Sincronizar en la parte superior y siga los tres pasos. Use el mismo token de GitHub en su computadora y su teléfono. Solo se sincronizan sus resultados y su progreso, nunca el manual ni el examen oficial.",
   "zh": "点击页面顶部的“同步”，按三个步骤操作。在电脑和手机上使用同一个 GitHub 令牌。只同步成绩和进度，绝不同步手册或官方考试。"
+ },
+ "home.open": {
+  "en": "Open {exam}",
+  "vi": "Mở {exam}",
+  "es": "Abrir {exam}",
+  "zh": "打开 {exam}"
+ },
+ "home.nopack": {
+  "en": "No {fam} exam is available yet. Planned:",
+  "vi": "Chưa có đề {fam} nào. Dự kiến:",
+  "es": "Todavía no hay exámenes {fam}. Previstos:",
+  "zh": "暂无 {fam} 考试。计划推出："
+ },
+ "dur.h": {
+  "en": "{n} h",
+  "vi": "{n} giờ",
+  "es": "{n} h",
+  "zh": "{n} 小时"
+ },
+ "dur.m": {
+  "en": "{n} min",
+  "vi": "{n} phút",
+  "es": "{n} min",
+  "zh": "{n} 分钟"
+ },
+ "modes.p": {
+  "en": "Learn while you answer",
+  "vi": "Vừa làm vừa học",
+  "es": "Aprenda mientras responde",
+  "zh": "边答边学"
+ },
+ "modes.p1": {
+  "en": "Hint and Explain on every question",
+  "vi": "Gợi ý và Giải thích cho mọi câu",
+  "es": "Pista y Explicar en cada pregunta",
+  "zh": "每题都有提示和讲解"
+ },
+ "modes.p2": {
+  "en": "All questions, chosen topics, or only the ones you missed",
+  "vi": "Tất cả câu hỏi, lĩnh vực tự chọn, hoặc chỉ các câu đã sai",
+  "es": "Todas las preguntas, los temas que elija o solo las falladas",
+  "zh": "全部题目、自选领域，或只练答错的题"
+ },
+ "modes.p3": {
+  "en": "Pause any time and continue later",
+  "vi": "Tạm dừng bất cứ lúc nào và làm tiếp sau",
+  "es": "Pause cuando quiera y continúe después",
+  "zh": "随时暂停，稍后继续"
+ },
+ "modes.p4": {
+  "en": "The clocks show your pace and never stop you",
+  "vi": "Đồng hồ cho biết nhịp độ và không bao giờ dừng bài",
+  "es": "Los relojes muestran su ritmo y nunca lo detienen",
+  "zh": "计时只显示节奏，不会中止练习"
+ },
+ "modes.t": {
+  "en": "Rehearse the real exam",
+  "vi": "Tập dượt như thi thật",
+  "es": "Ensaye el examen real",
+  "zh": "按真实考试演练"
+ },
+ "modes.t1": {
+  "en": "{s} sections of {per} questions, one {time} clock, no pause",
+  "vi": "{s} phần, mỗi phần {per} câu, một đồng hồ {time}, không tạm dừng",
+  "es": "{s} secciones de {per} preguntas, un solo reloj de {time}, sin pausa",
+  "zh": "{s} 部分，每部分 {per} 题，共用 {time} 计时，不能暂停"
+ },
+ "modes.t2": {
+  "en": "A submitted section cannot be reopened",
+  "vi": "Phần đã nộp không thể mở lại",
+  "es": "Una sección enviada no se puede volver a abrir",
+  "zh": "已提交的部分不能重新打开"
+ },
+ "modes.t3": {
+  "en": "Optional {brk}-minute break between the sections",
+  "vi": "Giờ nghỉ tùy chọn {brk} phút giữa hai phần",
+  "es": "Descanso opcional de {brk} minutos entre las secciones",
+  "zh": "两部分之间可休息 {brk} 分钟"
+ },
+ "modes.t4": {
+  "en": "Handbook only. Score and solutions come at the end",
+  "vi": "Chỉ có sổ tay. Điểm và lời giải hiện ở cuối bài",
+  "es": "Solo el manual. La nota y las soluciones llegan al final",
+  "zh": "只能使用手册，成绩和解答在结束后显示"
+ },
+ "form.last": {
+  "en": "Last result:",
+  "vi": "Kết quả gần nhất:",
+  "es": "Último resultado:",
+  "zh": "最近成绩："
+ },
+ "form.none": {
+  "en": "Not finished yet",
+  "vi": "Chưa hoàn thành lần nào",
+  "es": "Aún sin terminar",
+  "zh": "尚未完成过"
+ },
+ "setup.p1": {
+  "en": "points you to the method and the handbook page, without the answer.",
+  "vi": "chỉ cho bạn phương pháp và trang sổ tay, không cho đáp án.",
+  "es": "le indica el método y la página del manual, sin dar la respuesta.",
+  "zh": "指出方法和手册页码，不给出答案。"
+ },
+ "setup.p2": {
+  "en": "shows the answer and the full solution. The answer you had before you opened it is the one scored.",
+  "vi": "hiện đáp án và lời giải đầy đủ. Đáp án bạn chọn trước khi mở là đáp án được chấm.",
+  "es": "muestra la respuesta y la solución completa. Se califica la respuesta que tenía antes de abrirlo.",
+  "zh": "显示答案和完整解答。以打开前所选的答案计分。"
+ },
+ "setup.clocks": {
+  "en": "Clocks",
+  "vi": "Đồng hồ",
+  "es": "Relojes",
+  "zh": "计时"
+ },
+ "setup.p3": {
+  "en": "show your pace, {pace} minutes per question. Past zero they count your overtime; they never stop you.",
+  "vi": "cho biết nhịp độ, {pace} phút mỗi câu. Quá 0 thì đếm thời gian vượt; không bao giờ dừng bài.",
+  "es": "muestran su ritmo, {pace} minutos por pregunta. Pasado cero cuentan el tiempo extra; nunca lo detienen.",
+  "zh": "显示节奏，每题 {pace} 分钟。归零后计入超时，不会中止练习。"
+ },
+ "setup.p4": {
+  "en": "stops the clocks and saves your place, so you can continue later.",
+  "vi": "dừng đồng hồ và lưu vị trí để bạn làm tiếp sau.",
+  "es": "detiene los relojes y guarda su lugar para continuar después.",
+  "zh": "停止计时并保存进度，方便稍后继续。"
+ },
+ "setup.sum": {
+  "en": "{n} questions, about {t} at exam pace",
+  "vi": "{n} câu, khoảng {t} theo nhịp thi",
+  "es": "{n} preguntas, unos {t} al ritmo del examen",
+  "zh": "{n} 题，按考试节奏约 {t}"
+ },
+ "day.title": {
+  "en": "Exam day at the test center",
+  "vi": "Ngày thi tại trung tâm khảo thí",
+  "es": "El día del examen en el centro",
+  "zh": "考试当天流程"
+ },
+ "day.part": {
+  "en": "Part",
+  "vi": "Phần",
+  "es": "Parte",
+  "zh": "环节"
+ },
+ "day.real": {
+  "en": "Real exam",
+  "vi": "Thi thật",
+  "es": "Examen real",
+  "zh": "真实考试"
+ },
+ "day.here": {
+  "en": "In this app",
+  "vi": "Trong ứng dụng",
+  "es": "En esta aplicación",
+  "zh": "本应用"
+ },
+ "day.nda": {
+  "en": "Nondisclosure agreement",
+  "vi": "Thỏa thuận không tiết lộ",
+  "es": "Acuerdo de confidencialidad",
+  "zh": "保密协议"
+ },
+ "day.tut": {
+  "en": "Tutorial",
+  "vi": "Hướng dẫn làm bài",
+  "es": "Tutorial",
+  "zh": "操作教程"
+ },
+ "day.exam": {
+  "en": "Exam: {n} questions in {s} sections ({per})",
+  "vi": "Bài thi: {n} câu trong {s} phần ({per})",
+  "es": "Examen: {n} preguntas en {s} secciones ({per})",
+  "zh": "考试：{n} 题，分 {s} 部分（{per}）"
+ },
+ "day.brk": {
+  "en": "Scheduled break after section 1 (optional)",
+  "vi": "Giờ nghỉ sau phần 1 (tùy chọn)",
+  "es": "Descanso programado tras la sección 1 (opcional)",
+  "zh": "第 1 部分后的休息（可选）"
+ },
+ "day.total": {
+  "en": "Whole appointment",
+  "vi": "Toàn bộ buổi thi",
+  "es": "Cita completa",
+  "zh": "整个考试预约"
+ },
+ "day.no": {
+  "en": "Not included",
+  "vi": "Không có",
+  "es": "No incluido",
+  "zh": "不包含"
+ },
+ "day.thispage": {
+  "en": "This page",
+  "vi": "Trang này",
+  "es": "Esta página",
+  "zh": "本页面"
+ },
+ "day.same": {
+  "en": "The same",
+  "vi": "Giống hệt",
+  "es": "Igual",
+  "zh": "相同"
+ },
+ "intro.rules": {
+  "en": "Rules",
+  "vi": "Quy định",
+  "es": "Reglas",
+  "zh": "规则"
+ },
+ "intro.l8": {
+  "en": "A wrong answer has no penalty and an empty one earns nothing, so answer every question. If time runs out, the answers you marked are still scored.",
+  "vi": "Trả lời sai không bị trừ điểm, bỏ trống thì không có điểm, nên hãy trả lời mọi câu. Nếu hết giờ, các câu bạn đã chọn vẫn được chấm.",
+  "es": "Una respuesta incorrecta no resta puntos y una vacía no suma, así que responda todas. Si se acaba el tiempo, se califican las respuestas que marcó.",
+  "zh": "答错不扣分，留空不得分，所以每题都要作答。时间用完时，已选的答案仍会计分。"
+ },
+ "intro.l9": {
+  "en": "There is no pause. If you step away, the clock keeps running, as in an unscheduled break at the test center.",
+  "vi": "Không có tạm dừng. Nếu bạn rời máy, đồng hồ vẫn chạy, giống giờ nghỉ ngoài lịch tại trung tâm khảo thí.",
+  "es": "No hay pausa. Si se aleja, el reloj sigue corriendo, como en un descanso no programado en el centro.",
+  "zh": "没有暂停。离开座位时计时继续，与考场的计划外休息相同。"
+ },
+ "intro.l10": {
+  "en": "If this page closes, your test is saved and opens again where you stopped. To leave it for later, use Save and exit on the review screen.",
+  "vi": "Nếu trang này bị đóng, bài thi vẫn được lưu và mở lại đúng chỗ bạn dừng. Muốn để làm sau, hãy dùng Lưu và thoát ở màn hình xem lại.",
+  "es": "Si esta página se cierra, su examen queda guardado y se abre de nuevo donde lo dejó. Para dejarlo para después, use Guardar y salir en la pantalla de revisión.",
+  "zh": "如果页面关闭，考试会自动保存，再次打开时回到原处。想留到以后，请在复查界面点击“保存并退出”。"
+ },
+ "exit.body": {
+  "en": "Your answers and the remaining time are saved, and you can continue from the exam page. The real exam cannot be stopped like this.",
+  "vi": "Câu trả lời và thời gian còn lại được lưu, và bạn có thể làm tiếp từ trang kỳ thi. Kỳ thi thật không thể dừng như thế này.",
+  "es": "Se guardan sus respuestas y el tiempo restante, y puede continuar desde la página del examen. El examen real no se puede detener así.",
+  "zh": "答案和剩余时间会保存，可从考试页面继续。真实考试不能这样中断。"
+ },
+ "rev.chosen": {
+  "en": "{n} questions in this practice",
+  "vi": "{n} câu trong buổi luyện tập này",
+  "es": "{n} preguntas en esta práctica",
+  "zh": "本次练习共 {n} 题"
+ },
+ "res.f.skipped": {
+  "en": "Skipped ({n})",
+  "vi": "Bỏ qua ({n})",
+  "es": "Omitidas ({n})",
+  "zh": "跳过（{n}）"
+ },
+ "res.real": {
+  "en": "The real exam reports only pass or fail, usually 7 to 10 days later.",
+  "vi": "Kỳ thi thật chỉ báo đậu hoặc rớt, thường sau 7 đến 10 ngày.",
+  "es": "El examen real solo informa aprobado o no aprobado, normalmente de 7 a 10 días después.",
+  "zh": "真实考试只公布通过或未通过，通常在 7 至 10 天后。"
  }
 };

@@ -9,7 +9,7 @@
   var COUNTER = '';
   if (COUNTER) { var gc = document.createElement('script'); gc.async = true; gc.src = 'https://gc.zgo.at/count.js'; gc.dataset.goatcounter = COUNTER; document.head.appendChild(gc); }
   function countEvent(name) { try { if (COUNTER && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} }
-  var ICONS = {"help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4\"/>", "book": "<path d=\"M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z\"/>", "bulb": "<path d=\"M9 18h6M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "star": "<path d=\"M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/>", "flag": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4\"/>", "flagf": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4z\" fill=\"currentColor\"/>", "pause": "<path d=\"M9 5v14M15 5v14\"/>", "alert": "<path d=\"M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/>", "cloud": "<path d=\"M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.4 11 4 4 0 0 1 17.5 19z\"/>", "minus": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M8 12h8\"/>"};
+  var ICONS = {"clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "check": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4\"/>", "book": "<path d=\"M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z\"/>", "bulb": "<path d=\"M9 18h6M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "star": "<path d=\"M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/>", "flag": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4\"/>", "flagf": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4z\" fill=\"currentColor\"/>", "pause": "<path d=\"M9 5v14M15 5v14\"/>", "alert": "<path d=\"M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/>", "cloud": "<path d=\"M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.4 11 4 4 0 0 1 17.5 19z\"/>", "minus": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M8 12h8\"/>"};
   function I(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[n] + '</svg>'; }
   var ASSET_V = ((document.currentScript && document.currentScript.src.match(/[?&]v=([^&]+)/)) || [0, '1'])[1];
   var app = document.getElementById('app'), modalRoot = document.getElementById('modal-root');
@@ -290,21 +290,32 @@
       (settings.theme === 'dark' ? I('sun') + '<span class="bt"> ' + t('ui.light') + '</span>' : I('moon') + '<span class="bt"> ' + t('ui.dark') + '</span>') + '</button></span>';
   }
 
+  // minutes as "5 h 20 min"
+  function dur(m) { var h = Math.floor(m / 60), r = Math.round(m % 60); return (h ? t('dur.h', { n: h }) : '') + (h && r ? ' ' : '') + (r || !h ? t('dur.m', { n: r }) : ''); }
+  function rulesLine(r) { return t('exam.rules', { n: r.sections.reduce(function (a, b) { return a + b; }, 0), s: r.sections.length, per: r.sections[0], time: dur(r.examMinutes), brk: r.breakMinutes }); }
+
   // ------------------------------------------------------------------ home: exam families
   function vHome() {
     var fams = R.families.map(function (f) {
-      var exams = f.exams.map(function (e) {
-        return e.ready
-          ? '<button class="exam-tile ready" data-act="exam" data-id="' + e.id + '"><b>' + f.name + ' ' + esc(e.name) + '</b><span class="tag ok">' + t('home.available') + '</span></button>'
-          : '<div class="exam-tile soon"><b>' + f.name + ' ' + esc(e.name) + '</b><span class="tag">' + t('home.soon') + '</span></div>';
+      var ready = f.exams.filter(function (e) { return e.ready; }).map(function (e) {
+        return '<div class="card exam-main"><div class="em-text"><h3>' + f.name + ' ' + esc(e.name) + ' <span class="tag ok">' + t('home.available') + '</span></h3>' +
+          '<p>' + rulesLine(e.rules) + '</p><p class="muted small">' + progLine(e) + '</p></div>' +
+          '<button class="btn primary lg" data-act="exam" data-id="' + e.id + '">' + t('home.open', { exam: f.name + ' ' + esc(e.name) }) + '</button>' +
+          e.forms.map(function (fm) {
+            var a = load(attemptKey(fm.id), null); if (!a || a.done) return '';
+            return '<div class="resume"><span><b>' + esc(fm.label) + '</b> ' + t(a.mode === 'test' ? 'mode.test' : 'mode.practice') + ' ' + t('exam.inprogD', { a: Object.keys(a.ans).length, b: a.order.length, t: fmt(a.elapsed, true) }) + '</span>' +
+              '<button class="btn sm primary" data-act="resume" data-id="' + fm.id + '">' + t('exam.resume') + '</button></div>';
+          }).join('') + '</div>';
       }).join('');
-      return '<section class="family"><div class="family-h"><h2>' + f.name + '</h2><span class="muted">' + (TX['fam.' + f.id] ? t('fam.' + f.id) : esc(f.full)) + '</span></div><div class="exam-grid">' + exams + '</div></section>';
+      var soon = f.exams.filter(function (e) { return !e.ready; });
+      return '<section class="family"><div class="family-h"><h2>' + f.name + '</h2><span class="muted">' + (TX['fam.' + f.id] ? t('fam.' + f.id) : esc(f.full)) + '</span></div>' + ready +
+        (soon.length ? '<div class="soon"><b>' + t(ready ? 'home.soon' : 'home.nopack', { fam: f.name }) + '</b><ul>' + soon.map(function (e) { return '<li>' + esc(e.name) + '</li>'; }).join('') + '</ul></div>' : '') + '</section>';
     }).join('');
     var onb = settings.onb ? '' : '<div class="card onb"><div class="row between"><h3>' + t('onb.title') + '</h3><button class="btn sm ghost" data-act="onbclose">' + t('onb.close') + '</button></div><ol>' +
-      '<li>' + t('onb.1') + '</li><li>' + t('onb.2') + '</li><li>' + t('onb.3') + '</li><li>' + t('onb.4') + '</li><li>' + t('onb.5') + '</li><li>' + t('onb.6') + '</li></ol><button class="btn primary" data-act="guide">' + I('help') + ' ' + t('guide.open') + '</button></div>';
+      '<li>' + t('onb.1') + '</li><li>' + t('onb.2') + '</li><li>' + t('onb.3') + '</li><li>' + t('onb.4') + '</li></ol><button class="btn" data-act="guide">' + I('help') + ' ' + t('guide.open') + '</button></div>';
     app.innerHTML = topbar() + '<main class="wrap">' +
-      '<div class="hero"><h1>' + t('home.title') + '</h1><p class="muted">' + t('home.sub') + '</p></div>' + onb +
-      '<div class="notice small"><b>' + t('notice.title') + '</b> ' + t('notice.purpose') + ' ' + t('notice.disc') + '</div>' + starBanner() + fams + footer() + '</main>';
+      '<div class="hero"><h1>' + t('home.title') + '</h1><p class="muted">' + t('home.sub') + '</p></div>' + onb + fams +
+      '<div class="notice small"><b>' + t('notice.title') + '</b> ' + t('notice.purpose') + ' ' + t('notice.disc') + '</div>' + starBanner() + footer() + '</main>';
     if (!settings.guide) setTimeout(guideModal, 50);
   }
 
@@ -333,8 +344,8 @@
       var local = '';
       if (f.local) local = '<div class="localpack" data-local="' + f.id + '"><span class="muted">' + t('exam.checking') + '</span></div>';
       var btns = f.ready
-        ? '<div class="row"><button class="btn" data-act="setup" data-id="' + f.id + '">' + t('exam.practice') + '</button>' +
-          '<button class="btn primary" data-act="intro" data-id="' + f.id + '">' + t('exam.test') + '</button></div>'
+        ? lastLine(hist, f.id) + '<div class="row two"><button class="btn mode-p" data-act="setup" data-id="' + f.id + '">' + I('bulb') + ' ' + t('exam.practice') + '</button>' +
+          '<button class="btn primary" data-act="intro" data-id="' + f.id + '">' + I('clock') + ' ' + t('exam.test') + '</button></div>'
         : '<div class="row"><span class="tag">' + t('home.soon') + '</span></div>';
       return '<div class="card form-card"><div class="form-h"><h3>' + esc(f.label) + '</h3></div><p>' + t('form.' + f.desc) + '</p>' + local + resume + btns + '</div>';
     }).join('');
@@ -342,12 +353,11 @@
     app.innerHTML = topbar() + '<main class="wrap">' +
       '<button class="link back" data-act="home">&larr; ' + t('ui.allexams') + '</button>' +
       '<div class="hero"><h1>' + fx.fam.name + ' ' + esc(ex.name) + '</h1><p class="muted">' +
-      t('exam.rules', { n: r.sections.reduce(function (a, b) { return a + b; }, 0), s: r.sections.length, per: r.sections[0], time: fmt(r.examMinutes * 60, true).replace(/:00$/, ''), brk: r.breakMinutes }) + '</p></div>' +
+      rulesLine(r) + '</p></div>' + modesHtml(r) + '<div class="forms">' + forms + '</div>' +
       '<div class="card prog-teaser"><div class="row between"><div><h3>' + t('prog.title') + '</h3><p class="muted" id="progline">' + progLine(ex) + '</p></div><button class="btn primary" data-act="progress" data-id="' + ex.id + '">' + t('prog.open') + '</button></div></div>' +
-      '<div class="forms">' + forms + '</div>' +
       '<div class="card"><div class="row between"><h3>' + t('hb.title') + '</h3><button class="btn sm ghost" data-act="guide">' + I('help') + ' ' + t('guide.btn') + '</button></div><div id="hbstatus" class="muted">' + t('exam.checking') + '</div></div>' +
       '<div class="card"><div class="row between"><h3>' + t('hist.title') + '</h3>' + (hist.length ? '<button class="btn sm ghost" data-act="history" data-id="' + ex.id + '">' + t('hist.all') + '</button>' : '') + '</div>' +
-      (rows ? '<table class="tbl hist"><thead><tr><th>' + t('hist.date') + '</th><th>' + t('hist.form') + '</th><th>' + t('hist.mode') + '</th><th>' + t('hist.score') + '</th><th>' + t('hist.time') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p class="muted">' + t('hist.none') + '</p>') +
+      (rows ? '<div class="tbl-wrap"><table class="tbl hist"><thead><tr><th>' + t('hist.date') + '</th><th>' + t('hist.form') + '</th><th>' + t('hist.mode') + '</th><th>' + t('hist.score') + '</th><th>' + t('hist.time') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<p class="muted">' + t('hist.none') + '</p>') +
       '</div>' + starBanner() + footer() + '</main>';
     // handbook status
     handbookModule().then(function (m) { return m.status(ex.handbook.key); }).then(function (s) {
@@ -373,6 +383,23 @@
       });
     });
   }
+  // what the two modes are for, side by side
+  function modesHtml(r) {
+    var v = { s: r.sections.length, per: r.sections[0], time: dur(r.examMinutes), brk: r.breakMinutes };
+    var col = function (k, ico, name) {
+      return '<section class="mode ' + k + '"><h3>' + I(ico) + ' ' + t(name) + '</h3><p class="mode-sub">' + t('modes.' + k) + '</p><ul>' +
+        [1, 2, 3, 4].map(function (i) { return '<li>' + I('check') + '<span>' + t('modes.' + k + i, v) + '</span></li>'; }).join('') + '</ul></section>';
+    };
+    return '<div class="card modes">' + col('p', 'bulb', 'exam.practice') + col('t', 'clock', 'exam.test') + '</div>';
+  }
+  // last finished result of one mock, by mode
+  function lastLine(hist, formId) {
+    var parts = ['test', 'practice'].map(function (m) {
+      var h = hist.filter(function (x) { return x.form === formId && x.mode === m && x.total; })[0];
+      return h ? t(m === 'test' ? 'mode.test' : 'mode.practice') + ' <b>' + Math.round(100 * h.correct / h.total) + '%</b> (' + h.correct + '/' + h.total + ')' : '';
+    }).filter(Boolean);
+    return '<p class="last-res muted small">' + (parts.length ? t('form.last') + ' ' + parts.join(' &middot; ') : t('form.none')) + '</p>';
+  }
   // Optional, dismissible request to star the public repo. Never blocks anything.
   // Shown until the user clicks "Star on GitHub" (a static site cannot see real stars); the footer can bring it back.
   function starBanner() {
@@ -391,8 +418,8 @@
     var fx = findExam(view.id);
     var hist = history().filter(function (h) { return h.exam === view.id; });
     app.innerHTML = topbar() + '<main class="wrap"><button class="link back" data-act="exam" data-id="' + view.id + '">&larr; ' + fx.fam.name + ' ' + esc(fx.exam.name) + '</button>' +
-      '<div class="card"><h2>' + t('hist.title') + '</h2><table class="tbl hist"><thead><tr><th>' + t('hist.date') + '</th><th>' + t('hist.form') + '</th><th>' + t('hist.mode') + '</th><th>' + t('hist.score') + '</th><th>' + t('hist.time') + '</th><th></th></tr></thead><tbody>' +
-      hist.map(histRow).join('') + '</tbody></table></div></main>';
+      '<div class="card"><h2>' + t('hist.title') + '</h2><div class="tbl-wrap"><table class="tbl hist"><thead><tr><th>' + t('hist.date') + '</th><th>' + t('hist.form') + '</th><th>' + t('hist.mode') + '</th><th>' + t('hist.score') + '</th><th>' + t('hist.time') + '</th><th></th></tr></thead><tbody>' +
+      hist.map(histRow).join('') + '</tbody></table></div></div></main>';
   }
 
   // ------------------------------------------------------------------ practice setup
@@ -405,18 +432,31 @@
       var missed = pack.questions.filter(function (q) { return lastOk(qs, q.n) === 0; }).length;
       var areas = pack.areas.map(function (a) {
         var n = pack.questions.filter(function (q) { return q.area === a.code; }).length;
-        return '<label class="chk"><input type="checkbox" data-area="' + a.code + '" checked> <span>' + esc(a.title) + '</span> <span class="muted">' + n + '</span></label>';
+        return '<label class="chk"><input type="checkbox" data-area="' + a.code + '" data-n="' + n + '" checked> <span>' + esc(a.title) + '</span> <span class="muted">' + n + '</span></label>';
       }).join('');
       app.innerHTML = topbar() + '<main class="wrap narrow"><button class="link back" data-act="exam" data-id="' + ff.exam.id + '">&larr; ' + esc(ff.fam.name + ' ' + ff.exam.name) + '</button>' +
-        '<div class="card"><h2>' + t('setup.title', { form: esc(ff.form.label) }) + '</h2><p class="muted">' + t('setup.sub') + '</p>' +
+        '<div class="card"><h2>' + t('setup.title', { form: esc(ff.form.label) }) + '</h2><ul class="points">' +
+        [['compass', 'cbt.hint', 'setup.p1'], ['bulb', 'cbt.explain', 'setup.p2'], ['clock', 'setup.clocks', 'setup.p3'], ['pause', 'cbt.pause', 'setup.p4']].map(function (x) {
+          return '<li>' + I(x[0]) + '<span><b>' + t(x[1]) + '</b> ' + t(x[2], { pace: (ff.exam.rules.paceSeconds / 60).toFixed(1).replace('.', settings.lang === 'vi' || settings.lang === 'es' ? ',' : '.') }) + '</span></li>';
+        }).join('') + '</ul>' +
         '<h4>' + t('setup.which') + '</h4><div class="seg" data-seg="scope">' +
         '<button class="on" data-v="all">' + t('setup.all', { n: pack.questions.length }) + '</button>' +
         '<button data-v="areas">' + t('setup.byarea') + '</button>' +
         '<button data-v="missed"' + (missed ? '' : ' disabled') + '>' + t('setup.missed', { n: missed }) + '</button></div>' +
         '<div class="areas" hidden><div class="row"><button class="btn sm ghost" data-act="areasall">' + t('setup.selall') + '</button><button class="btn sm ghost" data-act="areasnone">' + t('setup.selnone') + '</button></div>' + areas + '</div>' +
         '<h4>' + t('setup.order') + '</h4><div class="seg" data-seg="order"><button class="on" data-v="seq">' + t('setup.seq') + '</button><button data-v="rand">' + t('setup.rand') + '</button></div><p class="muted small" id="order-help">' + t('setup.seqhelp') + '</p>' +
-        '<div class="row end"><button class="btn primary lg" data-act="startpractice" data-id="' + ff.form.id + '">' + t('setup.start') + '</button></div></div></main>';
+        '<div class="row between setup-go"><span id="setup-sum" data-missed="' + missed + '" data-total="' + pack.questions.length + '" data-min="' + ff.exam.rules.examMinutes + '" aria-live="polite"></span><button class="btn primary lg" data-act="startpractice" data-id="' + ff.form.id + '">' + t('setup.start') + '</button></div></div></main>';
+      setupSum();
     }).catch(function () { app.innerHTML = topbar() + '<main class="wrap"><div class="card"><p>' + t('ui.packmissing') + '</p><button class="btn" data-act="exam" data-id="' + ff.exam.id + '">&larr;</button></div></main>'; });
+  }
+
+  // how many questions are chosen, and the exam time that goes with them
+  function setupSum() {
+    var el = document.getElementById('setup-sum'); if (!el) return;
+    var scope = document.querySelector('[data-seg=scope] .on').dataset.v, n = +el.dataset.total;
+    if (scope === 'missed') n = +el.dataset.missed;
+    if (scope === 'areas') n = [].reduce.call(document.querySelectorAll('[data-area]:checked'), function (s, x) { return s + +x.dataset.n; }, 0);
+    el.innerHTML = t('setup.sum', { n: '<b>' + n + '</b>', t: dur(Math.round(el.dataset.min * n / el.dataset.total)) });
   }
 
   // ------------------------------------------------------------------ test instructions (like the CBT tutorial)
@@ -424,16 +464,23 @@
     var ff = findForm(view.id), r = ff.exam.rules;
     var total = r.sections.reduce(function (a, b) { return a + b; }, 0);
     app.innerHTML = topbar() + '<main class="wrap narrow"><button class="link back" data-act="exam" data-id="' + ff.exam.id + '">&larr; ' + esc(ff.fam.name + ' ' + ff.exam.name) + '</button>' +
-      '<div class="card intro"><h2>' + t('intro.title', { exam: 'FE ' + esc(ff.exam.name), form: esc(ff.form.label) }) + '</h2><ul>' +
-      '<li>' + t('intro.l1', { n: total, s: r.sections.length, per: r.sections.join(' / ') }) + '</li>' +
-      '<li>' + t('intro.l2', { time: fmt(r.examMinutes * 60, true).replace(/:00$/, '') }) + '</li>' +
-      '<li>' + t('intro.l3') + '</li>' +
-      '<li>' + t('intro.l4', { brk: r.breakMinutes }) + '</li>' +
-      '<li>' + t('intro.l6') + '</li>' +
-      '<li>' + t('intro.l7') + '</li>' +
-      '<li>' + t('onb.6') + '</li></ul>' +
+      '<div class="card intro"><h2>' + t('intro.title', { exam: esc(ff.fam.name + ' ' + ff.exam.name), form: esc(ff.form.label) }) + '</h2>' + dayHtml(r, total) +
+      '<h4>' + t('intro.rules') + '</h4><ul>' +
+      ['l2', 'l3', 'l4', 'l8', 'l9', 'l6', 'l7'].map(function (k) { return '<li>' + t('intro.' + k, { time: dur(r.examMinutes), brk: r.breakMinutes }) + '</li>'; }).join('') +
+      '<li>' + t('onb.6') + '</li><li>' + t('intro.l10') + '</li></ul>' +
       '<p class="muted small">' + t('intro.keys') + '</p>' +
       '<div class="row end"><button class="btn primary lg" data-act="starttest" data-id="' + ff.form.id + '">' + t('intro.start') + '</button></div></div></main>';
+  }
+
+  // the real appointment, part by part, and what this app does for each part
+  function dayHtml(r, total) {
+    var d = r.day; if (!d) return '<p>' + t('intro.l1', { n: total, s: r.sections.length, per: r.sections.join(' / ') }) + '</p>';
+    var row = function (a, m, here) { return '<tr><td>' + a + '</td><td class="num">' + dur(m) + '</td><td>' + here + '</td></tr>'; };
+    return '<h4>' + t('day.title') + '</h4><table class="tbl day"><thead><tr><th>' + t('day.part') + '</th><th class="num">' + t('day.real') + '</th><th>' + t('day.here') + '</th></tr></thead><tbody>' +
+      row(t('day.nda'), d.nda, t('day.no')) + row(t('day.tut'), d.tutorial, t('day.thispage')) +
+      row('<b>' + t('day.exam', { n: total, s: r.sections.length, per: r.sections.join(' / ') }) + '</b>', r.examMinutes, t('day.same')) +
+      row(t('day.brk'), r.breakMinutes, t('day.same')) +
+      '</tbody><tfoot>' + row(t('day.total'), d.total, '') + '</tfoot></table>';
   }
 
   // ------------------------------------------------------------------ attempts
@@ -482,6 +529,7 @@
   // practice redo after Explain: a second try that never changes the recorded first answer
   function redoing(qi) { return A.mode === 'practice' && A.redo && A.redo[qi] && !A.redo[qi].off; }
   function secRange() { return A.bounds[A.sec]; }
+  function modePill(test) { return ' <span class="mode-pill ' + (test ? 't' : 'p') + '">' + t(test ? 'mode.test' : 'mode.practice') + '</span>'; }
   function vCbt() {
     if (A.phase === 'review') return vSectionReview();
     if (A.phase === 'breakAsk' || A.phase === 'break') return vBreak();
@@ -494,22 +542,22 @@
     var filterInfo = A.filter ? '<span class="filter-pill">' + t('cbt.reviewing', { what: t('rk.' + A.filter.kind), a: A.filter.list.indexOf(A.cur) + 1, b: A.filter.list.length }) + '</span>' : '';
     var head = '<header class="cbt-top">' +
       '<div class="cbt-title"><b>' + esc(findForm(A.form).exam.name ? 'FE ' + findForm(A.form).exam.name : '') + '</b> &middot; ' + esc(findForm(A.form).form.label) +
-      (test ? ' &middot; ' + t('cbt.section', { a: A.sec + 1, b: A.bounds.length }) : ' &middot; ' + t('mode.practice')) + '</div>' +
+      (test ? ' &middot; ' + t('cbt.section', { a: A.sec + 1, b: A.bounds.length }) : '') + modePill(test) + '</div>' +
       '<div class="cbt-clocks">' +
       (test ? '<button class="clock main" data-act="toggleclock" title="' + t('cbt.hideclock') + '"><span class="lbl">' + t('cbt.remaining') + '</span><span id="clk-exam" class="val"></span></button>'
             : '<div class="clock main" title="' + t('cbt.budgethint') + '"><span class="lbl" id="clk-lbl">' + t('cbt.budget') + '</span><span id="clk-exam" class="val"></span></div>') +
       (!test ? '<div class="clock pace" title="' + t('cbt.pacehint', { pace: (r.paceSeconds / 60).toFixed(1) }) + '"><span class="lbl">' + t('cbt.qtimer') + '</span><span id="clk-q" class="val"></span></div>' : '') +
-      '</div><div class="cbt-qnum"><span class="qn-ico">' + I('list') + '</span> ' + t('cbt.qof', { a: pos, b: cnt }) + '</div></header>';
+      '</div><div class="cbt-qnum"><span class="qn-ico">' + I('list') + '</span> ' + t('cbt.qof', { a: pos, b: cnt }) + '<span class="qn-mode">' + (test ? t('cbt.section', { a: A.sec + 1, b: A.bounds.length }) : t('mode.practice')) + '</span></div></header>';
     var tools = '<div class="cbt-tools">' +
       '<button class="btn tool' + (hbOpen ? ' on' : '') + '" data-act="hb"><span class="ico">' + I('book') + '</span> ' + t('cbt.handbook') + '</button>' +
       (!test ? '<button class="btn tool' + (showHint ? ' on' : '') + '" data-act="hint"><span class="ico">' + I('compass') + '</span> ' + t('cbt.hint') + '</button>' : '') +
       (!test ? '<button class="btn tool' + (showExp ? ' on' : '') + '" data-act="explain"><span class="ico">' + I('bulb') + '</span> ' + t('cbt.explain') + '</button>' : '') +
       filterInfo + '<span class="grow"></span>' +
       (!test ? '<button class="btn tool" data-act="pause">' + I('pause') + ' ' + t('cbt.pause') + '</button>' : '') +
-      prefsHtml() +
+      (test ? '' : prefsHtml()) +   // the real exam screen has no language or color controls
       '<button class="btn tool flagbtn' + (A.flag[qi] ? ' flagged' : '') + '" data-act="flag" aria-pressed="' + (A.flag[qi] ? 'true' : 'false') + '"><span class="ico">' + I('flagf') + '</span> ' + t(A.flag[qi] ? 'cbt.flagged' : 'cbt.flag') + '</button></div>';
     var body = '<div class="qpane-inner"><div class="qhead"><span class="qno">' + t('cbt.question') + ' ' + pos + '</span>' +
-      '<span class="muted small">' + t('cbt.bankno', { n: q.n }) + (A.flag[qi] ? ' &middot; <span class="flag-ink">' + I('flagf') + ' ' + t('cbt.flagged') + '</span>' : '') + '</span></div>' +
+      '<span class="muted small">' + (test ? '' : t('cbt.bankno', { n: q.n })) + (A.flag[qi] ? (test ? '' : ' &middot; ') + '<span class="flag-ink">' + I('flagf') + ' ' + t('cbt.flagged') + '</span>' : '') + '</span></div>' +
       (redo ? '<div class="redo-bar" role="status">' + I('bulb') + ' ' + t('redo.note') + '</div>' : '') +
       questionHtml(q, v, locked || false, !test && A.exp[qi] && !redo) +
       (redo ? redoHtml(q, qi) : '') +
@@ -821,23 +869,25 @@
       var qi = A.order[i], q = P.questions[qi], ansd = isAnswered(q, A.ans[qi]);
       if (!ansd) un++; if (A.flag[qi]) fl++;
       var st = ansd ? t('rev.answered') : (A.visited[qi] ? t('rev.unanswered') : t('rev.unseen'));
+      // practice: a question whose solution was opened shows whether its first answer was right
+      var fv = A.pre && (qi in A.pre) ? A.pre[qi] : A.ans[qi], done = !test && A.exp[qi] && isAnswered(q, fv) && qType(q) !== 'self' ? (isCorrect(q, fv) ? '<span class="ok-ink">&#10003;</span>' : '<span class="bad-ink">&#10007;</span>') : '';
       var cls = 'rv-cell' + (ansd ? ' ans' : ' un') + (A.flag[qi] ? ' fl' : '') + (!test && A.exp[qi] ? ' ex' : '');
-      cells.push('<button class="' + cls + '" data-act="jump" data-i="' + i + '"><span class="fl-ico' + (A.flag[qi] ? ' on' : '') + '" title="' + (A.flag[qi] ? t('cbt.flagged') : '') + '">' + (A.flag[qi] ? '' + I('flagf') + '' : '' + I('flag') + '') + '</span><span class="n">' + t('cbt.question') + ' ' + (i - rg[0] + 1) + '</span><span class="st">' + (ansd ? '' : st) + '</span>' + (!test && A.exp[qi] ? '<span class="ex-ico" title="' + t('cbt.explain') + '">' + I('bulb') + '</span>' : '') + '</button>');
+      cells.push('<button class="' + cls + '" data-act="jump" data-i="' + i + '"><span class="fl-ico' + (A.flag[qi] ? ' on' : '') + '" title="' + (A.flag[qi] ? t('cbt.flagged') : '') + '">' + (A.flag[qi] ? '' + I('flagf') + '' : '' + I('flag') + '') + '</span><span class="n">' + t('cbt.question') + ' ' + (i - rg[0] + 1) + '</span><span class="st">' + (ansd ? '' : st) + '</span>' + done + (!test && A.exp[qi] ? '<span class="ex-ico" title="' + t('cbt.explain') + '">' + I('bulb') + '</span>' : '') + '</button>');
     }
-    var head = '<header class="cbt-top"><div class="cbt-title"><b>' + t(test ? 'rev.title' : 'rev.navtitle', { a: A.sec + 1 }) + '</b></div><div class="cbt-qnum"></div><div class="cbt-clocks">' +
+    var head = '<header class="cbt-top"><div class="cbt-title"><b>' + t(test ? 'rev.title' : 'rev.navtitle', { a: A.sec + 1 }) + '</b>' + modePill(test) + '</div><div class="cbt-qnum"></div><div class="cbt-clocks">' +
       (test ? '<div class="clock main"><span class="lbl">' + t('cbt.remaining') + '</span><span id="clk-exam" class="val"></span></div>' : '<div class="clock main"><span class="lbl" id="clk-lbl">' + t('cbt.budget') + '</span><span id="clk-exam" class="val"></span></div>') +
       '</div></header>';
     var len = rg[1] - rg[0];
-    app.innerHTML = '<div class="cbt">' + head + '<div class="cbt-tools"><span class="muted">' + t('rev.instr') + '</span><span class="grow"></span>' + prefsHtml() + '</div>' +
-      '<div class="cbt-body"><section class="qpane"><div class="qpane-inner wide">' +
+    app.innerHTML = '<div class="cbt">' + head + '<div class="cbt-tools"><span class="muted">' + t('rev.instr') + '</span><span class="grow"></span>' + (test ? '<button class="btn tool" data-act="leavetest">' + t('cbt.saveexit') + '</button>' : prefsHtml()) + '</div>' +
+      '<div class="cbt-body"><section class="qpane"><div class="qpane-inner wide' + (test ? '' : ' nav-p') + '">' +
       '<div class="rev-sum"><span><b>' + (len - un) + '</b> ' + t('rev.answered') + '</span><span><b>' + un + '</b> ' + t('rev.unanswered') + '</span><span><b>' + fl + '</b> ' + t('cbt.flagged') + '</span></div>' +
       '<div class="row wrap-row"><button class="btn" data-act="revall">' + t('rev.all') + '</button>' +
       '<button class="btn" data-act="revun"' + (un ? '' : ' disabled') + '>' + t('rev.incomplete') + '</button>' +
       '<button class="btn" data-act="revfl"' + (fl ? '' : ' disabled') + '>' + t('rev.flaggedbtn') + '</button></div>' +
-      '<div class="rv-sec">' + I('minus') + ' ' + t('cbt.section', { a: A.sec + 1, b: A.bounds.length }) + '</div><div class="rv-grid">' + cells.join('') + '</div></div></section></div>' +
+      '<div class="rv-sec">' + (test ? I('minus') + ' ' + t('cbt.section', { a: A.sec + 1, b: A.bounds.length }) : t('rev.chosen', { n: len })) + '</div><div class="rv-grid">' + cells.join('') + '</div></div></section></div>' +
       '<footer class="cbt-bottom"><button class="btn nav" data-act="backq">&#9664; ' + t('rev.back') + '</button><span class="grow"></span>' +
       (test ? '<button class="btn nav danger" data-act="submitsec">' + t(A.sec + 1 < A.bounds.length ? 'rev.submit' : 'rev.submitlast') + '</button>'
-            : '<button class="btn nav danger" data-act="finish">' + t('rev.finish') + '</button>') + '</footer></div>';
+            : '<button class="btn nav" data-act="finish">' + t('rev.finish') + '</button>') + '</footer></div>';
     startTimer(); tickPaint(); saveAttempt();
   }
   function vBreak() {
@@ -860,7 +910,9 @@
   function stopTimer() { if (timer) clearInterval(timer); timer = null; }
   function tick() {
     var now = performance.now(), dt = (now - last) / 1000; last = now;
-    if (!A || A.done || paused || dt > 5) { if (dt > 5) saveAttempt(); return; }   // a sleeping laptop does not burn exam time
+    // Test: the clock goes on while the page is hidden (browsers then wake a page only once a minute). A sleeping laptop does not burn exam time.
+    var gap = A && A.mode === 'test' ? 75 : 5;
+    if (!A || A.done || paused || dt > gap) { if (dt > gap) saveAttempt(); return; }
     var test = A.mode === 'test';
     if (A.phase === 'q' || A.phase === 'review') {
       A.elapsed += dt;
@@ -1001,17 +1053,19 @@
       var flt = view.filter || 'all';
       var rows = rec.order.map(function (n, i) {
         var q = byN[n], pr = rec.per[n];
+        if (flt === 'skipped' ? !pr.skip : pr.skip && flt === 'all') return '';
         if (flt === 'wrong' && (pr.ok || pr.skip)) return '';
         if (flt === 'flagged' && !pr.f) return '';
         if (flt === 'slow' && pr.t <= r.paceSeconds) return '';
         var you = isAnswered(q, pr.a) ? ansLabel(q, pr.a, true) : '<span class="muted">' + t(pr.skip ? 'res.skipped' : 'res.blank') + '</span>';
         var right = qType(q) === 'single' ? 'ABCD'[q.ans] : qType(q) === 'multi' ? letters(q.ans) : qType(q) === 'num' ? esc(q.ans) : qType(q) === 'self' ? '–' : ansLabel(q, q.ans, true);
-        return '<tr class="' + (pr.ok ? 'r-ok' : 'r-bad') + '"><td class="num">' + (i + 1) + '</td><td class="num muted">' + n + '</td><td>' + esc(areaName(pack, q.area)) + '</td>' +
+        return '<tr class="' + (pr.skip ? '' : pr.ok ? 'r-ok' : 'r-bad') + '"><td class="num">' + (i + 1) + '</td><td class="num muted">' + n + '</td><td>' + esc(areaName(pack, q.area)) + '</td>' +
           '<td class="num">' + you + '</td><td class="num">' + right + '</td><td class="num">' + (pr.skip ? '' : pr.ok ? '<span class="ok-ink">&#10003;</span>' : '<span class="bad-ink">&#10007;</span>') + '</td>' +
           '<td class="num' + (pr.t > r.paceSeconds ? ' bad-ink' : '') + '">' + fmt(pr.t) + '</td><td class="num">' + (pr.f ? '' + I('flagf') + '' : '') + (pr.h ? ' ' + I('compass') + '' : '') + (pr.x ? ' ' + I('bulb') + '' : '') + '</td>' +
           '<td><button class="btn sm ghost" data-act="revq" data-i="' + i + '">' + t('res.review') + '</button></td></tr>';
       }).join('');
-      var seg = ['all', 'wrong', 'flagged', 'slow'].map(function (k) { return '<button class="' + (flt === k ? 'on' : '') + '" data-act="resfilter" data-v="' + k + '">' + t('res.f.' + k) + '</button>'; }).join('');
+      var skipped = rec.order.filter(function (n) { return rec.per[n].skip; }).length;
+      var seg = ['all', 'wrong', 'flagged', 'slow'].concat(skipped ? ['skipped'] : []).map(function (k) { return '<button class="' + (flt === k ? 'on' : '') + '" data-act="resfilter" data-v="' + k + '">' + (k === 'skipped' ? t('res.f.skipped', { n: skipped }) : t(k === 'all' && skipped ? 'rev.answered' : 'res.f.' + k)) + '</button>'; }).join('');
       app.innerHTML = topbar() + '<main class="wrap">' +
         '<button class="link back" data-act="exam" data-id="' + ex.id + '">&larr; ' + esc(findExam(ex.id).fam.name + ' ' + ex.name) + '</button>' +
         (view.timeUp ? '<div class="banner err">' + t('res.timeup') + '</div>' : '') +
@@ -1022,11 +1076,11 @@
         '<span>' + t('res.answered') + '</span><b>' + answered + ' / ' + rec.order.length + '</b><span>' + t('res.slow') + '</span><b>' + slow + '</b>' +
         (rec.secs ? rec.secs.map(function (sc, i) { return '<span>' + t('res.sec', { a: i + 1 }) + '</span><b>' + Math.round(100 * sc[0] / sc[1]) + '% <span class="muted">(' + sc[0] + '/' + sc[1] + ')</span></b>'; }).join('') : '') +
         (rec.breakOver ? '<span>' + t('res.brkover') + '</span><b>' + fmt(rec.breakOver) + '</b>' : '') + '</div>' +
-        '<p class="muted small">' + t('res.note') + '</p></div></div>' +
+        '<p class="muted small">' + (rec.mode === 'test' && r.day ? t('res.real') + ' ' : '') + t('res.note') + '</p></div></div>' +
         '<div class="card"><h3>' + t('res.byarea') + '</h3><table class="tbl areas-t"><tbody>' + areaRows + '</tbody></table></div>' +
         nextStepsHtml(rec, pack, r, byN) +
         '<div class="card"><div class="row between"><h3>' + t('res.questions') + '</h3><div class="seg small">' + seg + '</div></div>' +
-        '<div class="tbl-wrap"><table class="tbl qtbl"><thead><tr><th>#</th><th>' + t('res.bank') + '</th><th>' + t('res.area') + '</th><th>' + t('res.you') + '</th><th>' + t('res.key') + '</th><th></th><th>' + t('res.time') + '</th><th></th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+        '<div class="tbl-wrap"><table class="tbl qtbl"><thead><tr><th class="num">#</th><th class="num">' + t('res.bank') + '</th><th>' + t('res.area') + '</th><th class="num">' + t('res.you') + '</th><th class="num">' + t('res.key') + '</th><th></th><th class="num">' + t('res.time') + '</th><th></th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
         '<div class="row center"><button class="btn" data-act="exam" data-id="' + ex.id + '">' + t('res.backexam') + '</button></div>' + starBanner() + '</main>';
     });
   }
@@ -1236,7 +1290,7 @@
     paused = true; reopened = !!reloaded; saveAttempt(); Sync.soon(300);
     var n = A.order.length, done = A.order.filter(function (qi) { return isAnswered(P.questions[qi], A.ans[qi]); }).length;
     modalRoot.innerHTML = '<div class="modal-bg solid"><div class="modal center"><div class="pause-ico">' + I('pause') + '</div><h3>' + t(reloaded ? 'cbt.continue' : 'cbt.paused') + '</h3>' +
-      '<p>' + t('cbt.pprog', { a: done, b: n, q: A.cur + 1, t: fmt(A.elapsed, true) }) + '</p><p class="muted small">' + t('cbt.pausedsub') + '</p>' + otherSessions(A.form) + '<div class="row center"><button class="btn lg" data-m="exit">' + t('cbt.saveexit') + '</button><button class="btn primary lg" data-m="ok">' + t('cbt.resume') + '</button></div></div></div>';
+      '<p>' + t('cbt.pprog', { a: done, b: n, q: A.cur + 1, t: fmt(A.elapsed, true) }) + '</p><p class="muted small">' + t('cbt.pausedsub') + '</p>' + otherSessions(A.form) + '<div class="pause-prefs">' + prefsHtml() + '</div><div class="row center"><button class="btn lg" data-m="exit">' + t('cbt.saveexit') + '</button><button class="btn primary lg" data-m="ok">' + t('cbt.resume') + '</button></div></div></div>';
     modalRoot.querySelector('[data-m=ok]').onclick = function () { paused = false; last = performance.now(); closeModal(); };
     modalRoot.querySelector('[data-m=exit]').onclick = function () { saveAttempt(); var ex = A.exam; paused = false; A = null; hbOpen = false; closeModal(); go({ name: 'exam', id: ex }); };
     modalRoot.querySelector('[data-m=ok]').focus();
@@ -1249,7 +1303,7 @@
     var act = b.dataset.act, id = b.dataset.id;
     switch (act) {
       case 'home': if (view.name === 'cbt') return; go({ name: 'home' }); break;
-      case 'theme': settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; applySettings(); rerenderKeep(); break;
+      case 'theme': settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; applySettings(); rerenderKeep(); if (paused) pauseModal(reopened); break;
       case 'exam': go({ name: 'exam', id: id }); break;
       case 'history': go({ name: 'history', id: id }); break;
       case 'setup': go({ name: 'setup', id: id }); break;
@@ -1265,7 +1319,7 @@
         if (scope === 'areas' && !areas.length) return alertModal(t('setup.noarea'));
         countEvent('start-practice-' + id); begin(id, 'practice', { scope: scope, order: order, areas: areas }); break;
       }
-      case 'areasall': case 'areasnone': document.querySelectorAll('[data-area]').forEach(function (x) { x.checked = act === 'areasall'; }); break;
+      case 'areasall': case 'areasnone': document.querySelectorAll('[data-area]').forEach(function (x) { x.checked = act === 'areasall'; }); setupSum(); break;
       case 'morepick': pickMore(b); break;
       case 'pick': pick(+b.dataset.i); break;
       case 'flag': { var qi = A.order[A.cur]; if (A.flag[qi]) delete A.flag[qi]; else A.flag[qi] = 1; render(); break; }
@@ -1303,6 +1357,7 @@
       case 'revfl': startFilter('flagged'); break;
       case 'backq': A.phase = 'q'; render(); break;
       case 'submitsec': submitSection(); break;
+      case 'leavetest': confirmModal(t('cbt.saveexit'), '<p>' + t('exit.body') + '</p>', t('cbt.saveexit'), function () { if (!A) return; saveAttempt(); Sync.soon(300); var le = A.exam; A = null; hbOpen = false; go({ name: 'exam', id: le }); }); break;
       case 'finish': confirmModal(t('fin.title'), '<p>' + t('fin.body') + '</p>', t('fin.ok'), function () { finishAttempt(false); }); break;
       case 'takebreak': A.phase = 'break'; render(); break;
       case 'skipbreak': A.phase = 'q'; render(); break;
@@ -1324,7 +1379,8 @@
   });
   document.addEventListener('change', function (e) {
     var el = e.target;
-    if (el.dataset.pref === 'lang') { settings.lang = el.value; applySettings(); rerenderKeep(); return; }
+    if (el.dataset.area) return setupSum();
+    if (el.dataset.pref === 'lang') { settings.lang = el.value; applySettings(); rerenderKeep(); if (paused) pauseModal(reopened); return; }
     if (el.hasAttribute('data-hbfile') && el.files[0]) {
       var ex = findExam(view.id).exam;
       var stEl = document.getElementById('hbstatus');
@@ -1350,6 +1406,7 @@
   document.addEventListener('click', function (e) { // segmented buttons
     var b = e.target.closest('.seg button'); if (!b || b.dataset.act || b.disabled) return;
     b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    setupSum();
     if (b.parentNode.dataset.seg === 'order') { var oh = document.getElementById('order-help'); if (oh) oh.textContent = t(b.dataset.v === 'rand' ? 'setup.randhelp' : 'setup.seqhelp'); }
     if (b.parentNode.dataset.seg === 'scope') document.querySelector('.areas').hidden = b.dataset.v !== 'areas';
   });
@@ -1566,9 +1623,9 @@
       delete m[id]; if (cur && !cur.done && !blank(cur)) m[cur.id] = cur;
       save('ncees.more', m); save(attemptKey(form), Object.assign({}, a, { act: actNow() })); send(300);   // choosing it makes it the one used last
     }
-    // a new session is about to replace this device's unfinished one: with sync on, that one stays available in the list
+    // a new session is about to replace this device's unfinished one: that one stays available in the list
     function keep(form) {
-      var cur = load(attemptKey(form), null), m = load('ncees.more', {}); if (!on() || !cur || cur.done || blank(cur)) return;
+      var cur = load(attemptKey(form), null), m = load('ncees.more', {}); if (!cur || cur.done || blank(cur)) return;
       m[cur.id] = cur; save('ncees.more', m);
     }
     function drop(form, id) {

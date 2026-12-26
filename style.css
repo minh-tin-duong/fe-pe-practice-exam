@@ -609,3 +609,59 @@ body:has(.modal-bg) .toast { display: none; }
 .units li { margin: 5px 0; line-height: 1.7; }
 .units .eq { white-space: nowrap; }
 @media (max-width: 640px) { .units { padding: 10px 10px 12px; } .units ul { padding-left: 18px; } .units .katex { font-size: 1.08em; } }
+
+/* ------------------------------------------------------------------ Dec 26: home, exam page, the two modes */
+.areas[hidden] { display: none; }
+h1 { font-size: 28px; letter-spacing: -.01em; }
+.family { margin-bottom: 28px; }
+.family-h { margin-bottom: 12px; }
+.exam-main { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; align-items: center; margin-bottom: 12px; border-left: 4px solid var(--accent); border-radius: 4px 10px 10px 4px; }
+.exam-main h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 21px; margin-bottom: 4px; }
+.exam-main p { margin: 2px 0; }
+.exam-main .resume { grid-column: 1 / -1; margin-top: 0; justify-content: space-between; }
+.soon { font-size: 14px; color: var(--muted); padding: 2px 12px; }
+.soon ul { list-style: none; display: inline; margin: 0 0 0 6px; padding: 0; }
+.soon li { display: inline; }
+.soon li:not(:last-child)::after { content: "\00B7"; margin: 0 7px; }
+.soon ul { line-height: 1.7; }
+.notice { background: var(--card); border-color: var(--line); color: var(--muted); } .notice b { color: var(--ink); }
+.modes { display: grid; grid-template-columns: 1fr 1fr; padding: 0; overflow: hidden; }
+.mode { padding: 18px 22px; }
+.mode + .mode { border-left: 1px solid var(--line); }
+.mode h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.mode.p h3 .i { color: var(--warn); } .mode.t h3 .i { color: var(--accent); }
+.mode-sub { margin: 2px 0 10px; color: var(--muted); font-size: 15px; }
+.mode ul, .points { list-style: none; margin: 0; padding: 0; }
+.mode li, .points li { display: flex; gap: 10px; align-items: flex-start; margin: 7px 0; font-size: 15px; line-height: 1.45; }
+.mode li .i { color: var(--good); margin-top: 3px; } .points li .i { color: var(--accent); margin-top: 3px; width: 1.2em; height: 1.2em; }
+.points { margin-bottom: 4px; }
+.form-card .row.two { display: grid; grid-template-columns: 1fr 1fr; }
+.form-card .row.two .btn { justify-content: center; padding-left: 8px; padding-right: 8px; }
+.btn.mode-p { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.last-res { flex: 0 0 auto !important; margin-top: 6px !important; }
+.setup-go { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.setup-go .btn { margin-left: auto; }
+.tbl.day { margin-bottom: 6px; font-size: 15px; } .tbl.day tfoot td { font-weight: 700; border-bottom: 0; }
+.tbl.day td:nth-child(3), .tbl.day th:nth-child(3) { padding-left: 24px; }
+/* which mode is running, in the exam screen's title bar */
+.mode-pill { display: inline-block; margin-left: 10px; padding: 1px 9px; border-radius: 3px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
+.mode-pill.p { background: #ffe14d; color: #3a2d00; } .mode-pill.t { background: #fff; color: #0a4a82; }
+.qn-mode { display: none; }
+.cbt .nav-p .rv-cell.un .st { color: var(--muted); }
+.pause-prefs { display: none; }
+@media (max-width: 820px) { .qn-mode { display: block; font-size: 12px; font-weight: 600; } }
+@media (max-width: 700px) {
+  .modes { grid-template-columns: 1fr; } .mode + .mode { border-left: 0; border-top: 1px solid var(--line); }
+  .exam-main { grid-template-columns: 1fr; } .exam-main .btn.lg { justify-content: center; }
+}
+@media (max-width: 600px) {   /* phones: language and color sit in the Pause window, so the tool bar stays short */
+  .cbt-tools .prefs { display: none; } .cbt-tools:has(.muted) .prefs { display: inline-flex; }
+  .pause-prefs { display: flex; justify-content: center; margin: 12px 0 4px; }
+  .cbt-tools .btn.tool.flagbtn { margin-left: auto; }
+  .tbl.day { font-size: 14px; } .tbl.day td:nth-child(3), .tbl.day th:nth-child(3) { padding-left: 8px; }
+}
+@media (max-width: 600px) {
+  .btn.lg { white-space: normal; text-align: center; justify-content: center; }
+  .tbl.hist { font-size: 13px; } .tbl.hist th, .tbl.hist td { padding: 6px 5px; } .tbl.hist .btn { padding-left: 4px; padding-right: 4px; }
+  .tbl.day th { white-space: normal; vertical-align: bottom; } .tbl.day th, .tbl.day td { padding-left: 4px; padding-right: 4px; }
+}
