@@ -275,6 +275,8 @@
     if (at === null) calcOpen = false;
     window.CALC.show(calcOpen && (view.name === 'review' || A.phase === 'q'));
   }
+  // a short name for the tool bar on phones, where the six tools share one row
+  function lbl(k, short) { return '<span class="lg">' + t(k) + '</span><span class="sh">' + t(short) + '</span>'; }
   function calcBtn() { return '<button class="btn tool' + (calcOpen ? ' on' : '') + '" data-act="calc" aria-pressed="' + calcOpen + '"><span class="ico">' + I('calc') + '</span> ' + t('cbt.calc') + '</button>'; }
   function calcMark() { var b = document.querySelector('[data-act=calc]'); if (b) { b.classList.toggle('on', calcOpen); b.setAttribute('aria-pressed', calcOpen); } }
   window.APP_T = t;
@@ -323,7 +325,7 @@
       }).join('');
       var soon = f.exams.filter(function (e) { return !e.ready; });
       return '<section class="family"><div class="family-h"><h2>' + f.name + '</h2><span class="muted">' + (TX['fam.' + f.id] ? t('fam.' + f.id) : esc(f.full)) + '</span></div>' + ready +
-        (soon.length ? '<div class="soon"><b>' + t(ready ? 'home.soon' : 'home.nopack', { fam: f.name }) + '</b><ul>' + soon.map(function (e) { return '<li>' + esc(e.name) + '</li>'; }).join('') + '</ul></div>' : '') + '</section>';
+        (soon.length ? '<div class="soon"><b>' + t(ready ? 'home.soon' : 'home.nopack', { fam: f.name }) + '</b><ul>' + soon.map(function (e) { return '<li>' + esc(e.name) + '</li>'; }).join(' ') + '</ul></div>' : '') + '</section>';
     }).join('');
     var onb = settings.onb ? '' : '<div class="card onb"><div class="row between"><h3>' + t('onb.title') + '</h3><button class="btn sm ghost" data-act="onbclose">' + t('onb.close') + '</button></div><ol>' +
       '<li>' + t('onb.1') + '</li><li>' + t('onb.2') + '</li><li>' + t('onb.3') + '</li><li>' + t('onb.4') + '</li></ol><button class="btn" data-act="guide">' + I('help') + ' ' + t('guide.open') + '</button></div>';
@@ -562,14 +564,14 @@
             : '<div class="clock main" title="' + t('cbt.budgethint') + '"><span class="lbl" id="clk-lbl">' + t('cbt.budget') + '</span><span id="clk-exam" class="val"></span></div>') +
       (!test ? '<div class="clock pace" title="' + t('cbt.pacehint', { pace: (r.paceSeconds / 60).toFixed(1) }) + '"><span class="lbl">' + t('cbt.qtimer') + '</span><span id="clk-q" class="val"></span></div>' : '') +
       '</div><div class="cbt-qnum"><span class="qn-ico">' + I('list') + '</span> ' + t('cbt.qof', { a: pos, b: cnt }) + '<span class="qn-mode">' + (test ? t('cbt.section', { a: A.sec + 1, b: A.bounds.length }) : t('mode.practice')) + '</span></div></header>';
-    var tools = '<div class="cbt-tools">' +
-      '<button class="btn tool' + (hbOpen ? ' on' : '') + '" data-act="hb"><span class="ico">' + I('book') + '</span> ' + t('cbt.handbook') + '</button>' + calcBtn() +
+    var tools = '<div class="cbt-tools qtools">' +
+      '<button class="btn tool' + (hbOpen ? ' on' : '') + '" data-act="hb"><span class="ico">' + I('book') + '</span> ' + lbl('cbt.handbook', 'cbt.handbook1') + '</button>' + calcBtn() +
       (!test ? '<button class="btn tool' + (showHint ? ' on' : '') + '" data-act="hint"><span class="ico">' + I('compass') + '</span> ' + t('cbt.hint') + '</button>' : '') +
       (!test ? '<button class="btn tool' + (showExp ? ' on' : '') + '" data-act="explain"><span class="ico">' + I('bulb') + '</span> ' + t('cbt.explain') + '</button>' : '') +
       filterInfo + '<span class="grow"></span>' +
-      (!test ? '<button class="btn tool" data-act="pause">' + I('pause') + ' ' + t('cbt.pause') + '</button>' : '') +
+      (!test ? '<button class="btn tool" data-act="pause"><span class="ico">' + I('pause') + '</span> ' + t('cbt.pause') + '</button>' : '') +
       (test ? '' : prefsHtml()) +   // the real exam screen has no language or color controls
-      '<button class="btn tool flagbtn' + (A.flag[qi] ? ' flagged' : '') + '" data-act="flag" aria-pressed="' + (A.flag[qi] ? 'true' : 'false') + '"><span class="ico">' + I('flagf') + '</span> ' + t(A.flag[qi] ? 'cbt.flagged' : 'cbt.flag') + '</button></div>';
+      '<button class="btn tool flagbtn' + (A.flag[qi] ? ' flagged' : '') + '" data-act="flag" aria-pressed="' + (A.flag[qi] ? 'true' : 'false') + '"><span class="ico">' + I('flagf') + '</span> ' + lbl(A.flag[qi] ? 'cbt.flagged' : 'cbt.flag', 'cbt.flag1') + '</button></div>';
     var body = '<div class="qpane-inner"><div class="qhead"><span class="qno">' + t('cbt.question') + ' ' + pos + '</span>' +
       '<span class="muted small">' + (test ? '' : t('cbt.bankno', { n: q.n })) + (A.flag[qi] ? (test ? '' : ' &middot; ') + '<span class="flag-ink">' + I('flagf') + ' ' + t('cbt.flagged') + '</span>' : '') + '</span></div>' +
       (redo ? '<div class="redo-bar" role="status">' + I('bulb') + ' ' + t('redo.note') + '</div>' : '') +
@@ -888,7 +890,7 @@
       var cls = 'rv-cell' + (ansd ? ' ans' : ' un') + (A.flag[qi] ? ' fl' : '') + (!test && A.exp[qi] ? ' ex' : '');
       cells.push('<button class="' + cls + '" data-act="jump" data-i="' + i + '"><span class="fl-ico' + (A.flag[qi] ? ' on' : '') + '" title="' + (A.flag[qi] ? t('cbt.flagged') : '') + '">' + (A.flag[qi] ? '' + I('flagf') + '' : '' + I('flag') + '') + '</span><span class="n">' + t('cbt.question') + ' ' + (i - rg[0] + 1) + '</span><span class="st">' + (ansd ? '' : st) + '</span>' + done + (!test && A.exp[qi] ? '<span class="ex-ico" title="' + t('cbt.explain') + '">' + I('bulb') + '</span>' : '') + '</button>');
     }
-    var head = '<header class="cbt-top"><div class="cbt-title"><b>' + t(test ? 'rev.title' : 'rev.navtitle', { a: A.sec + 1 }) + '</b>' + modePill(test) + '</div><div class="cbt-qnum"></div><div class="cbt-clocks">' +
+    var head = '<header class="cbt-top"><div class="cbt-title keep"><b>' + t(test ? 'rev.title' : 'rev.navtitle', { a: A.sec + 1 }) + '</b>' + modePill(test) + '</div><div class="cbt-qnum"></div><div class="cbt-clocks">' +
       (test ? '<div class="clock main"><span class="lbl">' + t('cbt.remaining') + '</span><span id="clk-exam" class="val"></span></div>' : '<div class="clock main"><span class="lbl" id="clk-lbl">' + t('cbt.budget') + '</span><span id="clk-exam" class="val"></span></div>') +
       '</div></header>';
     var len = rg[1] - rg[0];
@@ -907,11 +909,11 @@
   function vBreak() {
     var r = EX.rules;
     if (A.phase === 'breakAsk') {
-      app.innerHTML = '<div class="cbt">' + '<header class="cbt-top"><div class="cbt-title"><b>' + t('brk.done', { a: A.sec }) + '</b></div><div></div><div class="cbt-clocks"><div class="clock main"><span class="lbl">' + t('cbt.remaining') + '</span><span id="clk-exam" class="val"></span></div></div></header>' +
+      app.innerHTML = '<div class="cbt">' + '<header class="cbt-top"><div class="cbt-title keep"><b>' + t('brk.done', { a: A.sec }) + '</b></div><div></div><div class="cbt-clocks"><div class="clock main"><span class="lbl">' + t('cbt.remaining') + '</span><span id="clk-exam" class="val"></span></div></div></header>' +
         '<main class="wrap narrow"><div class="card center"><h2>' + t('brk.title', { m: r.breakMinutes }) + '</h2><p>' + t('brk.ask', { m: r.breakMinutes }) + '</p><p class="muted small">' + t('brk.rule') + '</p>' +
         '<div class="row center"><button class="btn primary lg" data-act="takebreak">' + t('brk.take') + '</button><button class="btn lg" data-act="skipbreak">' + t('brk.skip', { a: A.sec + 1 }) + '</button></div></div></main></div>';
     } else {
-      app.innerHTML = '<div class="cbt">' + '<header class="cbt-top"><div class="cbt-title"><b>' + t('brk.on') + '</b></div><div></div><div class="cbt-clocks"><div class="clock main"><span class="lbl">' + t('cbt.remaining') + '</span><span id="clk-exam" class="val"></span></div></div></header>' +
+      app.innerHTML = '<div class="cbt">' + '<header class="cbt-top"><div class="cbt-title keep"><b>' + t('brk.on') + '</b></div><div></div><div class="cbt-clocks"><div class="clock main"><span class="lbl">' + t('cbt.remaining') + '</span><span id="clk-exam" class="val"></span></div></div></header>' +
         '<main class="wrap narrow"><div class="card center"><h2>' + t('brk.left') + '</h2><div class="bigclock" id="clk-break"></div><p id="brk-over" class="err" hidden></p>' +
         '<div class="row center"><button class="btn primary lg" data-act="endbreak">' + t('brk.end', { a: A.sec + 1 }) + '</button></div></div></main></div>';
     }
@@ -1265,7 +1267,7 @@
       if (qType(q) === 'self' || selfGraded) body += '<div class="row"><span>' + t('res.selfgrade') + '</span><button class="btn sm" data-act="selfmark" data-v="1">' + t('res.gotit') + '</button><button class="btn sm" data-act="selfmark" data-v="0">' + t('res.missed') + '</button></div>';
       A = save0; selfGraded = false;
       app.innerHTML = '<div class="cbt">' + '<header class="cbt-top"><div class="cbt-title"><b>' + esc(ff.form.label) + '</b> &middot; ' + t('res.reviewmode') + '</div><div class="cbt-qnum">' + t('cbt.qof', { a: view.i + 1, b: rec.order.length }) + '</div><div></div></header>' +
-        '<div class="cbt-tools"><button class="btn tool' + (hbOpen ? ' on' : '') + '" data-act="hb">' + I('book') + ' ' + t('cbt.handbook') + '</button>' + calcBtn() + '<span class="grow"></span>' + prefsHtml() + '</div>' +
+        '<div class="cbt-tools"><button class="btn tool' + (hbOpen ? ' on' : '') + '" data-act="hb"><span class="ico">' + I('book') + '</span> ' + t('cbt.handbook') + '</button>' + calcBtn() + '<span class="grow"></span>' + prefsHtml() + '</div>' +
         '<div class="cbt-body' + (hbOpen ? ' with-hb' : '') + '" style="--hbw:' + hbWidth + '%">' + (hbOpen ? '<section class="hbpane" id="hbpane"></section><div class="splitter" id="splitter"></div>' : '') +
         '<section class="qpane"><div class="qpane-inner">' + body + '</div></section></div>' +
         '<footer class="cbt-bottom"><button class="btn nav" data-act="revprev"' + (view.i ? '' : ' disabled') + '>&#9664; ' + t('cbt.prev') + '</button>' +

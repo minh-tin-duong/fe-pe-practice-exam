@@ -870,6 +870,18 @@ window.APP_TEXTS = {
   "es": "Marcada",
   "zh": "已标记"
  },
+ "cbt.handbook1": {
+  "en": "Handbook",
+  "vi": "Sổ tay",
+  "es": "Manual",
+  "zh": "手册"
+ },
+ "cbt.flag1": {
+  "en": "Flag",
+  "vi": "Đánh dấu",
+  "es": "Marcar",
+  "zh": "标记"
+ },
  "cbt.calc": {
   "en": "Calculator",
   "vi": "Máy tính",
@@ -1035,7 +1047,7 @@ window.APP_TEXTS = {
  "rev.answered": {
   "en": "Answered",
   "vi": "Đã làm",
-  "es": "Respondida",
+  "es": "Respondidas",
   "zh": "已答"
  },
  "rev.unanswered": {
@@ -2485,10 +2497,10 @@ window.APP_TEXTS = {
   "zh": "两部分之间可休息 {brk} 分钟"
  },
  "modes.t4": {
-  "en": "Handbook only. Score and solutions come at the end",
-  "vi": "Chỉ có sổ tay. Điểm và lời giải hiện ở cuối bài",
-  "es": "Solo el manual. La nota y las soluciones llegan al final",
-  "zh": "只能使用手册，成绩和解答在结束后显示"
+  "en": "Handbook and TI-30XS on the screen. Score and solutions come at the end",
+  "vi": "Có sổ tay và máy tính TI-30XS trên màn hình. Điểm và lời giải hiện ở cuối bài",
+  "es": "Manual y TI-30XS en la pantalla. La nota y las soluciones llegan al final",
+  "zh": "屏幕上有手册和 TI-30XS 计算器，成绩和解答在结束后显示"
  },
  "form.last": {
   "en": "Last result:",

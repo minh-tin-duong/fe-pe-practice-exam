@@ -707,8 +707,23 @@ h1 { font-size: 28px; letter-spacing: -.01em; }
 .pad button { background: #6b7886; border-color: #4a5562; font-size: 11px; height: auto; } .pad [data-ck=up], .pad [data-ck=down] { grid-column: 1 / 3; justify-self: center; width: 56%; }
 .calc.off .calc-lcd { background: #b9c4ae; }
 :root[data-theme="dark"] .calc { border-color: #6aa8f0; background: #0b2547; } :root[data-theme="dark"] .calc-body { background: linear-gradient(#8fa6b9, #7a93a8); } :root[data-theme="dark"] .calc .ck .sc { color: #06331a; } :root[data-theme="dark"] .calc.sec .ck .sc { color: #fff; }
-@media (pointer: coarse) and (min-height: 621px) { .calc { width: 300px; } .ck button { height: 31px; } .ck .sc { height: 14px; line-height: 14px; } }
+@media (pointer: coarse) and (min-height: 701px) { .calc { width: 300px; } .ck button { height: 31px; } .ck .sc { height: 14px; line-height: 14px; } }
 .hc { display: inline-block; width: 8px; height: 8px; margin-right: 2px; border: 1px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-@media (max-height: 620px) { .calc-bar { height: 28px; } .calc-x { height: 26px; } .calc-body { padding: 6px 8px 7px; } .calc .lcd { height: 88px; font-size: 16px; line-height: 22px; } .calc .ln, .calc .hs { min-height: 22px; } .calc .dt td, .calc .dt th { line-height: 21px; } .calc-keys { margin-top: 3px; gap: 0 6px; } .ck .sc { height: 12px; line-height: 12px; font-size: 10px; } .ck button { height: 23px; } }
+@media (max-height: 700px) { .calc-bar { height: 28px; } .calc-x { height: 26px; } .calc-body { padding: 6px 8px 7px; } .calc .lcd { height: 88px; font-size: 16px; line-height: 22px; } .calc .ln, .calc .hs { min-height: 22px; } .calc .dt td, .calc .dt th { line-height: 21px; } .calc-keys { margin-top: 3px; gap: 0 6px; } .ck .sc { height: 12px; line-height: 12px; font-size: 10px; } .ck button { height: 23px; } }
+@media (max-height: 700px) and (min-height: 561px) and (pointer: coarse) { .ck button { height: 27px; } }
 @media (max-height: 560px) and (min-width: 540px) { .calc { width: 524px; } .calc-body { display: flex; gap: 9px; } .calc-lcd { flex: 1 1 0; min-width: 0; align-self: flex-start; } .calc .lcd { height: 104px; line-height: 26px; } .calc-keys { flex: 0 0 280px; margin: 0; } .ck .sc { height: 10px; line-height: 10px; font-size: 9px; } .ck button { height: 21px; } .pad { padding-top: 4px; } .ck .sc sup { vertical-align: .25em; } .cf { font-size: .64em; } }
 .cbt-tools .btn.tool.on:hover:not(:disabled) { background: #fff; } :root[data-theme="dark"] .cbt-tools .btn.tool.on:hover:not(:disabled) { background: #1b2a3c; }
+
+/* phone polish (Dec 26): the question's tools in one row of icon + short name, titles on the review and break screens, handbook search on one line */
+.sh { display: none; }
+.hb-search { flex: 1 1 100%; min-width: 0; } .hb-q { flex: 1 1 60px; min-width: 60px; } .hb-count { min-width: 0; } .hb-count:empty { display: none; }
+.cbt > main.wrap { padding-top: 32px; }
+@media (max-width: 600px) {
+  .qtools { flex-wrap: wrap; padding: 3px 4px; gap: 0 2px; } .qtools .grow { display: none; } .qtools .lg { display: none; } .qtools .sh { display: inline; }
+  .qtools .btn.tool { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 1px; padding: 3px 0; font-size: 11px; line-height: 1.2; min-height: 44px; }
+  .rev-sum { flex-wrap: wrap; gap: 4px 16px; font-size: 15px; } .rev-sum span { white-space: nowrap; }
+  .qtools .btn.tool.flagbtn { margin-left: 0; text-decoration: none; } .qtools .filter-pill { flex: 1 0 100%; order: 9; text-align: center; }
+  .cbt-title.keep { display: block; white-space: normal; line-height: 1.25; }
+  .cbt-top:has(.cbt-title.keep) { grid-template-columns: minmax(0, 1fr) auto; } .cbt-title.keep + div:empty { display: none; } .cbt-title.keep .mode-pill { margin-left: 4px; }
+  .seg:not(.small) { display: flex; } .seg button { flex: 1 1 auto; }
+}
