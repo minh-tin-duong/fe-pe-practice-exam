@@ -157,10 +157,10 @@ window.APP_TEXTS = {
   "zh": "先用练习模式学习，再用考试模式演练考试当天。成绩保存在此浏览器中，页面顶部的“同步”可将其复制到你的其他设备。"
  },
  "onb.6": {
-  "en": "This app has no on-screen calculator. The real CBT offers an on-screen TI-30XS, but you can bring your own NCEES-approved calculator. Keystrokes in the solutions use the TI-36X Pro as an example.",
-  "vi": "Ứng dụng này không có máy tính trên màn hình. Bài thi CBT thật có sẵn máy TI-30XS trên màn hình, nhưng bạn có thể mang máy tính cầm tay được NCEES cho phép. Phím bấm trong lời giải dùng TI-36X Pro làm ví dụ.",
-  "es": "Esta aplicación no tiene calculadora en pantalla. El CBT real ofrece una TI-30XS en pantalla, pero puede llevar su propia calculadora aprobada por NCEES. Las teclas en las soluciones usan la TI-36X Pro como ejemplo.",
-  "zh": "本应用没有屏幕计算器。真实机考提供屏幕版 TI-30XS，但您也可以携带自己的 NCEES 认可计算器。解答中的按键以 TI-36X Pro 为例。"
+  "en": "As in the real CBT, a TI-30XS calculator is on the screen: press Calculator beside the handbook, drag it by its blue bar, and use the mouse or the number keys. This app draws its own practice copy with the same keys. You may also use your own NCEES-approved calculator; keystrokes in the solutions are for the TI-36X Pro.",
+  "vi": "Giống bài thi CBT thật, máy tính TI-30XS có sẵn trên màn hình: bấm Máy tính bên cạnh sổ tay, kéo thanh màu xanh để di chuyển, dùng chuột hoặc các phím số. Ứng dụng tự vẽ một bản luyện tập có cùng các phím. Bạn cũng có thể dùng máy tính cầm tay được NCEES cho phép; phím bấm trong lời giải là của TI-36X Pro.",
+  "es": "Como en el CBT real, hay una calculadora TI-30XS en la pantalla: pulse Calculadora junto al manual, arrástrela por la barra azul y use el ratón o las teclas numéricas. Esta aplicación dibuja su propia copia de práctica con las mismas teclas. También puede usar su propia calculadora aprobada por NCEES; las teclas de las soluciones son de la TI-36X Pro.",
+  "zh": "与真实机考一样，屏幕上有 TI-30XS 计算器：点击手册旁的“计算器”，拖动蓝色标题栏可移动，用鼠标或数字键输入。这是本应用自行绘制的练习版，按键相同。您也可以使用自己的 NCEES 认可计算器；解答中的按键以 TI-36X Pro 为准。"
  },
  "notice.purpose": {
   "en": "Purpose: get familiar with the computer-based test experience and with finding formulas in the reference handbook, so exam day feels routine.",
@@ -869,6 +869,18 @@ window.APP_TEXTS = {
   "vi": "Đã đánh dấu",
   "es": "Marcada",
   "zh": "已标记"
+ },
+ "cbt.calc": {
+  "en": "Calculator",
+  "vi": "Máy tính",
+  "es": "Calculadora",
+  "zh": "计算器"
+ },
+ "calc.title": {
+  "en": "TI-30XS calculator (practice copy)",
+  "vi": "Máy tính TI-30XS (bản luyện tập)",
+  "es": "Calculadora TI-30XS (copia)",
+  "zh": "TI-30XS 计算器（练习版）"
  },
  "cbt.handbook": {
   "en": "Reference Handbook",

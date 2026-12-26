@@ -9,7 +9,7 @@
   var COUNTER = '';
   if (COUNTER) { var gc = document.createElement('script'); gc.async = true; gc.src = 'https://gc.zgo.at/count.js'; gc.dataset.goatcounter = COUNTER; document.head.appendChild(gc); }
   function countEvent(name) { try { if (COUNTER && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} }
-  var ICONS = {"clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "check": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4\"/>", "book": "<path d=\"M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z\"/>", "bulb": "<path d=\"M9 18h6M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "star": "<path d=\"M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/>", "flag": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4\"/>", "flagf": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4z\" fill=\"currentColor\"/>", "pause": "<path d=\"M9 5v14M15 5v14\"/>", "alert": "<path d=\"M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/>", "cloud": "<path d=\"M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.4 11 4 4 0 0 1 17.5 19z\"/>", "minus": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M8 12h8\"/>"};
+  var ICONS = {"calc": "<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2\"/><path d=\"M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "check": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4\"/>", "book": "<path d=\"M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z\"/>", "bulb": "<path d=\"M9 18h6M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "star": "<path d=\"M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z\"/>", "flag": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4\"/>", "flagf": "<path d=\"M4 22V4\"/><path d=\"M4 4h13l-2 4 2 4H4z\" fill=\"currentColor\"/>", "pause": "<path d=\"M9 5v14M15 5v14\"/>", "alert": "<path d=\"M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/>", "cloud": "<path d=\"M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.4 11 4 4 0 0 1 17.5 19z\"/>", "minus": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M8 12h8\"/>"};
   function I(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[n] + '</svg>'; }
   var ASSET_V = ((document.currentScript && document.currentScript.src.match(/[?&]v=([^&]+)/)) || [0, '1'])[1];
   var app = document.getElementById('app'), modalRoot = document.getElementById('modal-root');
@@ -263,8 +263,22 @@
     if (!paused) closeModal();
     var fn = { progress: vProgress, home: vHome, exam: vExam, setup: vSetup, intro: vIntro, cbt: vCbt, results: vResults, review: vReview, history: vHistory }[view.name] || vHome;
     fn();
+    calcSync();
     glueMath(app);
   }
+  // the on-screen calculator stays as it is from question to question; it is only there next to a question, and starts empty in every session
+  var calcOpen = false, calcFor = null;
+  function calcSync() {
+    if (!window.CALC) return;
+    var at = view.name === 'cbt' && A ? A.id : view.name === 'review' ? 'review' + view.id : null;
+    if (at !== calcFor) { if (at !== null) { window.CALC.clear(); calcOpen = false; } calcFor = at; }
+    if (at === null) calcOpen = false;
+    window.CALC.show(calcOpen && (view.name === 'review' || A.phase === 'q'));
+  }
+  function calcBtn() { return '<button class="btn tool' + (calcOpen ? ' on' : '') + '" data-act="calc" aria-pressed="' + calcOpen + '"><span class="ico">' + I('calc') + '</span> ' + t('cbt.calc') + '</button>'; }
+  function calcMark() { var b = document.querySelector('[data-act=calc]'); if (b) { b.classList.toggle('on', calcOpen); b.setAttribute('aria-pressed', calcOpen); } }
+  window.APP_T = t;
+  if (window.CALC) window.CALC.onclose = function () { calcOpen = false; calcMark(); };
   // keep punctuation that follows a formula on the formula's line ("… ½." never leaves "." alone on the next line)
   function glueMath(root) {
     root.querySelectorAll('.katex').forEach(function (k) {
@@ -549,7 +563,7 @@
       (!test ? '<div class="clock pace" title="' + t('cbt.pacehint', { pace: (r.paceSeconds / 60).toFixed(1) }) + '"><span class="lbl">' + t('cbt.qtimer') + '</span><span id="clk-q" class="val"></span></div>' : '') +
       '</div><div class="cbt-qnum"><span class="qn-ico">' + I('list') + '</span> ' + t('cbt.qof', { a: pos, b: cnt }) + '<span class="qn-mode">' + (test ? t('cbt.section', { a: A.sec + 1, b: A.bounds.length }) : t('mode.practice')) + '</span></div></header>';
     var tools = '<div class="cbt-tools">' +
-      '<button class="btn tool' + (hbOpen ? ' on' : '') + '" data-act="hb"><span class="ico">' + I('book') + '</span> ' + t('cbt.handbook') + '</button>' +
+      '<button class="btn tool' + (hbOpen ? ' on' : '') + '" data-act="hb"><span class="ico">' + I('book') + '</span> ' + t('cbt.handbook') + '</button>' + calcBtn() +
       (!test ? '<button class="btn tool' + (showHint ? ' on' : '') + '" data-act="hint"><span class="ico">' + I('compass') + '</span> ' + t('cbt.hint') + '</button>' : '') +
       (!test ? '<button class="btn tool' + (showExp ? ' on' : '') + '" data-act="explain"><span class="ico">' + I('bulb') + '</span> ' + t('cbt.explain') + '</button>' : '') +
       filterInfo + '<span class="grow"></span>' +
@@ -1251,7 +1265,7 @@
       if (qType(q) === 'self' || selfGraded) body += '<div class="row"><span>' + t('res.selfgrade') + '</span><button class="btn sm" data-act="selfmark" data-v="1">' + t('res.gotit') + '</button><button class="btn sm" data-act="selfmark" data-v="0">' + t('res.missed') + '</button></div>';
       A = save0; selfGraded = false;
       app.innerHTML = '<div class="cbt">' + '<header class="cbt-top"><div class="cbt-title"><b>' + esc(ff.form.label) + '</b> &middot; ' + t('res.reviewmode') + '</div><div class="cbt-qnum">' + t('cbt.qof', { a: view.i + 1, b: rec.order.length }) + '</div><div></div></header>' +
-        '<div class="cbt-tools"><button class="btn tool' + (hbOpen ? ' on' : '') + '" data-act="hb">' + I('book') + ' ' + t('cbt.handbook') + '</button><span class="grow"></span>' + prefsHtml() + '</div>' +
+        '<div class="cbt-tools"><button class="btn tool' + (hbOpen ? ' on' : '') + '" data-act="hb">' + I('book') + ' ' + t('cbt.handbook') + '</button>' + calcBtn() + '<span class="grow"></span>' + prefsHtml() + '</div>' +
         '<div class="cbt-body' + (hbOpen ? ' with-hb' : '') + '" style="--hbw:' + hbWidth + '%">' + (hbOpen ? '<section class="hbpane" id="hbpane"></section><div class="splitter" id="splitter"></div>' : '') +
         '<section class="qpane"><div class="qpane-inner">' + body + '</div></section></div>' +
         '<footer class="cbt-bottom"><button class="btn nav" data-act="revprev"' + (view.i ? '' : ' disabled') + '>&#9664; ' + t('cbt.prev') + '</button>' +
@@ -1324,6 +1338,7 @@
       case 'pick': pick(+b.dataset.i); break;
       case 'flag': { var qi = A.order[A.cur]; if (A.flag[qi]) delete A.flag[qi]; else A.flag[qi] = 1; render(); break; }
       case 'hb': hbOpen = !hbOpen; rerenderKeep(); break;
+      case 'calc': calcOpen = !calcOpen; if (calcOpen) window.CALC.open(); else window.CALC.show(false); calcMark(); break;
       case 'explain': { var qj = A.order[A.cur]; if (redoing(qj)) { A.redo[qj].off = 1; showExp = false; } showExp = !showExp;
         if (showExp) { A.pre = A.pre || {}; if (!(qj in A.pre)) A.pre[qj] = A.ans[qj] == null ? null : JSON.parse(JSON.stringify(A.ans[qj])); A.exp[qj] = 1; } render(); if (showExp) { var ex = document.querySelector('.explain'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); } break; }
       case 'pause': pauseModal(); break;
@@ -1412,6 +1427,7 @@
   });
   document.addEventListener('keydown', function (e) {
     if (modalRoot.firstChild) { if (e.key === 'Escape' && !paused) closeModal(); return; }
+    if (window.CALC && window.CALC.isOpen() && window.CALC.key(e)) return;   // calculator open: number keys are for the calculator, not for the answers
     if (view.name !== 'cbt' || !A || A.phase !== 'q') return;
     var tg = e.target; if (tg.closest && tg.closest('input,textarea,select,.hb')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
