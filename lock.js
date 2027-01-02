@@ -3,7 +3,7 @@
    The owner's own code opens the content key in LOCKS without the service. No code is in any file here. Built by tools/site.mjs. */
 (function () {
   'use strict';
-  var V = '20270102d', LOCKS = {"salt":"TwLM8rvEtBVCZxnQic8xWA==","iter":200000,"keys":["pagQ2niLpcJA0HMYZFZA7Tr8VlXDM46qp/nkMG9YP3Y2T9GTgB0k6exCPMus7bnImxU2gYlH8Uno17xb"]}, START = ["exams/registry.js","texts.js","calc.js","app.js"], SERVER = "https://script.google.com/macros/s/AKfycbz43Pprjd14mciVJ96d_O0_hEh5UeqfcNeD9BZKadMERT10EJp1uupo71Zy55fTws0/exec";
+  var V = '20270102e', LOCKS = {"salt":"Ww00enYj6sF3PfXcfMUd4Q==","iter":200000,"keys":["o8X2qttrwSVvOBOQUzB/NCwNn2e3ypalTi9ncvctXD1gpLeprq77x9RKZH45zvp6ix8vgEvxux60wvON"]}, START = ["exams/registry.js","texts.js","calc.js","app.js"], SERVER = "https://script.google.com/macros/s/AKfycbz43Pprjd14mciVJ96d_O0_hEh5UeqfcNeD9BZKadMERT10EJp1uupo71Zy55fTws0/exec";
   var KEY = 'ncees.key', CK = 'ncees.ck', DEV = 'ncees.device', OFFLINE_DAYS = 30, enc = new TextEncoder(), ck = null, root = document.getElementById('app');
   var L = document.documentElement.lang || 'en';
   var T = {

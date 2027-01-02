@@ -2,18 +2,18 @@ FE PE Practice Exam (unofficial)
 Copyright (c) 2026 Minh Tin Duong
 
 1. Question content
-   The practice questions, hints, step-by-step solutions and explanations in
-   exams/ (all mock exams) are licensed under the Creative Commons
-   Attribution-NonCommercial-NoDerivatives 4.0 International License
-   (CC BY-NC-ND 4.0): https://creativecommons.org/licenses/by-nc-nd/4.0/
-   You may use them and share them unchanged, for non-commercial purposes only,
-   with credit to Minh Tin Duong. You may not distribute modified versions.
+   The practice questions, hints, step-by-step solutions, diagrams and
+   explanations (all exam sets, stored on the site as encrypted files) are
+   Copyright (c) 2026 Minh Tin Duong. All rights reserved. A person who was given
+   an access code may use them on the website for personal study. No permission
+   is granted to copy, share, publish, modify or sell them, or to pass on an
+   access code.
 
 2. Application code
-   The application code (index.html, app.js, style.css, texts.js, handbook.js
-   and exams/registry.js) is Copyright (c) 2026 Minh Tin Duong. All rights
-   reserved. You may use the website at the published link. No permission is
-   granted to copy, modify, redistribute or use the code commercially.
+   The application code (everything outside vendor/) is Copyright (c) 2026
+   Minh Tin Duong. All rights reserved. You may use the website at the published
+   link. No permission is granted to copy, modify, redistribute or use the code
+   commercially.
 
 3. Third-party software
    vendor/katex   KaTeX, MIT License (see vendor/katex/LICENSE)

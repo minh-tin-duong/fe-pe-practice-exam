@@ -6,4 +6,4 @@ This is a private practice tool. The site opens only with an access key, and the
 
 A personal, non-commercial project, not affiliated with or endorsed by NCEES. It contains no NCEES reference handbook and no NCEES exam questions.
 
-App code: © 2026 Minh Tin Duong, all rights reserved. KaTeX (MIT) and PDF.js (Apache-2.0) keep their own licenses in `vendor/`. See [LICENSE](LICENSE).
+Questions, solutions and app code: © 2026 Minh Tin Duong, all rights reserved. KaTeX (MIT) and PDF.js (Apache-2.0) keep their own licenses in `vendor/`. See [LICENSE](LICENSE).
